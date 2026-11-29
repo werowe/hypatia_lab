@@ -1,157 +1,149 @@
-# Two’s Complement: Representing Negative Numbers
+# How to Turn Addition into Subtraction
 
-## 1. How to represent $-b$
+The adder circuit already calculates `a + b`. To perform subtraction, we need to make it calculate `a + (-b)`.
 
-To form the two’s-complement representation of the negative of a positive number $b$:
+## 1. Invert the Bits of b
 
-1. Flip every bit of $b$. This is the **one’s complement**.
-2. Add 1 to the flipped pattern.
+The idea is simple. We flip each bit of `b` to its opposite value.
 
-**Example:** Represent $-5$ using 8 bits.
+- If it is 1, we change it to 0.
+- If it is 0, we change it to 1.
 
-```text
-00000101   +5
-11111010   Flip every bit: one’s complement
-11111011   Add 1: two’s complement
-```
-
-The final bit pattern `11111011` represents $-5$ in 8-bit two’s complement.
-
-## 2. One’s complement is not $-b$ by itself
-
-One’s complement alone gives
+For an individual bit, we can express this as:
 
 $$
-\overline{b}=(2^n-1)-b
+\overline{b_i}=1-b_i
 $$
 
-For a positive $b$ in the range of an $n$-bit signed integer, that flipped pattern is interpreted as $-b-1$ in two’s-complement arithmetic. Adding 1 changes it to $-b$.
+Inverting every bit of a binary number produces its **one's complement**.
 
-For $b=5$ in 8 bits, `11111010` is the one’s complement. Read as an 8-bit two’s-complement number, it is $-6$. After adding 1, `11111011` represents $-5$.
-
-Thus, two’s complement produces $-b$ by taking the one’s complement of $b$ and adding 1. The one’s complement step alone does not multiply $b$ by $-1$.
-
-## 3. Why ordinary addition works
-
-A computer can add a positive number and a negative number using the same binary adder. For example, $5+(-5)$:
-
-```text
-    00000101   +5
-  + 11111011   -5
-  ----------
-  1 00000000
-```
-
-Keep the 8 bits on the right and discard the carry beyond the 8-bit width. The result is `00000000`, or 0.
-
-## 4. Converting a full adder into a subtractor
-
-Since
+As we have already proved, in two's complement arithmetic:
 
 $$
-a-b=a+\overline{b}+1
+\overline{b}=-b-1
 $$
 
-in fixed-width arithmetic, put a NOT gate on input $b$ before it enters both the XOR and AND gates of the first half adder.
-
-The intermediate outputs are then:
+Therefore, to calculate the negative of a binary number, we invert all its bits and add 1.
 
 $$
-d=a\oplus\overline{b}
+-b=\overline{b}+1
 $$
 
-$$
-e=a\cdot\overline{b}
-$$
+This is called the **two's complement**.
 
-where, for each individual bit $b$,
+## 2. What About the Carry Digit?
 
-$$
-\overline{b}=1-b
-$$
+Can we use the carry-in so that the existing full adder circuit works without modifying its internal logic?
 
-This gives the addition of $a$ and the one’s complement of $b$. The only thing missing is the addition of 1 to produce the two’s complement.
-
-The full adder already has a third input, the carry-in $c$. Use this input to add 1.
-
-To convert a full adder into a subtractor:
-
-- Invert $b$ before it enters the first XOR and AND gates.
-- Set the initial carry-in $c=1$.
+Yes. Set the initial carry-in to 1.
 
 The circuit now computes:
 
 $$
-a+\overline{b}+1=a-b
+a+\overline{b}+1
 $$
 
-When extending this to an 8-bit subtractor, set $c=1$ **only on the least significant bit**. The remaining full adders receive their carry-in from the preceding full adder.
+Since:
 
-## 5. Building an adder-subtractor
+$$
+\overline{b}=-b-1
+$$
 
-**Design challenge:** Can you introduce a single toggle switch that makes the same circuit perform either addition or subtraction without physically changing any wiring?
+Substitute:
 
-Think about which logic gate could act as a conditional inverter.
+$$
+a+(-b-1)+1
+$$
 
-Use an XOR gate instead of the NOT gate. Introduce a new input $m$, which selects the operating mode:
+The two 1s cancel:
 
-- $m=0$: addition.
-- $m=1$: subtraction.
+$$
+=a-b
+$$
 
-The XOR gate has exactly the property we need:
+Therefore:
 
-| $b$ | $m$ | $b\oplus m$ |
-| :---: | :---: | :---: |
+$$
+\boxed{a+\overline{b}+1=a-b}
+$$
+
+We discard the final carry-out when interpreting the result as a fixed-width binary number.
+
+For a multi-bit adder, we set the carry-in to 1 only on the least significant bit. All subsequent full adders receive their carry-in from the preceding full adder.
+
+## 3. What Change Do We Make to the Circuit?
+
+We simply put a NOT gate (inverter) on each input bit of `b` before it enters the full adder.
+
+The existing full adder circuit does not need to be modified internally.
+
+## 4. How Can We Perform Both Addition and Subtraction?
+
+Instead of using a NOT gate, we can use an XOR gate.
+
+The XOR gate has two inputs:
+
+- `b` — the input bit.
+- `m` — the operating mode.
+
+The mode determines which operation the circuit performs:
+
+- `m = 0`: Addition
+- `m = 1`: Subtraction
+
+Consider the XOR truth table:
+
+| b | m | b XOR m |
+|---|---|---------|
 | 0 | 0 | 0 |
 | 1 | 0 | 1 |
 | 0 | 1 | 1 |
 | 1 | 1 | 0 |
 
-When $m=0$, it passes $b$ unchanged. When $m=1$, it inverts $b$.
+Notice that when `m = 0`, the XOR gate passes `b` unchanged.
 
-## 6. Signed integers
+When `m = 1`, the XOR gate inverts `b`.
 
-In signed binary integers using two’s complement, the most significant bit (MSB) indicates the sign:
+In other words, the XOR gate acts as a **conditional inverter**.
 
-- **0** — positive or zero.
-- **1** — negative.
+## 5. Connect the Mode Switch to the Carry-In
 
-For example, using 8-bit signed integers:
+We also connect the mode switch `m` to the initial carry-in.
 
-| Binary | Decimal |
-| :---: | ---: |
-| `00000000` | 0 |
-| `00000001` | 1 |
-| `00000101` | 5 |
-| `01111111` | 127 |
-| `10000000` | -128 |
-| `11111011` | -5 |
-| `11111111` | -1 |
-
-However, the most significant bit is not simply a sign flag. It has a **negative positional weight**.
-
-In an unsigned 8-bit integer, the positional weights are:
+The circuit now performs the following operation, where XOR is applied to every bit of `b`:
 
 $$
-128,\;64,\;32,\;16,\;8,\;4,\;2,\;1
+a+(b\oplus m)+m
 $$
 
-In a signed 8-bit integer using two’s complement, they are:
+### Addition (m = 0)
+
+The bits of `b` remain unchanged, and the initial carry-in is 0.
 
 $$
-\boxed{-128},\;64,\;32,\;16,\;8,\;4,\;2,\;1
+a+b+0=a+b
 $$
 
-For example, `11111011` represents:
+### Subtraction (m = 1)
+
+The bits of `b` are inverted, and the initial carry-in is 1.
 
 $$
--128+64+32+16+8+0+2+1=-5
+a+\overline{b}+1=a-b
 $$
 
-The range of an $n$-bit signed integer is therefore:
+## 6. Building an Arithmetic Logic Unit (ALU)
 
-$$
-\boxed{-2^{n-1}\;\text{ to }\;2^{n-1}-1}
-$$
+We only need one mode switch, regardless of the number of full adders in our circuit.
 
-This is what allows a full adder circuit to perform arithmetic with both positive and negative integers without any additional hardware for the sign itself.
+For example, to build an 8-bit adder-subtractor, we need:
+
+- 8 full adders.
+- 8 additional XOR gates.
+- 1 mode switch.
+
+The mode switch is connected to all eight additional XOR gates and to the carry-in of the least significant full adder.
+
+We can now perform both addition and subtraction using the same circuit without changing any wiring.
+
+This circuit is called a **binary adder-subtractor** and is one of the fundamental building blocks of an **Arithmetic Logic Unit (ALU)** inside a CPU.
