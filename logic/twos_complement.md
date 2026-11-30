@@ -4,7 +4,8 @@
 >  
 > - [1 bit everycircuit](https://everycircuit.com/circuit/5030932880949248)
 > - [2 bit adder and subtractor everycircuit](https://everycircuit.com/circuit/4800417825423360) 
-> - [Python](https://colab.research.google.com/drive/1jMZEyqFlIsL-OwVjd7P5sM2hl0o9yH74?usp=sharing)  
+> - [Python](https://colab.research.google.com/drive/1jMZEyqFlIsL-OwVjd7P5sM2hl0o9yH74?usp=sharing)
+> - [Google Sheets](https://docs.google.com/spreadsheets/d/1mCQM4pl0lYZebiyeCi_n_UwoWWVPjFR_2HQnZ7WxiCI/edit?gid=1949435707#gid=1949435707)
 >
 
 The adder circuit already calculates `a + b`. To perform subtraction, we need to make it calculate `a + (-b)`.
