@@ -101,7 +101,7 @@ to logic gates, memory, and PWM.
 | [De Morgan's OR](logic/math_boolean_laws.md#de-morgans-laws)| | [YouTube](https://www.youtube.com/watch?v=3gXXYnvsIiM) [EveryCircuit](https://everycircuit.com/circuit/6613122798452736)|
 | XOR from 4 NAND Gates | [YouTube](https://youtu.be/_oebhzll5Hw)| [EveryCircuit](https://everycircuit.com/circuit/6022823030161408) |
 | Full Adder |  | [EveryCircuit](https://everycircuit.com/circuit/6036268895043584) | [Boolean proof](electronics/full_adder.md) |
-| Subtraction and Two's Complement | [theory](logic/twos_complement.md) | [1 bit everycircuit](https://everycircuit.com/circuit/5030932880949248) [2 bit ader and subtractor everycircuit](https://everycircuit.com/circuit/4800417825423360)| [Python](https://colab.research.google.com/drive/1jMZEyqFlIsL-OwVjd7P5sM2hl0o9yH74?usp=sharing) |
+| Subtraction and Two's Complement | [theory](logic/twos_complement.md) | [1 bit everycircuit](https://everycircuit.com/circuit/5030932880949248) [2 bit ader and subtractor everycircuit](https://everycircuit.com/circuit/4800417825423360)| [Python](https://colab.research.google.com/drive/1jMZEyqFlIsL-OwVjd7P5sM2hl0o9yH74?usp=sharing) [Google Sheets](https://docs.google.com/spreadsheets/d/1mCQM4pl0lYZebiyeCi_n_UwoWWVPjFR_2HQnZ7WxiCI/edit?gid=1949435707#gid=1949435707) |
 
 
 
