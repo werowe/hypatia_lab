@@ -140,7 +140,7 @@ The existing full adder circuit does not need to be modified internally.
 ## 3.Understanding the Carry Digit in a Circuit
 ![](../images/carry_digit.png)
 
-In two’s-complement subtraction, it carry digit means:
+In two’s-complement subtraction, the carry digit means:
 
 - `#CARY = 0` means a borrow was needed (A < B).
 - `#CARY = 1` means no borrow was needed (A >= B).
