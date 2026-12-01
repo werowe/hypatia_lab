@@ -45,6 +45,42 @@ Can we use the carry-in so that the existing full-adder circuit works without mo
 
 Yes. Set the initial carry-in to 1.
 
+Yes. Set the initial carry-in to 1.
+
+The circuit now computes:
+
+$$
+a+\overline{b}+1
+$$
+
+Since:
+
+$$
+\overline{b}=-b-1
+$$
+
+Substitute:
+
+$$
+a+(-b-1)+1
+$$
+
+The two 1s cancel:
+
+$$
+=a-b
+$$
+
+Therefore:
+
+$$
+\boxed{a+\overline{b}+1=a-b}
+$$
+
+We discard the final carry-out when interpreting the result as a fixed-width binary number.
+
+For a multi-bit adder, we set the carry-in to 1 only on the least significant bit. All subsequent full adders receive their carry-in from the preceding full adder.
+
 ### Why does flipping a bit give \(1-b\)?
 
 A bit can be only 0 or 1. Flipping it gives:
