@@ -41,41 +41,48 @@ This is called the **two's complement**.
 
 ## 2. What About the Carry Digit?
 
-Can we use the carry-in so that the existing full adder circuit works without modifying its internal logic?
+Can we use the carry-in so that the existing full-adder circuit works without modifying its internal logic?
 
 Yes. Set the initial carry-in to 1.
 
-The circuit now computes:
+### Why does flipping a bit give \(1-b\)?
+
+A bit can be only 0 or 1. Flipping it gives:
+
+- If \(b=0\), then \(1-b=1\).
+- If \(b=1\), then \(1-b=0\).
+
+So the flipped bit is \(1-b\).
+
+For an entire \(n\)-bit number, flipping every bit gives its one's complement:
+
+$$
+\overline{b}=2^n-1-b
+$$
+
+The circuit adds the complemented bits and the initial carry-in:
 
 $$
 a+\overline{b}+1
 $$
 
-Since:
+Substitute the expression for the one's complement:
 
 $$
-\overline{b}=-b-1
+a+(2^n-1-b)+1
 $$
 
-Substitute:
+Rearrange:
 
 $$
-a+(-b-1)+1
+=a-b+2^n
 $$
 
-The two 1s cancel:
+The \(2^n\) is the value of the carry-out beyond the \(n\) result bits. We discard that final carry-out when interpreting the result as an \(n\)-bit number. The remaining bits represent:
 
 $$
-=a-b
+\boxed{a-b}
 $$
-
-Therefore:
-
-$$
-\boxed{a+\overline{b}+1=a-b}
-$$
-
-We discard the final carry-out when interpreting the result as a fixed-width binary number.
 
 For a multi-bit adder, we set the carry-in to 1 only on the least significant bit. All subsequent full adders receive their carry-in from the preceding full adder.
 
