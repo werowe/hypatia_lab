@@ -148,7 +148,7 @@ In two’s-complement subtraction, it carry digit means:
 Your circuit is a full adder performing \(A-B\) by computing \(A+\overline{B}+C\), where `#BBAR` inverts `#B` and `#C` is set to 1:
 
 $$
-\text{Result} = A+\overline{B}+1
+A+\overline{B}+1
 $$
 
 ## How `#CARY` behaves
