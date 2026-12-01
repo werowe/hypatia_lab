@@ -127,6 +127,7 @@ We simply put a NOT gate (inverter) on each input bit of `b` before it enters th
 The existing full adder circuit does not need to be modified internally.
 
 ## 3.Understanding the Carry Digit in a Circuit
+![](images/carry_digit.png)
 
 # How the Carry Bit Indicates a Borrow
 
