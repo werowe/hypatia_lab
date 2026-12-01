@@ -6,7 +6,19 @@
 > - [2 bit adder and subtractor everycircuit](https://everycircuit.com/circuit/4800417825423360) 
 > - [Python](https://colab.research.google.com/drive/1jMZEyqFlIsL-OwVjd7P5sM2hl0o9yH74?usp=sharing)
 > - [Google Sheets](https://docs.google.com/spreadsheets/d/1mCQM4pl0lYZebiyeCi_n_UwoWWVPjFR_2HQnZ7WxiCI/edit?usp=sharing)
->
+
+
+## Table of Contents
+
+- [1. Invert the Bits of b](#1-invert-the-bits-of-b)
+- [2. What About the Carry Digit?](#2-what-about-the-carry-digit)
+- [3. What Change Do We Make to the Circuit?](#3-what-change-do-we-make-to-the-circuit)
+- [3. Understanding the Carry Digit in a Circuit](#3understanding-the-carry-digit-in-a-circuit)
+- [How `#CARY` behaves](#how-cary-behaves)
+- [4. How Can We Perform Both Addition and Subtraction?](#4-how-can-we-perform-both-addition-and-subtraction)
+- [5. Connect the Mode Switch to the Carry-In](#5-connect-the-mode-switch-to-the-carry-in)
+- [6. Building an Arithmetic Logic Unit (ALU)](#6-building-an-arithmetic-logic-unit-alu)
+  
 
 The adder circuit already calculates `a + b`. To perform subtraction, we need to make it calculate `a + (-b)`.
 
