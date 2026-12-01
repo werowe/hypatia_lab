@@ -156,7 +156,7 @@ $$
 - **(A >= B) — no borrow needed:** Adding $A+\overline{B}+1$ produces a carry-out, so `#CARY = 1`. For example, with the current switch settings (`#A = 1`, `#B = 0`, `#C = 1`), the adder computes:
 
   $$
-  1+1+1=11_2
+  1+1+1=11
   $$
 
   This gives `#CSUM = 1` and `#CARY = 1`.
@@ -164,7 +164,7 @@ $$
 - **\(A < B\) — borrow needed:** When `#A = 0` and `#B = 1` (with `#C = 1`), the adder computes:
 
   $$
-  0+0+1=01_2
+  0+0+1=01 
   $$
 
   This gives `#CSUM = 1` and `#CARY = 0`.
