@@ -131,6 +131,36 @@ $$
 
 For a multi-bit adder, we set the carry-in to 1 only on the least significant bit. All subsequent full adders receive their carry-in from the preceding full adder.
 
+## Proof of b_ = 1 - b is the same as b_ = -b - 1
+
+For a single bit `b`, its complement is:
+
+$\overline{b}=1-b$
+
+Two’s-complement subtraction uses:
+
+$a-b=a+\overline{b}+1$
+
+Substitute $\overline{b}=1-b$:
+
+$a+(1-b)+1$
+
+The line $\overline{b}=-b-1$ is incorrect. In fact, for a single bit:
+
+$1-b \ne -b-1$
+
+For an `n`-bit number, the complement is:
+
+$\overline{b}=2^n-1-b$
+
+So:
+
+$a+\overline{b}+1
+= a+(2^n-1-b)+1
+= a-b+2^n$
+
+In an `n`-bit adder, the extra $2^n$ becomes the carry out beyond the highest bit. Discarding that carry leaves the `n`-bit result for $a-b$.
+
 ## 3. What Change Do We Make to the Circuit?
 
 We simply put a NOT gate (inverter) on each input bit of `b` before it enters the full adder.
