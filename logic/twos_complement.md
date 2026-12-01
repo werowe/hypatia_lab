@@ -126,6 +126,43 @@ We simply put a NOT gate (inverter) on each input bit of `b` before it enters th
 
 The existing full adder circuit does not need to be modified internally.
 
+## 3.Understanding the Carry Digit in a Circuit
+
+# How the Carry Bit Indicates a Borrow
+
+**Question:** Does a carry digit of 0 mean “don’t carry” because we did not need to borrow?
+
+No. In two’s-complement subtraction, it means the opposite:
+
+- `#CARY = 0` means a borrow was needed (\(A < B\)).
+- `#CARY = 1` means no borrow was needed (\(A \ge B\)).
+
+Your circuit is a full adder performing \(A-B\) by computing \(A+\overline{B}+C\), where `#BBAR` inverts `#B` and `#C` is set to 1:
+
+$$
+\text{Result} = A+\overline{B}+1
+$$
+
+## How `#CARY` behaves
+
+- **\(A \ge B\) — no borrow needed:** Adding \(A+\overline{B}+1\) produces a carry-out, so `#CARY = 1`. For example, with the current switch settings (`#A = 1`, `#B = 0`, `#C = 1`), the adder computes:
+
+  $$
+  1+1+1=11_2
+  $$
+
+  This gives `#CSUM = 1` and `#CARY = 1`.
+
+- **\(A < B\) — borrow needed:** When `#A = 0` and `#B = 1` (with `#C = 1`), the adder computes:
+
+  $$
+  0+0+1=01_2
+  $$
+
+  This gives `#CSUM = 1` and `#CARY = 0`.
+
+So in this subtractor, `#CARY` acts as an **inverted borrow flag**: 1 means no borrow, and 0 means a borrow occurred.
+
 ## 4. How Can We Perform Both Addition and Subtraction?
 
 Instead of using a NOT gate, we can use an XOR gate.
