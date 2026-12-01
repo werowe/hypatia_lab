@@ -14,7 +14,6 @@
 - [2. What About the Carry Digit?](#2-what-about-the-carry-digit)
 - [3. What Change Do We Make to the Circuit?](#3-what-change-do-we-make-to-the-circuit)
 - [3. Understanding the Carry Digit in a Circuit](#3understanding-the-carry-digit-in-a-circuit)
-- [How `#CARY` behaves](#how-cary-behaves)
 - [4. How Can We Perform Both Addition and Subtraction?](#4-how-can-we-perform-both-addition-and-subtraction)
 - [5. Connect the Mode Switch to the Carry-In](#5-connect-the-mode-switch-to-the-carry-in)
 - [6. Building an Arithmetic Logic Unit (ALU)](#6-building-an-arithmetic-logic-unit-alu)
