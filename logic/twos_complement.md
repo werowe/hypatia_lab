@@ -141,11 +141,7 @@ The existing full adder circuit does not need to be modified internally.
 ## 3.Understanding the Carry Digit in a Circuit
 ![](images/carry_digit.png)
 
-# How the Carry Bit Indicates a Borrow
-
-**Question:** Does a carry digit of 0 mean “don’t carry” because we did not need to borrow?
-
-No. In two’s-complement subtraction, it means the opposite:
+In two’s-complement subtraction, it carry digit means:
 
 - `#CARY = 0` means a borrow was needed (\(A < B\)).
 - `#CARY = 1` means no borrow was needed (\(A \ge B\)).
