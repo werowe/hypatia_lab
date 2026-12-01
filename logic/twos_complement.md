@@ -45,8 +45,6 @@ Can we use the carry-in so that the existing full-adder circuit works without mo
 
 Yes. Set the initial carry-in to 1.
 
-Yes. Set the initial carry-in to 1.
-
 The circuit now computes:
 
 $$
