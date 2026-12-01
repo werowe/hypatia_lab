@@ -153,7 +153,7 @@ $$
 
 ## How `#CARY` behaves
 
-- **\(A \ge B\) — no borrow needed:** Adding \(A+\overline{B}+1\) produces a carry-out, so `#CARY = 1`. For example, with the current switch settings (`#A = 1`, `#B = 0`, `#C = 1`), the adder computes:
+- **(A >= B) — no borrow needed:** Adding $A+\overline{B}+1$ produces a carry-out, so `#CARY = 1`. For example, with the current switch settings (`#A = 1`, `#B = 0`, `#C = 1`), the adder computes:
 
   $$
   1+1+1=11_2
