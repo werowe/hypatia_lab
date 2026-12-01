@@ -143,7 +143,7 @@ The existing full adder circuit does not need to be modified internally.
 In two’s-complement subtraction, it carry digit means:
 
 - `#CARY = 0` means a borrow was needed (\(A < B\)).
-- `#CARY = 1` means no borrow was needed (\(A \ge B\)).
+- `#CARY = 1` means no borrow was needed (\(A >= B\)).
 
 Your circuit is a full adder performing \(A-B\) by computing \(A+\overline{B}+C\), where `#BBAR` inverts `#B` and `#C` is set to 1:
 
