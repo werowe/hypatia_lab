@@ -21,6 +21,38 @@
 
 The adder circuit already calculates `a + b`. To perform subtraction, we need to make it calculate `a + (-b)`.
 
+## Two's Complement Defined
+
+*In 8-bit signed binary, the bit pattern `11111111` means different values depending on the representation.*
+
+### Sign-magnitude
+
+The first bit is the sign (`1` means negative). The remaining seven bits give the magnitude:
+
+`1 | 1111111`
+
+`1111111₂ = 127`, so `11111111` represents **−127**.
+
+### Two’s complement
+
+In two’s complement, the leftmost bit has a negative weight. The bit weights are:
+
+`−128, 64, 32, 16, 8, 4, 2, 1`
+
+So:
+
+`11111111₂ = −128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = −1`
+
+In 8-bit two’s complement, **−127** is `10000001`:
+
+```text
+  01111111   127
+  10000000   invert the bits
++        1   add 1
+----------
+  10000001   −127
+
+
 ## 1. Invert the Bits of b
 
 The idea is simple. We flip each bit of `b` to its opposite value.
