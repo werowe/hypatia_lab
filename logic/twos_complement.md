@@ -1,305 +1,241 @@
 # How to Turn Addition into Subtraction
 
-> **Example Circuits and Code**
->  
-> - [1 bit everycircuit](https://everycircuit.com/circuit/5030932880949248)
-> - [2 bit adder and subtractor everycircuit](https://everycircuit.com/circuit/4800417825423360) 
+> **Example circuits and code**
+>
+> - [1-bit circuit in EveryCircuit](https://everycircuit.com/circuit/5030932880949248)
+> - [2-bit adder and subtractor in EveryCircuit](https://everycircuit.com/circuit/4800417825423360)
 > - [Python](https://colab.research.google.com/drive/1jMZEyqFlIsL-OwVjd7P5sM2hl0o9yH74?usp=sharing)
 > - [Google Sheets](https://docs.google.com/spreadsheets/d/1mCQM4pl0lYZebiyeCi_n_UwoWWVPjFR_2HQnZ7WxiCI/edit?usp=sharing)
 
+An adder calculates $A+B$. With a small change to its inputs, the same adder can calculate $A-B$.
+
+The key is to represent $-B$ using **two's complement**. For an $n$-bit number, that means inverting every bit of $B$ and adding 1:
+
+$$
+-B \equiv \overline{B}+1 \pmod{2^n}
+$$
+
+The adder can then calculate subtraction as:
+
+$$
+A-B \equiv A+\overline{B}+1 \pmod{2^n}
+$$
+
+The notation “modulo $2^n$” means that the result keeps only its lowest $n$ bits. Any carry beyond those bits is discarded.
 
 ## Table of Contents
 
-- [1. Invert the Bits of b](#1-invert-the-bits-of-b)
-- [2. What About the Carry Digit?](#2-what-about-the-carry-digit)
-- [3. What Change Do We Make to the Circuit?](#3-what-change-do-we-make-to-the-circuit)
-- [3. Understanding the Carry Digit in a Circuit](#3understanding-the-carry-digit-in-a-circuit)
-- [4. How Can We Perform Both Addition and Subtraction?](#4-how-can-we-perform-both-addition-and-subtraction)
-- [5. Connect the Mode Switch to the Carry-In](#5-connect-the-mode-switch-to-the-carry-in)
-- [6. Building an Arithmetic Logic Unit (ALU)](#6-building-an-arithmetic-logic-unit-alu)
-  
+- [1. What Does It Mean to Invert the Bits?](#1-what-does-it-mean-to-invert-the-bits)
+- [2. Why Does Inverting and Adding 1 Give the Negative?](#2-why-does-inverting-and-adding-1-give-the-negative)
+- [3. How Does the Adder Subtract?](#3-how-does-the-adder-subtract)
+- [4. What Does the Carry-Out Tell Us?](#4-what-does-the-carry-out-tell-us)
+- [5. How Can One Circuit Add and Subtract?](#5-how-can-one-circuit-add-and-subtract)
+- [6. How Is the Mode Switch Connected?](#6-how-is-the-mode-switch-connected)
+- [7. Building an 8-Bit Adder-Subtractor](#7-building-an-8-bit-adder-subtractor)
 
-The adder circuit already calculates `a + b`. To perform subtraction, we need to make it calculate `a + (-b)`.
+## 1. What Does It Mean to Invert the Bits?
 
-## Two's Complement Defined
+To invert a bit, change `0` to `1` or `1` to `0`.
 
-*In 8-bit signed binary, the bit pattern `11111111` means different values depending on the representation.*
-
-### Sign-magnitude
-
-The first bit is the sign (`1` means negative). The remaining seven bits give the magnitude:
-
-`1 | 1111111`
-
-`1111111₂ = 127`, so `11111111` represents **−127**.
-
-### Two’s complement
-
-In two’s complement, the leftmost bit has a negative weight. The bit weights are:
-
-`−128, 64, 32, 16, 8, 4, 2, 1`
-
-So:
-
-`11111111₂ = −128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = −1`
-
-In 8-bit two’s complement, **−127** is `10000001`:
-
-```text
-  01111111   127
-  10000000   invert the bits
-+        1   add 1
-----------
-  10000001   −127
-
-
-## 1. Invert the Bits of b
-
-The idea is simple. We flip each bit of `b` to its opposite value.
-
-- If it is 1, we change it to 0.
-- If it is 0, we change it to 1.
-
-For an individual bit, we can express this as:
+For a single bit $b_i$, the inverted bit is:
 
 $$
 \overline{b_i}=1-b_i
 $$
 
-Inverting every bit of a binary number produces its **one's complement**.
+That works because a bit can only be 0 or 1:
 
-As we have already proved, in two's complement arithmetic:
+- If $b_i=0$, then $1-b_i=1$.
+- If $b_i=1$, then $1-b_i=0$.
 
-$$
-\overline{b}=-b-1
-$$
+Inverting every bit of a binary number gives its **one's complement**.
 
-Therefore, to calculate the negative of a binary number, we invert all its bits and add 1.
+For example, with 4 bits:
 
-$$
--b=\overline{b}+1
-$$
+```text
+B                  0101
+Invert every bit   1010
+```
 
-This is called the **two's complement**.
-
-## 2. What About the Carry Digit?
-
-Can we use the carry-in so that the existing full-adder circuit works without modifying its internal logic?
-
-Yes. Set the initial carry-in to 1.
-
-The circuit now computes:
+The one's complement of a whole number is not generally $-B-1$. For an $n$-bit number, its value is:
 
 $$
-a+\overline{b}+1
+\overline{B}=2^n-1-B
 $$
 
-Since:
+For example, if $B=5$ in 4 bits, then:
 
 $$
-\overline{b}=-b-1
+\overline{B}=15-5=10
 $$
 
-Substitute:
+That matches the bits: `0101` becomes `1010`, which is 10.
+
+## 2. Why Does Inverting and Adding 1 Give the Negative?
+
+To get the two's complement of $B$, invert its bits and add 1:
 
 $$
-a+(-b-1)+1
+\overline{B}+1=(2^n-1-B)+1=2^n-B
 $$
 
-The two 1s cancel:
+In an $n$-bit result, values that differ by $2^n$ have the same lowest $n$ bits. So $2^n-B$ has the same $n$-bit pattern as $-B$:
 
 $$
-=a-b
+-B \equiv \overline{B}+1 \pmod{2^n}
 $$
 
-Therefore:
+For example, using 4 bits, let $B=5$:
 
-$$
-\boxed{a+\overline{b}+1=a-b}
-$$
+```text
+B                  0101
+Invert every bit   1010
+Add 1              1011
+```
 
-We discard the final carry-out when interpreting the result as a fixed-width binary number.
+`1011` is 11 as an unsigned number. In 4-bit two's complement, it represents $-5$.
 
-For a multi-bit adder, we set the carry-in to 1 only on the least significant bit. All subsequent full adders receive their carry-in from the preceding full adder.
+The leading bit in two's complement is not simply a sign flag. For 4-bit two's complement, the bit weights are:
 
-### Why does flipping a bit give \(1-b\)?
-
-A bit can be only 0 or 1. Flipping it gives:
-
-- If \(b=0\), then \(1-b=1\).
-- If \(b=1\), then \(1-b=0\).
-
-So the flipped bit is \(1-b\).
-
-For an entire \(n\)-bit number, flipping every bit gives its one's complement:
-
-$$
-\overline{b}=2^n-1-b
-$$
-
-The circuit adds the complemented bits and the initial carry-in:
-
-$$
-a+\overline{b}+1
-$$
-
-Substitute the expression for the one's complement:
-
-$$
-a+(2^n-1-b)+1
-$$
-
-Rearrange:
-
-$$
-=a-b+2^n
-$$
-
-The \(2^n\) is the value of the carry-out beyond the \(n\) result bits. We discard that final carry-out when interpreting the result as an \(n\)-bit number. The remaining bits represent:
-
-$$
-\boxed{a-b}
-$$
-
-For a multi-bit adder, we set the carry-in to 1 only on the least significant bit. All subsequent full adders receive their carry-in from the preceding full adder.
-
-## Proof of b_ = 1 - b is the same as b_ = -b - 1
-
-For a single bit `b`, its complement is:
-
-$\overline{b}=1-b$
-
-Two’s-complement subtraction uses:
-
-$a-b=a+\overline{b}+1$
-
-Substitute $\overline{b}=1-b$:
-
-$a+(1-b)+1$
-
-The line $\overline{b}=-b-1$ is incorrect. In fact, for a single bit:
-
-$1-b \ne -b-1$
-
-For an `n`-bit number, the complement is:
-
-$\overline{b}=2^n-1-b$
+```text
+−8, 4, 2, 1
+```
 
 So:
 
-$a+\overline{b}+1
-= a+(2^n-1-b)+1
-= a-b+2^n$
+$$
+1011_2=-8+2+1=-5
+$$
 
-In an `n`-bit adder, the extra $2^n$ becomes the carry out beyond the highest bit. Discarding that carry leaves the `n`-bit result for $a-b$.
+## 3. How Does the Adder Subtract?
 
-## 3. What Change Do We Make to the Circuit?
+An adder subtracts by adding the two's complement of $B$:
 
-We simply put a NOT gate (inverter) on each input bit of `b` before it enters the full adder.
+$$
+A-B \equiv A+\overline{B}+1 \pmod{2^n}
+$$
 
-The existing full adder circuit does not need to be modified internally.
+The `+1` can be supplied by setting the carry-in of the least significant full adder to 1.
 
-## 3.Understanding the Carry Digit in a Circuit
-![](../images/carry_digit.png)
+For example, calculate $7-5$ using 4 bits:
 
-In two’s-complement subtraction, the carry digit means:
+```text
+A                  0111
+B                  0101
+Invert B           1010
+Add 1 to inverted B 1011
+Add A              0111
+                   ----
+                   0010   (discard the carry-out)
+```
 
-- `#CARY = 0` means a borrow was needed (A < B).
-- `#CARY = 1` means no borrow was needed (A >= B).
+The result is `0010`, which is 2.
 
-Your circuit is a full adder performing \(A-B\) by computing $A+\overline{B}+C$, where `#BBAR` inverts `#B` and `#C` is set to 1:
+For a multi-bit adder, only the least significant full adder gets the initial carry-in of 1. Each later full adder gets its carry-in from the preceding full adder.
+
+## 4. What Does the Carry-Out Tell Us?
+
+![Carry digit in the circuit](../images/carry_digit.png)
+
+In unsigned subtraction using two's-complement addition:
+
+- `#CARY = 1` means no borrow was needed ($A \ge B$).
+- `#CARY = 0` means a borrow was needed ($A < B$).
+
+The circuit calculates:
 
 $$
 A+\overline{B}+1
 $$
 
-## How `#CARY` behaves
+For the 1-bit case $A=1$, $B=0$, and carry-in $C=1$:
 
-- **(A >= B) — no borrow needed:** Adding $A+\overline{B}+1$ produces a carry-out, so `#CARY = 1`. For example, with the current switch settings (`#A = 1`, `#B = 0`, `#C = 1`), the adder computes:
+$$
+1+\overline{0}+1=1+1+1=11_2
+$$
 
-  $$
-  1+1+1=11
-  $$
+The sum bit is 1 and the carry-out is 1. So `#CSUM = 1` and `#CARY = 1`: no borrow was needed.
 
-  This gives `#CSUM = 1` and `#CARY = 1`.
+For $A=0$, $B=1$, and carry-in $C=1$:
 
-- **\(A < B\) — borrow needed:** When `#A = 0` and `#B = 1` (with `#C = 1`), the adder computes:
+$$
+0+\overline{1}+1=0+0+1=01_2
+$$
 
-  $$
-  0+0+1=01 
-  $$
+The sum bit is 1 and the carry-out is 0. So `#CSUM = 1` and `#CARY = 0`: a borrow was needed.
 
-  This gives `#CSUM = 1` and `#CARY = 0`.
+In this subtractor, the carry-out acts as an **inverted borrow flag**: 1 means no borrow; 0 means a borrow occurred.
 
-So in this subtractor, `#CARY` acts as an **inverted borrow flag**: 1 means no borrow, and 0 means a borrow occurred.
+## 5. How Can One Circuit Add and Subtract?
 
-## 4. How Can We Perform Both Addition and Subtraction?
+A NOT gate always inverts its input. An XOR gate can invert the input only when its other input is 1.
 
-Instead of using a NOT gate, we can use an XOR gate.
+Let `m` be the operation mode:
 
-The XOR gate has two inputs:
+- `m = 0`: addition
+- `m = 1`: subtraction
 
-- `b` — the input bit.
-- `m` — the operating mode.
+The XOR truth table is:
 
-The mode determines which operation the circuit performs:
-
-- `m = 0`: Addition
-- `m = 1`: Subtraction
-
-Consider the XOR truth table:
-
-| b | m | b XOR m |
-|---|---|---------|
+| `b` | `m` | `b XOR m` |
+|---:|---:|---:|
 | 0 | 0 | 0 |
 | 1 | 0 | 1 |
 | 0 | 1 | 1 |
 | 1 | 1 | 0 |
 
-Notice that when `m = 0`, the XOR gate passes `b` unchanged.
+When `m = 0`, the XOR output is the same as `b`. When `m = 1`, the XOR output is the inverse of `b`.
 
-When `m = 1`, the XOR gate inverts `b`.
+So an XOR gate controlled by `m` acts as a **conditional inverter**.
 
-In other words, the XOR gate acts as a **conditional inverter**.
+## 6. How Is the Mode Switch Connected?
 
-## 5. Connect the Mode Switch to the Carry-In
+Connect the mode switch `m` to:
 
-We also connect the mode switch `m` to the initial carry-in.
+1. One input of every XOR gate on the `B` bits.
+2. The carry-in of the least significant full adder.
 
-The circuit now performs the following operation, where XOR is applied to every bit of `b`:
-
-$$
-a+(b\oplus m)+m
-$$
-
-### Addition (m = 0)
-
-The bits of `b` remain unchanged, and the initial carry-in is 0.
+The circuit then calculates:
 
 $$
-a+b+0=a+b
+A+(B\oplus m)+m
 $$
 
-### Subtraction (m = 1)
+Here, the XOR operation is applied separately to each bit of $B$.
 
-The bits of `b` are inverted, and the initial carry-in is 1.
+### Addition: `m = 0`
+
+The XOR gates leave $B$ unchanged, and the carry-in is 0:
 
 $$
-a+\overline{b}+1=a-b
+A+(B\oplus 0)+0=A+B
 $$
 
-## 6. Building an Arithmetic Logic Unit (ALU)
+### Subtraction: `m = 1`
 
-We only need one mode switch, regardless of the number of full adders in our circuit.
+The XOR gates invert every bit of $B$, and the carry-in is 1:
 
-For example, to build an 8-bit adder-subtractor, we need:
+$$
+A+(B\oplus 1)+1=A+\overline{B}+1
+$$
+
+Therefore:
+
+$$
+A+(B\oplus 1)+1 \equiv A-B \pmod{2^n}
+$$
+
+## 7. Building an 8-Bit Adder-Subtractor
+
+An 8-bit adder-subtractor needs:
 
 - 8 full adders.
-- 8 additional XOR gates.
+- 8 XOR gates, one for each bit of $B$.
 - 1 mode switch.
 
-The mode switch is connected to all eight additional XOR gates and to the carry-in of the least significant full adder.
+Connect the mode switch to all eight XOR gates and to the carry-in of the least significant full adder:
 
-We can now perform both addition and subtraction using the same circuit without changing any wiring.
+- Set `m = 0` to add.
+- Set `m = 1` to subtract.
 
-This circuit is called a **binary adder-subtractor** and is one of the fundamental building blocks of an **Arithmetic Logic Unit (ALU)** inside a CPU.
+This circuit is called a **binary adder-subtractor**. It is a basic building block of the arithmetic logic unit (ALU) inside a CPU.
