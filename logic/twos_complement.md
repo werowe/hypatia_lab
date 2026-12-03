@@ -23,7 +23,7 @@ $$
 A-B \equiv A+\overline{B}+1 \pmod{2^n}
 $$
 
-## What does “modulo $2^n$” mean?
+## What does modulo $2^n$ mean?
 
 Divide $A-B$ by $2^n$ and take the remainder. For an $n$-bit result, the remainder is between $0$ and $2^n-1$.
 
