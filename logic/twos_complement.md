@@ -148,6 +148,8 @@ The carry_out only tells us whether B > A.  For subtraction we can ignore it.  C
 
 For example, $3-5=-2$. Unsigned numbers can’t represent -2, so a 4-bit circuit wraps the result to 1110 (14). The circuit’s C_out = 0 tells you that this wraparound happened because A<B.
 
+> For addition, if C_out = 1 the means addition overflowed.  
+
 
 ## 5. One Circuit for Addition and Subtraction
 
