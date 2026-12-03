@@ -167,7 +167,7 @@ $$
 
 The quotient is $-1$ (-16/16) and the remainder is 13. which is in the four-bit range from 0 to 15. So -3 has the same four-bit pattern as 13: 1101. Interpreted as a four-bit two’s-complement number, 1101 means-3.
 
-That shows that this makes sense:  $-3 \equiv \overline{3}+1 \pmod{2^4}$.  
+That shows that this makes sense:  $-3 \equiv \overline{3}+1 \pmod{2^4}$.  That being an example of the general rule:  $-B \equiv \overline{B}+1 \pmod{2^n}$.  
 
  .
 ## 3. How the Adder Subtracts
