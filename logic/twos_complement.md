@@ -134,8 +134,10 @@ Add 1 to get the two's complement of B:
 B̅ + 1 = 1101 = 13
 
 Why does 1101 represent −3?
+
 −3 = (−1 × 16) + 13
 So −3 and 13 have the same remainder when divided by 16.
+
 Thus, in four bits, −3 is represented by 1101.
 
 Now add A to the two's complement of B:
@@ -163,7 +165,7 @@ $$
 -3=(-1\times16)+13
 $$
 
-The quotient is $-1$, and the remainder is 13. which is in the four-bit range from 0 to 15. So -3 has the same four-bit pattern as 13: 1101. Interpreted as a four-bit two’s-complement number, 1101 means-3.
+The quotient is $-1$ (-16/16) and the remainder is 13. which is in the four-bit range from 0 to 15. So -3 has the same four-bit pattern as 13: 1101. Interpreted as a four-bit two’s-complement number, 1101 means-3.
 
 That shows that this makes sense:  $-3 \equiv \overline{3}+1 \pmod{2^4}$.  
 
