@@ -119,6 +119,39 @@ $$
 
 The leftmost bit has a negative weight; it is not simply a sign flag.
 
+### Another example
+
+```text
+Example: 5 − 3 using four bits
+
+A = 5 = 0101
+B = 3 = 0011
+
+Flip the bits of B:
+B̅ = 1100 = 12
+
+Add 1 to get the two's complement of B:
+B̅ + 1 = 1101 = 13
+
+Why does 1101 represent −3?
+−3 = (−1 × 16) + 13
+So −3 and 13 have the same remainder when divided by 16.
+Thus, in four bits, −3 is represented by 1101.
+
+Now add A to the two's complement of B:
+
+  0101
++ 1101
+------
+1 0010
+
+Discard the carry beyond the four result bits.
+The four-bit result is 0010 = 2.
+
+Therefore, 5 − 3 = 2.
+
+```
+
 ## 3. How the Adder Subtracts
 
 The adder subtracts by adding the two's complement of $B$:
