@@ -7,6 +7,19 @@
 > - [Python](https://colab.research.google.com/drive/1jMZEyqFlIsL-OwVjd7P5sM2hl0o9yH74?usp=sharing)
 > - [Google Sheets](https://docs.google.com/spreadsheets/d/1mCQM4pl0lYZebiyeCi_n_UwoWWVPjFR_2HQnZ7WxiCI/edit?usp=sharing)
 
+
+
+## Table of Contents
+
+- [1. Flipping the Bits](#1-flipping-the-bits)
+- [2. Why Flipping and Adding 1 Gives the Negative](#2-why-flipping-and-adding-1-gives-the-negative)
+- [3. How the Adder Subtracts](#3-how-the-adder-subtracts)
+- [4. What the Carry-Out Tells Us](#4-what-the-carry-out-tells-us)
+- [5. One Circuit for Addition and Subtraction](#5-one-circuit-for-addition-and-subtraction)
+- [6. Connecting the Mode Switch](#6-connecting-the-mode-switch)
+- [7. Building an 8-Bit Adder-Subtractor](#7-building-an-8-bit-adder-subtractor)
+  
+
 An adder normally calculates $A+B$. With a small change to its inputs, the same adder can calculate $A-B$.
 
 The key is to replace subtraction with addition. To subtract $B$, flip every bit of $B$ and add 1. Flipping the bits gives the **one's complement** of $B$. Flipping the bits and adding 1 gives the **two's complement** of $B$, which represents $-B$.
@@ -36,15 +49,6 @@ Here $\overline{B} means$ “flip every bit of B,” and $\pmod{2^n}$ means “t
 For four bits, \(n=4\), so the modulus is \(2^4=16\). With \(A=0\) and \(B=1\), the left side is \(-1\); the right side is \(0+1110_2+1=15\). Both leave remainder 15 when divided by 16.
 
 
-## Table of Contents
-
-- [1. Flipping the Bits](#1-flipping-the-bits)
-- [2. Why Flipping and Adding 1 Gives the Negative](#2-why-flipping-and-adding-1-gives-the-negative)
-- [3. How the Adder Subtracts](#3-how-the-adder-subtracts)
-- [4. What the Carry-Out Tells Us](#4-what-the-carry-out-tells-us)
-- [5. One Circuit for Addition and Subtraction](#5-one-circuit-for-addition-and-subtraction)
-- [6. Connecting the Mode Switch](#6-connecting-the-mode-switch)
-- [7. Building an 8-Bit Adder-Subtractor](#7-building-an-8-bit-adder-subtractor)
 
 ## 1. Flipping the Bits
 
