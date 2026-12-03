@@ -163,17 +163,11 @@ $$
 -3=(-1\times16)+13
 $$
 
-The quotient is $-1$, and the remainder is 13.
+The quotient is $-1$, and the remainder is 13. which is in the four-bit range from 0 to 15. So -3 has the same four-bit pattern as 13: 1101. Interpreted as a four-bit two’s-complement number, 1101 means-3.
 
-For 13:
+That shows that this makes sense:  $-3 \equiv \overline{3}+1 \pmod{2^4}$.  
 
-$$
-13=(0\times16)+13
-$$
-
-The quotient is 0, and the remainder is also 13.
-
-So $-3$ and 13 have the same remainder modulo 16. In four-bit two's complement, `1101` is 13 as an unsigned bit pattern, and that pattern represents $-3$.
+ .
 ## 3. How the Adder Subtracts
 
 The adder subtracts by adding the two's complement of $B$:
