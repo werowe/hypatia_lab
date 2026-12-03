@@ -158,16 +158,16 @@ A remainder is what’s left after taking away a whole-number multiple of 16.
 
 For -3, add 16 once to get a remainder between 0 and 15:
 
-$
+$$
 -3=(-1\times16)+13
-$
+$$
 
 So the quotient is -1, and the remainder is 13.
 
 For 13:
-$
+$$
 13=(0\times16)+13
-$
+$$
 
 The quotient is 0, and the remainder is also 13.
 
