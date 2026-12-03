@@ -143,35 +143,11 @@ Only the least significant full adder gets the initial carry-in of 1. Each later
 ## 4. What the Carry-Out Tells Us
 
 ![Carry digit in the circuit](../images/carry_digit.png)
+The carry_out only tells us whether B > A.  For subtraction we can ignore it.  C_out = 1 tells you $A\ge B$. So if you only want the subtraction result bits, you can ignore C_out. It’s useful when you also want to compare the inputs or detect unsigned underflow.
+**Underflow** here means the unsigned subtraction would be negative.
 
-For unsigned subtraction using two's-complement addition:
+For example, $3-5=-2$. Unsigned numbers can’t represent -2, so a 4-bit circuit wraps the result to 1110 (14). The circuit’s C_out = 0 tells you that this wraparound happened because A<B.
 
-- `#CARY = 1` means no borrow was needed ($A \ge B$).
-- `#CARY = 0` means a borrow was needed ($A < B$).
-
-The circuit calculates:
-
-$$
-A+\overline{B}+1
-$$
-
-For the one-bit case $A=1$, $B=0$, and carry-in $C=1$:
-
-$$
-1+\overline{0}+1=1+1+1=11_2
-$$
-
-The sum bit is 1 and the carry-out is 1. No borrow was needed.
-
-For $A=0$, $B=1$, and carry-in $C=1$:
-
-$$
-0+\overline{1}+1=0+0+1=01_2
-$$
-
-The sum bit is 1 and the carry-out is 0. A borrow was needed.
-
-So, in this subtractor, the carry-out is the **inverse of the borrow**: carry-out 1 means no borrow, and carry-out 0 means a borrow occurred.
 
 ## 5. One Circuit for Addition and Subtraction
 
