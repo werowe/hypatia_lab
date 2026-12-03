@@ -152,6 +152,27 @@ Therefore, 5 − 3 = 2.
 
 ```
 
+See, here's the proof that $-3 \equiv \overline{3}+1 \pmod{2^4}$:
+
+A remainder is what’s left after taking away a whole-number multiple of 16.
+
+For -3, add 16 once to get a remainder between 0 and 15:
+
+$
+-3=(-1\times16)+13
+$
+
+So the quotient is -1, and the remainder is 13.
+
+For 13:
+$
+13=(0\times16)+13
+$
+
+The quotient is 0, and the remainder is also 13.
+
+So -3 and 13 have the same remainder modulo 16. In four-bit two’s complement, 1101 is 13 as an unsigned bit pattern, and that pattern represents -3.
+
 ## 3. How the Adder Subtracts
 
 The adder subtracts by adding the two's complement of $B$:
