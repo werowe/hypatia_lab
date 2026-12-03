@@ -44,9 +44,9 @@ $$
 
 The formula says the two expressions have the same remainder when divided by $2^n$.
 
-Here $\overline{B} means$ “flip every bit of B,” and $\pmod{2^n}$ means “take the remainder after dividing by $2^n$. 
+Here $\overline{B} means flip every bit of B, and $\pmod{2^n}$ means take the remainder after dividing by $2^n$. 
 
-For four bits, \(n=4\), so the modulus is \(2^4=16\). With \(A=0\) and \(B=1\), the left side is \(-1\); the right side is \(0+1110_2+1=15\). Both leave remainder 15 when divided by 16.
+For four bits, n=4, so the modulus is $2^4=16$. With A=0 and B=1, the left side is -1; the right side is $0+1110_2+1=15$. Both leave remainder 15 when divided by 16.
 
 
 
