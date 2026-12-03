@@ -25,19 +25,11 @@ $$
 
 ## What does modulo $2^n$ mean?
 
-Divide $A-B$ by $2^n$ and take the remainder. For an $n$-bit result, the remainder is between $0$ and $2^n-1$.
-
-For example, with four bits, $2^n=2^4=16$. For $0-1=-1$:
-
 $$
--1=(-1)\times16+15
+A-B \equiv A+\overline{B}+1 \pmod{2^n}
 $$
 
-The remainder is 15. In four-bit binary, 15 is `1111`.
-
-This is also what the circuit does: it keeps the lowest four result bits and discards any carry beyond them.
-
-As an unsigned number, `1111` is 15. As a four-bit two's-complement number, `1111` represents $-1$.
+The formula says the two expressions have the same remainder when divided by \(2^n\)
 
 ## Table of Contents
 
