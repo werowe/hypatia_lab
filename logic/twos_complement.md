@@ -87,7 +87,9 @@ $$
 \overline{B}+1=(2^n-1-B)+1=2^n-B
 $$
 
-In an $n$-bit circuit, the result is taken modulo $2^n$. Therefore, this bit pattern represents $-B$:
+In an $n$-bit circuit, the result is taken modulo $2^n$. **Taken modulo $2^n$** means divide by $2^n$ and keep the remainder.
+
+Therefore, this bit pattern represents $-B$:
 
 $$
 -B \equiv \overline{B}+1 \pmod{2^n}
