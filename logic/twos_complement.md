@@ -80,77 +80,61 @@ $$
 $$
 
 ## 2. Why Flipping and Adding 1 Gives the Negative
-
-The two's complement of $B$ is made by flipping its bits and adding 1:
-
-$$
-\overline{B}+1=(2^n-1-B)+1=2^n-B
-$$
-
-In an $n$-bit circuit, the result is taken modulo $2^n$. **Taken modulo $2^n$** means divide by $2^n$ and keep the remainder.
-
-Therefore, this bit pattern represents $-B$:
-
-$$
--B \equiv \overline{B}+1 \pmod{2^n}
-$$
-
-For example, with four bits, $B=5$:
-
-```text
-B                  0101
-Flip every bit     1010
-Add 1              1011
 ```
 
-`1011` is 11 as an unsigned number. As a four-bit two's-complement number, it represents $-5$.
+For an n-bit number, there are 2^n possible bit patterns.
 
-In four-bit two's complement, the bit weights are:
+If B is an unsigned number, flipping all its bits gives:
 
-```text
-−8, 4, 2, 1
-```
+    flipped_B = (2^n - 1) - B
 
-So:
+Adding 1 gives:
 
-$$
-1011_2=-8+2+1=-5
-$$
+    flipped_B + 1 = 2^n - B
 
-The leftmost bit has a negative weight; it is not simply a sign flag.
+So the flipped bits plus 1 make a bit pattern that represents -B in n-bit two's complement. The circuit keeps only n bits, so any carry beyond those bits is discarded.
 
-### Another example
+### Example: Find -5 using four bits
 
-```text
-Example: 5 − 3 using four bits
+There are 2^4 = 16 possible four-bit patterns.
 
-A = 5 = 0101
-B = 3 = 0011
+    B                  0101 = 5
+    Flip every bit     1010 = 10
+    Add 1              1011 = 11
+
+As an unsigned number, 1011 is 11. As a four-bit two's-complement number, it represents -5, because:
+
+    11 - 16 = -5
+
+### Example: 5 - 3 using four bits
+
+    A = 5 = 0101
+    B = 3 = 0011
 
 Flip the bits of B:
-B̅ = 1100 = 12
 
-Add 1 to get the two's complement of B:
-B̅ + 1 = 1101 = 13
+    0011 becomes 1100
 
-Why does 1101 represent −3?
+The pattern 1100 is 12 as an unsigned number. Add 1:
 
-−3 = (−1 × 16) + 13
-So −3 and 13 have the same remainder when divided by 16.
+    1100 + 1 = 1101
 
-Thus, in four bits, −3 is represented by 1101.
+The pattern 1101 is 13 as an unsigned number. As a four-bit two's-complement number, it represents -3, because:
 
-Now add A to the two's complement of B:
+    13 - 16 = -3
 
-  0101
-+ 1101
-------
-1 0010
+Now add A and the bit pattern for -3:
 
-Discard the carry beyond the four result bits.
-The four-bit result is 0010 = 2.
+      0101   (5)
+    + 1101   (13 unsigned; represents -3 as signed)
+    ------
+    1 0010   (18 unsigned)
 
-Therefore, 5 − 3 = 2.
+Keep only the four result bits and discard the carry beyond them:
+
+    0010 = 2
+
+Therefore, 5 - 3 = 2.
 
 ```
 
