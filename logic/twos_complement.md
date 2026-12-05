@@ -36,6 +36,12 @@ $$
 A-B \equiv A+\overline{B}+1 \pmod{2^n}
 $$
 
+> **Justification**
+>
+> Another way to think of this is this equation $-B \equiv \overline{B}+1 \pmod{2^n}$ justified through away the higher order digit.
+>
+> For example is we have 1111 - 0000 + 1 that is 11111, 5 ones.  That number is obviously divisible by $2^4$ = 16.
+
 ## What does modulo $2^n$ mean?
 
 $$
