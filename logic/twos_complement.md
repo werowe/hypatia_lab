@@ -94,6 +94,10 @@ Adding 1 gives:
 
 So the flipped bits plus 1 make a bit pattern that represents -B in n-bit two's complement. The circuit keeps only n bits, so any carry beyond those bits is discarded.
 
+> **A note on when A - B is signed**
+> 
+>If it seems like we are using some trick saying that B is unsigned but A - B is signed notice this.  wWen A >= B, the result is nonnegative, so its bit pattern has the same value whether you call it unsigned or signed. When B > A, the result is negative, so you need the signed two’s-complement interpretation to describe it as negative.
+
 ### Example: Find -5 using four bits
 
 There are 2^4 = 16 possible four-bit patterns.
