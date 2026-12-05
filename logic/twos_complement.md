@@ -121,7 +121,7 @@ The pattern 1100 is 12 as an unsigned number. Add 1:
 
 The pattern 1101 is 13 as an unsigned number. As a four-bit two's-complement number, it represents -3, because:
 
-    -1*2^3+1*2^2+0*2^2+1*2^0 = -16 + 12 + 0 + 1 = -3
+    -1*2^3 + 1*2^2 + 0*2^2 + 1*2^0 = -16 + 12 + 0 + 1 = -3
 
 Now add A and the bit pattern for -3:
 
