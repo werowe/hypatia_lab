@@ -80,7 +80,7 @@ $$
 $$
 
 ## 2. Why Flipping and Adding 1 Gives the Negative
-```
+ 
 
 For an n-bit number, there are 2^n possible bit patterns.
 
@@ -136,7 +136,7 @@ Keep only the four result bits and discard the carry beyond them:
 
 Therefore, 5 - 3 = 2.
 
-```
+ 
 
 ### See, here's the proof that $-3 \equiv \overline{3}+1 \pmod{2^4}$:
 
