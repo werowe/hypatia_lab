@@ -68,5 +68,8 @@ flipped B + 1                    = 7 + 1 = 0           =     1000
 
 A + flipped B + 1                     =  1 + 7 + 1      =       9  = 1001
 A + flipped B +1 % mod(2^4)           =   9 % 16 = 7    =     0111
-A - B ≡ A - flipped_B + 1 mod (2^n)
+
+Since B > 2 this is 0*2^4 + -2*2^3 + 1*2^2 + 1*2^1 = -8 + 4 + 6 =  -2.
+
+
 ```
