@@ -125,4 +125,11 @@ A + flipped_B + 1 = A - B + 2^n
 
 The sum differs from `A - B` by `2^n`, so both have the same remainder modulo `2^n`. If `A - B` is negative, the resulting bit pattern represents that negative value in two's complement, provided the result fits in the signed range.
 
-For four bits, the signed range is -8 through +7.
+For four bits, the signed range is -8 through +7, because:
+
+In 4-bit two’s complement:
+- −8 is 1000
+- +7 is 0111
+
+They are the smallest and largest values representable with four signed bits.
+
