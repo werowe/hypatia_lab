@@ -25,6 +25,8 @@ To calculate the result, take the remainder after dividing the sum by `2^n`:
 
 This gives the same n-bit result as `A - B`.
 
+Look at the examples below and then you will understand that.  
+
 # Example One
 
 ```text
