@@ -48,8 +48,25 @@ flipped_B = (2^n - 1) - B       =  16 - 1  - 7 = 8     =     1000
 
 flipped B + 1                    = 8 + 1 = 9           =     1001
 
-A + flipped B + 1                     =  5 + 8 + 1      =    15 
-A + flipped B +1 % mod(2^4)           =   15 % 16 = 1    =    0010
+A + flipped B + 1                     =  5 + 8 + 1      =       14 
+A + flipped B +1 % mod(2^4)           =   14 % 16 = 2    =    0010
 A - B ≡ A - flipped_B + 1 mod (2^n)
+
+Now, when B > A then A - B < 0.  In that case the final results is a signed integer.  It must be signed so that it can be shown as negative.  In this case is goes not matter at the highest order digital in 0010 is the 0 on the left.  But consider the next example.
 ```
 
+# Example Three
+```text
+         A                      =    1                  =   0001
+         B                      =    8                  =   1000
+
+2^n=2^4                         =   16
+
+flipped_B = (2^n - 1) - B       =  16 - 1  - 8 = 7     =     0111
+
+flipped B + 1                    = 7 + 1 = 0           =     1000
+
+A + flipped B + 1                     =  1 + 7 + 1      =       9  = 1001
+A + flipped B +1 % mod(2^4)           =   9 % 16 = 7    =     0111
+A - B ≡ A - flipped_B + 1 mod (2^n)
+```
