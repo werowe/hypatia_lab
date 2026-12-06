@@ -27,6 +27,11 @@ This gives the same n-bit result as `A - B`.
 
 Look at the examples below and then you will understand that.  
 
+# Example Rules and Explanation
+
+A and B are nonnegative input values, so we treat them as unsigned n-bit numbers. The result of `A - B` can be negative, so we interpret the result bits as a signed two's-complement number.
+
+
 # Example One
 
 ```text
@@ -89,49 +94,6 @@ The calculation gives the four-bit pattern `1110`. Interpreted as a signed two's
 
 So `5 - 7 = -2`.
 
-# Extra Information: Inputs and Result
 
-A and B are nonnegative input values, so we treat them as unsigned n-bit numbers. The result of `A - B` can be negative, so we interpret the result bits as a signed two's-complement number.
 
-Unsigned numbers do not use the highest-order bit as a sign. In signed two's-complement notation, the highest-order bit has a negative place value. For a 4-bit number, the bit weights are:
-
-```text
--8, 4, 2, 1
-```
-
-For example:
-
-```text
-1001 = -1 × 2^3 + 0 × 2^2 + 0 × 2^1 + 1 × 2^0
-     = -8 + 1
-     = -7
-```
-
-The flipped bits are:
-
-```text
-flipped_B = 2^n - 1 - B
-```
-
-Adding 1 gives:
-
-```text
-flipped_B + 1 = 2^n - B
-```
-
-Therefore:
-
-```text
-A + flipped_B + 1 = A - B + 2^n
-```
-
-The sum differs from `A - B` by `2^n`, so both have the same remainder modulo `2^n`. If `A - B` is negative, the resulting bit pattern represents that negative value in two's complement, provided the result fits in the signed range.
-
-For four bits, the signed range is -8 through +7, because:
-
-In 4-bit two’s complement:
-- −8 is 1000
-- +7 is 0111
-
-They are the smallest and largest values representable with four signed bits.
 
