@@ -29,9 +29,9 @@ Look at the examples below and then you will understand that.
 
 # Example Rules and Explanation
 
-A and B are nonnegative input values, so we treat them as unsigned n-bit numbers. The result of `A - B` can be negative, so we interpret the result bits as a signed two's-complement number.
+A and B are in most teaching example as nonnegative numbers, so we treat them as unsigned n-bit numbers. But if B > A then A - B will be negative.  So we interpret the result bits as a signed two's-complement number.
 
-Note that you could use A and B signed as well and the subtractor will still work.  
+Note that you could use A and B signed as well and the subtractor will still work.  Example 3 below shows that.  
 
 
 # Example One
