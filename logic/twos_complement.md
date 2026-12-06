@@ -31,6 +31,8 @@ Look at the examples below and then you will understand that.
 
 A and B are nonnegative input values, so we treat them as unsigned n-bit numbers. The result of `A - B` can be negative, so we interpret the result bits as a signed two's-complement number.
 
+Note that you could use A and B signed as well and the subtractor will still work.  
+
 
 # Example One
 
@@ -94,6 +96,16 @@ The calculation gives the four-bit pattern `1110`. Interpreted as a signed two's
 
 So `5 - 7 = -2`.
 
+
+## Example 3:  Signed A and B
+
+```text
+A = -2 = 1110
+B =  5 = 0101
+
+1110 + 1010 + 1 = 11001
+Keep four bits: 1001 = -7
+```
 
 
 
