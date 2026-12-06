@@ -9,67 +9,120 @@
 
 # Theory
 
-This is the theory:
+The relationship that lets us turn subtraction into addition is:
 
-A - B ≡ A + flipped_B + 1 mod (2^n)
+`A - B ≡ A + flipped_B + 1 (mod 2^n)`
 
-The flipped B_ is B_ = 2^n - B - 1 
+Here, `flipped_B` is B with each bit flipped:
 
-n means how many digits are in the number.  For example four bits like 1111 or 0001 are n=4 bits.
+`flipped_B = 2^n - B - 1`
 
-To turn addition into subtraction we can use (per the theorem)
+`n` is the number of bits. For example, `1111` and `0001` are both 4-bit numbers, so `n = 4`.
 
-(A - flipped_B + 1) % 2^n
+To calculate the result, take the remainder after dividing the sum by `2^n`:
 
-This means take (A - flipped_B + 1) and take the remainder.  The theorem above shows that equals A - B.
+`(A + flipped_B + 1) mod 2^n`
 
-# Rules
-In subtraction here, the numbers A and B are unsigned and the result is signed.  An unsigned number is one where the higher order digit is the sign. 1 is negative and 0 is positive.  So 1001 = -7 because it is -2^4 + 0 + 0 + 1 = -8 + 1 =- 7.  
+This gives the same n-bit result as `A - B`.
 
 # Example One
 
 ```text
-         A                      =    7                  =   0111
-         B                      =    5                  =   0101
+A                              =  7        =  0111
+B                              =  5        =  0101
 
-2^n=2^4                         =   16
+2^n = 2^4                      =  16
 
-flipped_B = (2^n - 1) - B       =  16 - 1  - 5 = 10     =   1010
+flipped_B = (2^n - 1) - B
+           = 16 - 1 - 5        = 10        =  1010
 
-flipped B + 1                    = 10 + 1 = 11           =   1011
+flipped_B + 1
+           = 10 + 1            = 11        =  1011
 
-A + flipped B + 1                     =  7 + 10 + 1 = 18  = 1 0010     (notice we have 5 bits now)
-
-Now. you could just do as a C compiler would do if you try to fit a 5 bit number into 5 bits.  It would chop it off.  Or
-you could do as some other instructions might say just copy off the out-of-bound overflow digit.
-
-But it was want to understand why it works, calculation this:
-A + flipped B +1 % mod(2^4)           =   18 % 16 = 2    =    0010
-
-That follows the theory.  It says that the remained of 18 when divided by 16 is 2.
-
- 
+A + flipped_B + 1
+           = 7 + 10 + 1        = 18        = 1 0010
 ```
+
+The full sum is five bits, but the result is four bits. The modulo calculation shows why the four-bit result is `0010`:
+
+```text
+18 mod 16 = 2 = 0010
+```
+
+The remainder when 18 is divided by 16 is 2.
 
 # Example Two
+
 ```text
-         A                      =    5                  =   0101
-         B                      =    7                  =   0111
+A                              =  5        =  0101
+B                              =  7        =  0111
 
-2^n=2^4                         =   16
+2^n = 2^4                      =  16
 
-flipped_B = (2^n - 1) - B       =  16 - 1  - 7 = 8     =     1000
+flipped_B = (2^n - 1) - B
+           = 16 - 1 - 7        =  8        =  1000
 
-flipped B + 1                    = 8 + 1 = 9           =     1001
+flipped_B + 1
+           = 8 + 1             =  9        =  1001
 
-A + flipped B + 1                     =  5 + 8 + 1      =       14 
-A + flipped B +1 % mod(2^4)           =   14 % 16 = 14    =    1110
-
-Now, here the remained of 14 when divided by 16 is 14.  In other words, 14 is not a multiple of 16. Like look at 3/2 = 2/1 + 1/2.  Here the remainer is 1.  So 3 ≡ 1 mod 2. 
-
-The answer is -2*3 + 2*2 + 2*1 + 0 = -8 + 6 = -2
-  
+A + flipped_B + 1
+           = 5 + 8 + 1          = 14        =  1110
 ```
 
- 
- 
+The remainder when 14 is divided by 16 is 14:
+
+```text
+14 mod 16 = 14
+```
+
+For comparison, `3/2 = 2/2 + 1/2`. One group of 2 has been taken out of 3, leaving 1, so `3 ≡ 1 (mod 2)`.
+
+The calculation gives the four-bit pattern `1110`. Interpreted as a signed two's-complement number, it is:
+
+```text
+-1 × 2^3 + 1 × 2^2 + 1 × 2^1 + 0 × 2^0
+= -8 + 4 + 2
+= -2
+```
+
+So `5 - 7 = -2`.
+
+# Extra Information: Inputs and Result
+
+A and B are nonnegative input values, so we treat them as unsigned n-bit numbers. The result of `A - B` can be negative, so we interpret the result bits as a signed two's-complement number.
+
+Unsigned numbers do not use the highest-order bit as a sign. In signed two's-complement notation, the highest-order bit has a negative place value. For a 4-bit number, the bit weights are:
+
+```text
+-8, 4, 2, 1
+```
+
+For example:
+
+```text
+1001 = -1 × 2^3 + 0 × 2^2 + 0 × 2^1 + 1 × 2^0
+     = -8 + 1
+     = -7
+```
+
+The flipped bits are:
+
+```text
+flipped_B = 2^n - 1 - B
+```
+
+Adding 1 gives:
+
+```text
+flipped_B + 1 = 2^n - B
+```
+
+Therefore:
+
+```text
+A + flipped_B + 1 = A - B + 2^n
+```
+
+The sum differs from `A - B` by `2^n`, so both have the same remainder modulo `2^n`. If `A - B` is negative, the resulting bit pattern represents that negative value in two's complement, provided the result fits in the signed range.
+
+For four bits, the signed range is -8 through +7.
