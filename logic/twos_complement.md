@@ -10,7 +10,7 @@
 
 This is the theory:
 
-A - B ≡ A - flipped_B + 1 mod (2^n)
+A - B ≡ A + flipped_B + 1 mod (2^n)
 
 The flipped B_ is B_ = 2^n - B - 1 
 
@@ -35,7 +35,7 @@ flipped B + 1                    = 10 + 1 = 11           =   1011
 
 A + flipped B + 1                     =  7 + 10 + 1 = 18  =  10010     (notice we have 5 bits now)
 A + flipped B +1 % mod(2^4)           =   18 % 16 = 2    =    0010
-A - B ≡ A - flipped_B + 1 mod (2^n)
+ 
 ```
 
 # Example Two
@@ -49,10 +49,8 @@ flipped_B = (2^n - 1) - B       =  16 - 1  - 7 = 8     =     1000
 flipped B + 1                    = 8 + 1 = 9           =     1001
 
 A + flipped B + 1                     =  5 + 8 + 1      =       14 
-A + flipped B +1 % mod(2^4)           =   14 % 16 = 2    =    0010
-A - B ≡ A - flipped_B + 1 mod (2^n)
-
-Now, when B > A then A - B < 0.  In that case the final results is a signed integer.  It must be signed so that it can be shown as negative.  In this case is goes not matter at the highest order digital in 0010 is the 0 on the left.  But consider the next example.
+A + flipped B +1 % mod(2^4)           =   14 % 16 = 14    =    1110
+  
 ```
 
 # Example Three
