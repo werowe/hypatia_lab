@@ -23,13 +23,15 @@ To turn addition into subtraction we can use (per the theorem)
 
 This means take (A - flipped_B + 1) and take the remainder.  The theorem above shows that equals A - B.
 
- 
+# Rules
+In subtraction here, the numbers A and B are unsigned and the result is signed.  An unsigned number is one where the higher order digit is the sign. 1 is negative and 0 is positive.  So 1001 = -7 because it is -2^4 + 0 + 0 + 1 = -8 + 1 =- 7.  
 
 # Example One
 
 ```text
          A                      =    7                  =   0111
          B                      =    5                  =   0101
+
 2^n=2^4                         =   16
 
 flipped_B = (2^n - 1) - B       =  16 - 1  - 5 = 10     =   1010
