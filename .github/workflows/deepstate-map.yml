@@ -52,7 +52,7 @@ jobs:
         run: |
           python - <<'PY'
           import os
-          required = ('TELEGRAM_BOT_TOKEN', 'TELEGRAM_CHAT_ID', 'TELEGRAM_MESSAGE_ID')
+          required = ('TELEGRAM_BOT_TOKEN', 'TELEGRAM_CHAT_ID')
           missing = [key for key in required if not os.getenv(key)]
           if missing:
               raise SystemExit('Missing Actions secrets: ' + ', '.join(missing))

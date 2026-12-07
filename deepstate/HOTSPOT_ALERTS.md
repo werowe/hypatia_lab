@@ -71,11 +71,12 @@ ledger. The download operation continues on the server.
    environment used by the workflow), or under repository
    **Settings → Secrets and variables → Actions**, configure the
    existing names: `MONGODB_USER`, `MONGODB_PWD`, `CLUSTER`,
-   `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, and `TELEGRAM_MESSAGE_ID`.
-   `BOT_TOKEN` and `CHANNEL_ID` remain accepted aliases. Copy the existing
-   message ID (`7` in the documented server setup). Actions requires a message
-   ID so delivery retries edit the same message rather than creating duplicate
-   posts if delivery succeeded just before a state-write failure. Do not copy
+   `TELEGRAM_BOT_TOKEN`, and `TELEGRAM_CHAT_ID`.
+   `BOT_TOKEN` and `CHANNEL_ID` remain accepted aliases. `TELEGRAM_MESSAGE_ID`
+   is optional: configure it only if the existing setup edits a fixed message.
+   Leaving it unset preserves the server's current new-post delivery mode.
+   The existing geometry ledger suppresses already acknowledged changes.
+   Do not copy
    any secret into source files, workflow literals, or generated HTML.
 4. Permit Actions runners to connect to MongoDB under your cluster's network
    access policy. GitHub-hosted runners do not have a single fixed outbound IP;
@@ -89,10 +90,10 @@ ledger. The download operation continues on the server.
    available gains. Confirm the next qualifying run deploys before notifying.
 
 Actions serializes the whole check/publication/acknowledgement sequence. MongoDB
-persists the original geometry ledger across runners. A failed Telegram edit
-remains retryable; an unchanged successful edit is already handled by the
-existing delivery function. Keep the workflow's required message-ID setting
-to preserve retry safety. Do not manually invoke `--notify-published` before a
+persists the original geometry ledger across runners. Delivery keeps the
+existing retry behavior. An unchanged successful edit, when using a fixed
+message ID, is already handled by the existing delivery function.
+Do not manually invoke `--notify-published` before a
 deployment has succeeded; Actions supplies its confirmed deployment URL.
 
 Regression checks (no live Telegram messages or MongoDB needed):
@@ -121,7 +122,8 @@ searching for a window. This lets it find a smaller new hotspot even if an
 older, larger gain is still inside the four-day comparison. A notification
 requires at least 0.01 km² of unreported gain in the selected window.
 
-Successful notifications edit message 7 in the configured Telegram channel.
+Successful notifications create a new post in the configured Telegram channel
+unless `TELEGRAM_MESSAGE_ID` selects an existing message to edit.
 Each brief message includes:
 
 - Baseline and latest source dates, and the comparison method.
@@ -169,8 +171,8 @@ calculation, database or delivery errors exit nonzero and are recorded in
 
 ## Configuration and operation
 
-Private `telegram.env` (mode 0600) defines `TELEGRAM_BOT_TOKEN`,
-`TELEGRAM_CHAT_ID`, and `TELEGRAM_MESSAGE_ID=7`. The program also accepts
+Private `telegram.env` (mode 0600) defines `TELEGRAM_BOT_TOKEN` and
+`TELEGRAM_CHAT_ID`, with optional `TELEGRAM_MESSAGE_ID`. The program also accepts
 `BOT_TOKEN` and `CHANNEL_ID` from the environment. Removing the message ID
 selects new-message delivery instead of editing. Never put the bot token in
 source files. Credentials, runtime state, lock, backups, staging and bytecode
