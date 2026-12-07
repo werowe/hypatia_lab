@@ -26,7 +26,7 @@ jobs:
       pages: write
       id-token: write
     environment:
-      name: github-pages
+      name: deepstate
       url: ${{ steps.deploy.outputs.page_url }}
     env:
       MONGODB_USER: ${{ secrets.MONGODB_USER }}

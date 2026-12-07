@@ -67,7 +67,9 @@ ledger. The download operation continues on the server.
    up before handoff. The MongoDB user needs read access to `geodb.geodata` and
    read/write access to `geodb.hotspot_notifications`. Actions fails closed if
    the migrated ledger is absent; no cache or public Git branch stores it.
-3. In repository **Settings → Secrets and variables → Actions**, configure the
+3. In **Settings → Environments → deepstate → Environment secrets** (the
+   environment used by the workflow), or under repository
+   **Settings → Secrets and variables → Actions**, configure the
    existing names: `MONGODB_USER`, `MONGODB_PWD`, `CLUSTER`,
    `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, and `TELEGRAM_MESSAGE_ID`.
    `BOT_TOKEN` and `CHANNEL_ID` remain accepted aliases. Copy the existing
@@ -79,7 +81,7 @@ ledger. The download operation continues on the server.
    access policy. GitHub-hosted runners do not have a single fixed outbound IP;
    use a permitted self-hosted runner if fixed egress is required.
 5. In **Settings → Pages → Build and deployment → Source**, select **GitHub
-   Actions**. Permit the `main` branch in the `github-pages` environment.
+   Actions**. Permit the `main` branch in the `deepstate` environment.
    Enable repository Actions if disabled. No personal access token is needed:
    deployment uses the workflow's `GITHUB_TOKEN` and OIDC permissions.
 6. With the changes on `main`, run **Actions → DeepState map → Run
