@@ -1,0 +1,79 @@
+name: DeepState map
+
+on:
+  workflow_dispatch:
+  # The existing server cron remains responsible for downloading snapshots.
+  # Check after its documented 05:00 run; manual dispatch is also available.
+  schedule:
+    - cron: '30 6 * * *'
+
+# Serialize check -> publish -> acknowledge, including retries. MongoDB keeps
+# the existing gain ledger across ephemeral runners; never use an evictable cache.
+concurrency:
+  group: deepstate-map
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  map:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      MONGODB_USER: ${{ secrets.MONGODB_USER }}
+      MONGODB_PWD: ${{ secrets.MONGODB_PWD }}
+      CLUSTER: ${{ secrets.CLUSTER }}
+      HOTSPOT_STATE_BACKEND: mongodb
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+      - name: Install existing checker dependencies
+        run: python -m pip install geopandas pandas shapely pymongo python-dotenv certifi requests
+      - name: Check for a qualifying unreported change and generate map
+        id: analysis
+        run: python deepstate/check_hotspot.py --prepare-map _site/deepstate
+      - name: Check Telegram settings without exposing values
+        if: steps.analysis.outputs.publish == 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN || secrets.BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || secrets.CHANNEL_ID }}
+          TELEGRAM_MESSAGE_ID: ${{ secrets.TELEGRAM_MESSAGE_ID }}
+        run: |
+          python - <<'PY'
+          import os
+          required = ('TELEGRAM_BOT_TOKEN', 'TELEGRAM_CHAT_ID', 'TELEGRAM_MESSAGE_ID')
+          missing = [key for key in required if not os.getenv(key)]
+          if missing:
+              raise SystemExit('Missing Actions secrets: ' + ', '.join(missing))
+          PY
+      - name: Configure GitHub Pages
+        if: steps.analysis.outputs.publish == 'true'
+        uses: actions/configure-pages@v5
+      - name: Upload only generated public map
+        if: steps.analysis.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - name: Publish generated map
+        id: deploy
+        if: steps.analysis.outputs.publish == 'true'
+        uses: actions/deploy-pages@v4
+      - name: Notify and acknowledge only after successful publication
+        if: steps.analysis.outputs.publish == 'true' && steps.deploy.outcome == 'success'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN || secrets.BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || secrets.CHANNEL_ID }}
+          TELEGRAM_MESSAGE_ID: ${{ secrets.TELEGRAM_MESSAGE_ID }}
+          PUBLIC_URL: ${{ steps.deploy.outputs.page_url }}deepstate/
+        run: python deepstate/check_hotspot.py --notify-published "$PUBLIC_URL"

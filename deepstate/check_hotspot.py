@@ -31,19 +31,28 @@ from hotspot_selector import (
 )
 
 ROOT = Path(__file__).resolve().parent
+STATE_ID = "hotspot-notifications-v2"
 NO_GAIN = "No Ukrainian gain above MIN_GAIN_KM2 was found"
 LOG = logging.getLogger("deepstate.hotspot")
 
 
-def load_history():
+class ConfigurationError(RuntimeError):
+    """Safe-to-log configuration guidance, containing no credential values."""
+
+
+def mongo_client():
     missing = [k for k in ("MONGODB_USER", "MONGODB_PWD", "CLUSTER") if not os.getenv(k)]
     if missing:
-        raise RuntimeError("Missing MongoDB settings: " + ", ".join(missing))
+        raise ConfigurationError("Missing MongoDB settings: " + ", ".join(missing))
     uri = "mongodb+srv://{}:{}@{}".format(
         quote_plus(os.environ["MONGODB_USER"]),
         quote_plus(os.environ["MONGODB_PWD"]), os.environ["CLUSTER"],
     )
-    with MongoClient(uri, tlsCAFile=certifi.where(), serverSelectionTimeoutMS=30000) as client:
+    return MongoClient(uri, tlsCAFile=certifi.where(), serverSelectionTimeoutMS=30000)
+
+
+def load_history():
+    with mongo_client() as client:
         data = list(client.geodb.geodata.find(
             {}, {"_id": 0, "geometry": 1, "epoch_time": 1, "properties": 1},
         ))
@@ -108,12 +117,19 @@ def format_message(area, hotspot):
     )
 
 
-def load_notification_state(history):
+def load_notification_state(history, *, local=False):
     """Read acknowledged gain footprints; migrate the old snapshot-only key."""
     path = ROOT / ".hotspot_notification_state.json"
-    if not path.exists():
-        return {"version": 2, "area_crs": AREA_CRS, "alerts": []}, GeometryCollection()
-    state = json.loads(path.read_text())
+    if not local and os.getenv("HOTSPOT_STATE_BACKEND") == "mongodb":
+        with mongo_client() as client:
+            document = client.geodb.hotspot_notifications.find_one({"_id": STATE_ID})
+        if document is None:
+            raise ConfigurationError("Migrate notification state with --migrate-state-to-mongodb first")
+        state = document["state"]
+    else:
+        if not path.exists():
+            return {"version": 2, "area_crs": AREA_CRS, "alerts": []}, GeometryCollection()
+        state = json.loads(path.read_text())
     if not isinstance(state, dict):
         raise RuntimeError("Unrecognized notification state; refusing to discard its history")
     if state.get("version") == 2:
@@ -145,6 +161,14 @@ def save_notification_state(state, seen, comparison, history):
         "baseline_date": str(comparison["baseline_date"].date()),
         "latest_date": str(comparison["latest_date"].date()),
     }
+    if os.getenv("HOTSPOT_STATE_BACKEND") == "mongodb":
+        with mongo_client() as client:
+            result = client.geodb.hotspot_notifications.update_one(
+                {"_id": STATE_ID}, {"$set": {"state": state}},
+            )
+        if result.matched_count != 1:
+            raise RuntimeError("Notification state disappeared; refusing to reset tracking")
+        return
     path = ROOT / ".hotspot_notification_state.json"
     temporary = None
     try:
@@ -162,7 +186,48 @@ def save_notification_state(state, seen, comparison, history):
             temporary.unlink(missing_ok=True)
 
 
-def check(dry_run=False):
+def acknowledge(state, seen, comparison, history, area, hotspot, message):
+    """Keep the existing acknowledgement semantics for both execution paths."""
+    seen = unary_union([seen, comparison["gain"]])
+    state["alerts"].append({
+        "notified_at_utc": datetime.now(timezone.utc).isoformat(),
+        "snapshot_epoch": int(history["epoch_time"].max()),
+        "selected_area": area,
+        "details": {
+            key: str(value.date()) if isinstance(value, pd.Timestamp) else value
+            for key, value in hotspot.items()
+        },
+        "message": message,
+    })
+    save_notification_state(state, seen, comparison, history)
+
+
+def notify_published(map_url):
+    """Called by Actions only after deploy-pages has confirmed success."""
+    pending = json.loads((ROOT / ".hotspot_pending_map.json").read_text())
+    history = pd.DataFrame({"epoch_time": [pending["epoch"]]})
+    state, _ = load_notification_state(history)
+    # A rerun of the notification step must not deliver the same alert twice.
+    if state != pending["state"]:
+        raise RuntimeError("Notification state changed after map preparation; run a fresh check")
+    comparison = {
+        "gain": wkb.loads(pending["gain_wkb"], hex=True),
+        **{key: pd.Timestamp(pending["hotspot"][key])
+           for key in ("baseline_date", "latest_date")},
+    }
+    message = pending["message"] + "\nInteractive analysis: " + map_url
+    send_telegram(message)
+    acknowledge(state, wkb.loads(pending["seen_wkb"], hex=True), comparison,
+                history, pending["area"], pending["hotspot"], message)
+    LOG.info("Published-map Telegram notification delivered")
+
+
+def check(dry_run=False, *, prepare_map=None):
+    pending_path = ROOT / ".hotspot_pending_map.json"
+    if prepare_map is not None:
+        pending_path.unlink(missing_ok=True)
+        # A previous output must never make a no-op look publishable.
+        (Path(prepare_map) / "index.html").unlink(missing_ok=True)
     history = load_history()
     comparison = prepare_hotspot_comparison(history)
     state, seen = load_notification_state(history)
@@ -185,28 +250,37 @@ def check(dry_run=False):
     if dry_run:
         LOG.info("Dry run: no Telegram message or notification-state update")
         return 0
+    if prepare_map is not None:
+        from publish_map import generate_map
+        generate_map(history, area, hotspot, prepare_map)
+        pending_path.write_text(json.dumps({
+            "state": state, "seen_wkb": seen.wkb_hex,
+            "gain_wkb": comparison["gain"].wkb_hex,
+            "epoch": int(history["epoch_time"].max()), "area": area,
+            "hotspot": {key: str(value.date()) if isinstance(value, pd.Timestamp) else value
+                        for key, value in hotspot.items()},
+            "message": message,
+        }))
+        if os.getenv("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+                output.write("publish=true\n")
+        LOG.info("Map generated; notification deferred until successful Pages deployment")
+        return 0
     send_telegram(message)
     # Acknowledge the whole comparison after its first successful alert, so
     # other unchanged hotspots do not trickle out on subsequent days.
-    seen = unary_union([seen, comparison["gain"]])
-    state["alerts"].append({
-        "notified_at_utc": datetime.now(timezone.utc).isoformat(),
-        "snapshot_epoch": int(history["epoch_time"].max()),
-        "selected_area": area,
-        "details": {
-            key: str(value.date()) if isinstance(value, pd.Timestamp) else value
-            for key, value in hotspot.items()
-        },
-        "message": message,
-    })
-    save_notification_state(state, seen, comparison, history)
+    acknowledge(state, seen, comparison, history, area, hotspot, message)
     LOG.info("Telegram notification delivered")
     return 0
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dry-run", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--dry-run", action="store_true")
+    mode.add_argument("--prepare-map", type=Path, metavar="PUBLIC_DIRECTORY")
+    mode.add_argument("--notify-published", metavar="PUBLIC_URL")
+    mode.add_argument("--migrate-state-to-mongodb", action="store_true")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     load_dotenv(ROOT / ".env")
@@ -219,9 +293,27 @@ def main():
             LOG.info("Another hotspot check is running; skipping")
             return 0
         try:
-            return check(args.dry_run)
+            if args.migrate_state_to_mongodb:
+                # Import the server's existing ledger once; never overwrite it.
+                if not (ROOT / ".hotspot_notification_state.json").exists():
+                    raise ConfigurationError("Existing local notification ledger is required for migration")
+                history = load_history()
+                state, seen = load_notification_state(history, local=True)
+                state["seen_gain_wkb"] = seen.wkb_hex
+                with mongo_client() as client:
+                    client.geodb.hotspot_notifications.insert_one({"_id": STATE_ID, "state": state})
+                LOG.info("Notification ledger imported into MongoDB")
+                return 0
+            if args.notify_published:
+                notify_published(args.notify_published)
+                return 0
+            return check(args.dry_run, prepare_map=args.prepare_map)
+        except ConfigurationError as exc:
+            LOG.error("%s", exc)
+            return 1
         except Exception as exc:
-            LOG.error("Hotspot check failed (%s): %s", type(exc).__name__, exc)
+            # Driver errors can contain connection details. Never log exception text.
+            LOG.error("Hotspot check failed (%s); check configuration, history and state", type(exc).__name__)
             return 1
 
 

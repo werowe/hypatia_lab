@@ -32,6 +32,13 @@ obj/
 # DeepState project
 /deepstate/
 
+# Private DeepState runtime files (also protect explicitly added new files).
+.env
+telegram.env
+.hotspot_*
+__pycache__/
+_site/
+
 # Temporary/editor files
 *~
 *.swp

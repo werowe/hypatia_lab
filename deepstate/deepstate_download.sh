@@ -23,6 +23,12 @@ PY
 
 "$PYTHON_BIN" -u "$SCRIPT_DIR/download_deepstate.py"
 
+# Enable only after migrating the existing notification ledger to Actions.
+# Keep this cron downloader; let Actions be the sole notification runner.
+if [[ "${DEEPSTATE_CHECK_IN_ACTIONS:-0}" == "1" ]]; then
+    exit 0
+fi
+
 # Check only the historical-data load and gain selector after the download exits successfully.
 # The notebook environment already contains GeoPandas/Shapely.
 echo "===== $(date -Iseconds) DeepState hotspot check started ====="

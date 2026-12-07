@@ -1,5 +1,107 @@
 # Daily Ukrainian hotspot alerts
 
+## Public map on GitHub Pages
+
+`.github/workflows/deepstate-map.yml` reuses this checker and its geometry
+ledger; it does not rerun or alter the notebook. The notebook and
+`hotspot_selector.py` are unchanged. The workflow checks MongoDB daily at
+06:30 UTC and supports **Run workflow**. The server cron remains responsible
+for downloading data; the workflow only analyzes stored snapshots. Adjust the
+Actions schedule if necessary to follow the server's download time.
+
+A qualifying *unreported* change follows this order:
+
+1. `check_hotspot.py --prepare-map _site/deepstate` generates a standalone
+   Leaflet page from the selected area, unchanged selector measurements, and
+   the stored baseline/latest polygons. It embeds only geometry, public source
+   labels, dates, and measurements. It also writes a private pending record
+   outside `_site`; this record is never uploaded.
+2. Actions configures Pages, uploads only `_site`, and waits for successful
+   `deploy-pages` completion. Generation/deployment failures cannot send an
+   alert or acknowledge the detected gain.
+3. `check_hotspot.py --notify-published <public-url>` uses the existing Telegram
+   delivery function, adds the public map link, and acknowledges the same full
+   comparison geometry as the original checker.
+
+No gain above `MIN_GAIN_KM2`, or no qualifying unreported gain, exits **zero**,
+does not upload/deploy a map and does not contact Telegram. The previous map
+remains public. Internal state pruning on no-gain checks is preserved.
+The first public page is created only after the first qualifying unreported
+change; previously acknowledged gains are not republished just to seed Pages.
+
+Public URL (after the first successful qualifying deployment):
+
+<https://werowe.github.io/hypatia_lab/deepstate/>
+
+The page provides drag-to-pan, mouse-wheel zoom, +/− controls, a return-to-area
+button, baseline/latest layer selection, the yellow analysis boundary, all
+reported measurements and the notebook's source attribution/uncertainty
+notes. It embeds the comparison snapshots instead of fetching a possibly
+newer live map, so its polygons agree with the reported dates. Leaflet 1.9.4
+and OpenStreetMap tiles need internet access; no Google Maps key is used.
+
+### One-time configuration and state handoff
+
+Do this handoff before enabling the workflow. **Use one notification runner**:
+do not leave the cron checker running alongside Actions with a separate local
+ledger. The download operation continues on the server.
+
+1. Set `DEEPSTATE_CHECK_IN_ACTIONS=1` in the server cron environment (for
+   example, prefix its existing command with `DEEPSTATE_CHECK_IN_ACTIONS=1`).
+   Wait for any already-running checker to finish. With this flag the existing
+   wrapper still downloads, then skips its local notification check. Its
+   default behavior is unchanged without the flag.
+2. Update the server checkout, retaining `.env`, `telegram.env` and especially
+   `.hotspot_notification_state.json`. From `deepstate/`, run with the existing
+   checker interpreter:
+
+   ```bash
+   /home/werowe/venvs/main/bin/python check_hotspot.py --migrate-state-to-mongodb
+   ```
+
+   This imports the current ledger into `geodb.hotspot_notifications`, document
+   `_id=hotspot-notifications-v2`. It migrates legacy snapshot state using the
+   existing migration logic and refuses to overwrite an existing MongoDB
+   ledger. It also refuses to initialize from a missing local file: restore the
+   server's actual ledger instead of resetting duplicate protection. Back it
+   up before handoff. The MongoDB user needs read access to `geodb.geodata` and
+   read/write access to `geodb.hotspot_notifications`. Actions fails closed if
+   the migrated ledger is absent; no cache or public Git branch stores it.
+3. In repository **Settings → Secrets and variables → Actions**, configure the
+   existing names: `MONGODB_USER`, `MONGODB_PWD`, `CLUSTER`,
+   `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, and `TELEGRAM_MESSAGE_ID`.
+   `BOT_TOKEN` and `CHANNEL_ID` remain accepted aliases. Copy the existing
+   message ID (`7` in the documented server setup). Actions requires a message
+   ID so delivery retries edit the same message rather than creating duplicate
+   posts if delivery succeeded just before a state-write failure. Do not copy
+   any secret into source files, workflow literals, or generated HTML.
+4. Permit Actions runners to connect to MongoDB under your cluster's network
+   access policy. GitHub-hosted runners do not have a single fixed outbound IP;
+   use a permitted self-hosted runner if fixed egress is required.
+5. In **Settings → Pages → Build and deployment → Source**, select **GitHub
+   Actions**. Permit the `main` branch in the `github-pages` environment.
+   Enable repository Actions if disabled. No personal access token is needed:
+   deployment uses the workflow's `GITHUB_TOKEN` and OIDC permissions.
+6. With the changes on `main`, run **Actions → DeepState map → Run
+   workflow**. A successful no-op is expected if the ledger already covers the
+   available gains. Confirm the next qualifying run deploys before notifying.
+
+Actions serializes the whole check/publication/acknowledgement sequence. MongoDB
+persists the original geometry ledger across runners. A failed Telegram edit
+remains retryable; an unchanged successful edit is already handled by the
+existing delivery function. Keep the workflow's required message-ID setting
+to preserve retry safety. Do not manually invoke `--notify-published` before a
+deployment has succeeded; Actions supplies its confirmed deployment URL.
+
+Regression checks (no live Telegram messages or MongoDB needed):
+
+```bash
+python -m unittest -v test_hotspot_notifications test_map_publication
+```
+
+The existing server-only operation below remains available when Actions is
+not enabled. Once migrated to Actions, keep its local checker disabled.
+
 The existing 05:00 cron entry on walker-server runs `deepstate_download.sh`.
 After `download_deepstate.py` exits successfully, the wrapper runs
 `check_hotspot.py` with `/home/werowe/venvs/main/bin/python`. The notebook,

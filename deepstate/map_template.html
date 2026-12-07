@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeepState battlefield changes · Walker Rowe</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #162237; background: #f3f5f8; font: 16px/1.5 system-ui, sans-serif; }
+    header, aside { padding: 1.25rem 1.5rem; }
+    header { background: #14243a; color: white; }
+    h1 { font-size: 1.5rem; margin: 0; }
+    header p { margin: .25rem 0 0; }
+    main { display: grid; grid-template-columns: minmax(0, 1fr) 25rem; }
+    #map { height: 78vh; min-height: 480px; }
+    aside { background: white; }
+    h2 { font-size: 1.1rem; margin: .25rem 0 .75rem; }
+    dl { margin: 0; }
+    dt { color: #4a576b; margin-top: .75rem; }
+    dd { margin: 0; font-size: 1.3rem; font-weight: 650; }
+    .ua { color: #1746c7; } .ru { color: #b51f1f; } .gray { color: #805100; }
+    button { font: inherit; margin-top: 1rem; padding: .5rem .75rem; cursor: pointer; }
+    .notes { max-width: 1000px; padding: 1.5rem; }
+    a { color: #1746c7; } li { margin-bottom: .5rem; }
+    .legend { font-size: .9rem; }
+    @media (max-width: 850px) { main { display: block; } #map { height: 62vh; min-height: 350px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>DeepState battlefield changes</h1>
+    <p>Walker Rowe analysis · <span id="period"></span></p>
+  </header>
+  <main>
+    <div id="map" aria-label="Interactive battlefield map"></div>
+    <aside>
+      <h2>Selected analysis area</h2>
+      <p class="legend">Yellow outline: analysis area. Blue: liberated; red: occupied; gray: contested or unknown.</p>
+      <dl>
+        <dt id="gain-label" class="ua"></dt><dd id="gain" class="ua"></dd>
+        <dt>Of which newly detected</dt><dd id="new-gain"></dd>
+        <dt class="gray">UA pressure (occ→gray)</dt><dd id="pressure" class="gray"></dd>
+        <dt class="ru">RU newly mapped occupied</dt><dd id="occupied" class="ru"></dd>
+      </dl>
+      <p id="method"></p>
+      <p id="bounds"></p>
+      <button id="reset" type="button">Return to analysis area</button>
+      <p>Drag to pan. Use the mouse wheel or + / − controls to zoom. Switch comparison snapshots with the layers control.</p>
+    </aside>
+  </main>
+  <section class="notes">
+    <h2>Source and interpretation</h2>
+    <p><a href="https://deepstatemap.live/en#6/49.4383200/32.0526800">DeepStateMap.Live data</a> ·
+      <a href="https://github.com/werowe/hypatia_lab/blob/main/deepstate/time_series_whole_country.ipynb">Source notebook</a></p>
+    <p>DeepState supplies the underlying battlefield geometries, labels, classifications, and snapshot times;
+      this analysis does not independently verify those source observations.</p>
+    <ul>
+      <li>The Ukrainian figure is the selected occupied-to-liberated transition (or the documented newly liberated fallback).
+        “Confirmed reclaimed” refers to that source-map transition.</li>
+      <li>The Russian figure is newly mapped occupied geometry, not an independently verified statement that Russia captured Ukrainian-controlled land.</li>
+      <li>Occupied-to-gray measures land classified as occupied at baseline and gray/unknown at the latest comparison date.
+        It is a pressure indicator; gray territory is contested or unknown, not confirmed liberated territory.</li>
+      <li>Source revisions or reclassifications can change the measured geometry. The figures describe separate directions, not a computed net gain.</li>
+      <li>The selected 15 km window is a viewing and analysis region. Its entire area is not counted as changed territory;
+        the detector measures exact changed geometry in EPSG:3035.</li>
+    </ul>
+    <p id="settings"></p>
+    <p>The map embeds the stored baseline and latest comparison polygons. It remains at the last qualifying detection when no new gain meets the threshold.</p>
+    <p>Concepts, project design, and most code: Walker Rowe. AI tools were used to review, debug, document, and enhance this work.</p>
+  </section>
+  <noscript>Enable JavaScript to use the interactive map.</noscript>
+  <script id="analysis" type="application/json">__ANALYSIS_JSON__</script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    const data = JSON.parse(document.getElementById('analysis').textContent);
+    const h = data.hotspot;
+    const text = (id, value) => { document.getElementById(id).textContent = value; };
+    const km2 = value => `${value.toFixed(3)} km²`;
+    text('period', `${h.baseline_date} – ${h.latest_date}`);
+    text('gain-label', h.method === 'occupied to liberated' ? 'UA confirmed reclaimed' : 'UA newly mapped liberated');
+    text('gain', km2(h.gain_km2_in_window));
+    text('new-gain', km2(h.new_gain_km2_in_window));
+    text('pressure', km2(h.occupied_to_gray_km2_in_window));
+    text('occupied', km2(h.newly_occupied_km2_in_window));
+    text('method', `Selection method: ${h.method}.`);
+    text('settings', `Lookback: ${data.lookback_days} days (actual comparison dates shown above). Minimum unreported gain: ${data.min_gain_km2} km²; window: 15 km; stride: 5 km.`);
+    const tl = data.area.top_left, br = data.area.bottom_right;
+    text('bounds', `Bounds (lat, lon): TL ${tl.map(v => v.toFixed(4)).join(', ')}; BR ${br.map(v => v.toFixed(4)).join(', ')}.`);
+    const bounds = [[br[0], tl[1]], [tl[0], br[1]]];
+    const map = L.map('map', {scrollWheelZoom: true, zoomControl: true, preferCanvas: true})
+      .fitBounds(bounds, {padding: [30, 30]});
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+    const colors = {liberated: 'blue', occupied: 'red', gray: 'gray'};
+    function layer(key) {
+      return L.geoJSON(data.snapshots[key], {
+        style: f => ({color: '#182030', weight: 1, fillColor: colors[f.properties.status], fillOpacity: 0.4}),
+        onEachFeature: (feature, polygon) => {
+          const label = document.createElement('span');
+          label.textContent = `${feature.properties.name} · ${h[key]}`;
+          polygon.bindTooltip(label);
+        }
+      });
+    }
+    const before = layer('baseline_date');
+    const latest = layer('latest_date').addTo(map);
+    const area = L.rectangle(bounds, {color: '#ffd900', weight: 3, fill: false}).addTo(map);
+    L.control.layers({[`Latest · ${h.latest_date}`]: latest, [`Baseline · ${h.baseline_date}`]: before}, {'Analysis area': area}).addTo(map);
+    L.control.scale().addTo(map);
+    const reset = () => map.fitBounds(bounds, {padding: [30, 30]});
+    document.getElementById('reset').addEventListener('click', reset);
+    reset();
+  </script>
+</body>
+</html>
