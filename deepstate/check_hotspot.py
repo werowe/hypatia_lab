@@ -103,16 +103,25 @@ def send_telegram(message):
 def format_message(area, hotspot):
     lat = (area["top_left"][0] + area["bottom_right"][0]) / 2
     lon = (area["top_left"][1] + area["bottom_right"][1]) / 2
+    if hotspot["method"] == "occupied to liberated":
+        liberated_label = "Mapped occupied → Ukrainian liberated"
+        basis = "The map changed from occupied to liberated classification."
+    else:
+        liberated_label = "Added to Ukrainian liberated layer"
+        basis = "Prior occupied status is not established by this comparison."
     return (
-        "DeepState: new Ukrainian gain\n"
-        f"{hotspot['baseline_date'].date()} → {hotspot['latest_date'].date()}"
-        f" | {hotspot['method']}\n"
-        f"15 km hotspot: gain {hotspot['gain_km2_in_window']:.3f} km²"
-        f" ({hotspot['new_gain_km2_in_window']:.3f} newly detected); "
-        f"newly mapped occupied {hotspot['newly_occupied_km2_in_window']:.3f} km²; "
-        f"occupied→gray {hotspot['occupied_to_gray_km2_in_window']:.3f} km²\n"
-        f"Bounds (lat, lon): TL {area['top_left'][0]:.4f}, {area['top_left'][1]:.4f}"
-        f" | BR {area['bottom_right'][0]:.4f}, {area['bottom_right'][1]:.4f}\n"
+        "DeepState: local map changes\n"
+        f"Snapshots: {hotspot['baseline_date'].date()} → {hotspot['latest_date'].date()}\n"
+        "Area: 15 km × 15 km search window\n\n"
+        f"{liberated_label}: {hotspot['gain_km2_in_window']:.3f} km²"
+        f" ({hotspot['new_gain_km2_in_window']:.3f} not previously reported by this monitor).\n"
+        f"{basis}\n"
+        f"Added to Russian-occupied layer: {hotspot['newly_occupied_km2_in_window']:.3f} km².\n"
+        f"Russian-occupied → gray/unknown: {hotspot['occupied_to_gray_km2_in_window']:.3f} km².\n\n"
+        "Map changes may include corrections. These figures do not establish a net "
+        "territorial gain or independently verify battlefield gains/losses.\n\n"
+        f"Bounds (lat, lon): top-left {area['top_left'][0]:.4f}, {area['top_left'][1]:.4f}"
+        f" | bottom-right {area['bottom_right'][0]:.4f}, {area['bottom_right'][1]:.4f}\n"
         f"https://deepstatemap.live/en#12/{lat:.6f}/{lon:.6f}"
     )
 

@@ -77,9 +77,13 @@ class NotificationTests(unittest.TestCase):
     def test_message_contains_requested_fields_and_area(self):
         self.run_check(history(FIRST))
         message = self.telegram.call_args.args[0]
-        for value in ("2026-11-01", "2026-11-05", "occupied to liberated",
-                      "gain 4.000 km²", "newly mapped occupied 1.000 km²",
-                      "occupied→gray 0.250 km²", "TL ", "BR ", "https://deepstatemap.live"):
+        for value in ("DeepState: local map changes", "2026-11-01", "2026-11-05",
+                      "15 km × 15 km", "Mapped occupied → Ukrainian liberated: 4.000 km²",
+                      "not previously reported by this monitor",
+                      "Added to Russian-occupied layer: 1.000 km²",
+                      "Russian-occupied → gray/unknown: 0.250 km²",
+                      "do not establish a net territorial gain",
+                      "top-left ", "bottom-right ", "https://deepstatemap.live"):
             self.assertIn(value, message)
         self.assertLess(len(message), 1000)
         self.assertEqual(len(self.state()["alerts"]), 1)
