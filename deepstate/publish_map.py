@@ -12,6 +12,23 @@ from shapely.geometry import mapping
 from hotspot_selector import _deepstate_status, LOOKBACK_DAYS, MIN_GAIN_KM2
 
 
+def generate_recorded_map(history, state, directory):
+    """Render the newest acknowledged alert with its original dates and metrics."""
+    alerts = state.get("alerts", [])
+    if not alerts:
+        raise ValueError("No recorded qualifying change is available to publish")
+    alert = max(alerts, key=lambda a: a["notified_at_utc"])
+    epoch = int(alert["snapshot_epoch"])
+    if not (history["epoch_time"] == epoch).any():
+        raise ValueError("The recorded qualifying snapshot is unavailable")
+    # Later snapshots on the same calendar date must not enter this replay.
+    recorded_history = history.loc[history["epoch_time"] <= epoch]
+    hotspot = dict(alert["details"])
+    for key in ("baseline_date", "latest_date"):
+        hotspot[key] = pd.Timestamp(hotspot[key])
+    generate_map(recorded_history, alert["selected_area"], hotspot, directory)
+
+
 def generate_map(history, area, hotspot, directory):
     """Export only source geometry/labels and public analysis results.
 

@@ -112,6 +112,43 @@ class MapPublicationTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'Migrate notification state'):
                 self.prepare(frame)
 
+    def test_recorded_replay_publishes_without_notifying_or_changing_state(self):
+        frame = history(FIRST)
+        self.run_check(frame)
+        self.telegram.reset_mock()
+        ledger = self.root / '.hotspot_notification_state.json'
+        before = ledger.read_bytes()
+        with patch.object(notifier, 'load_history', return_value=frame), \
+                patch.object(notifier, 'prepare_hotspot_comparison', side_effect=AssertionError('Detector must not run')):
+            notifier.publish_last_recorded(self.output)
+        self.telegram.assert_not_called()
+        self.assertEqual(ledger.read_bytes(), before)
+        self.assertFalse((self.root / '.hotspot_pending_map.json').exists())
+        self.assertEqual(self.github_output.read_text(), 'publish=true\n')
+        page = (self.output / 'index.html').read_text()
+        payload = json.loads(page.split('type="application/json">')[1].split('</script>')[0])
+        self.assertEqual(payload['hotspot'], self.state()['alerts'][-1]['details'])
+        self.assertEqual(payload['area'], self.state()['alerts'][-1]['selected_area'])
+
+    def test_recorded_replay_selects_newest_alert_and_excludes_later_snapshots(self):
+        from publish_map import generate_recorded_map
+        first = history(FIRST)
+        self.run_check(first)
+        second = history(FIRST + [('2026-11-06', ('A', 'B'), True, True)])
+        self.run_check(second)
+        later = history(FIRST + [('2026-11-06', ('A', 'B'), True, True),
+                                 ('2026-11-07', ('A', 'B', 'T'), True, True)])
+        state = self.state()
+        state['alerts'].reverse()  # Selection must not depend on list order.
+        with patch('publish_map.generate_map') as generate:
+            generate_recorded_map(later, state, self.output)
+        frame, area, details, _ = generate.call_args.args
+        self.assertEqual(int(frame['epoch_time'].max()), int(second['epoch_time'].max()))
+        self.assertEqual(str(details['latest_date'].date()), '2026-11-06')
+        self.assertAlmostEqual(details['new_gain_km2_in_window'], 1.0, places=5)
+        with self.assertRaisesRegex(ValueError, 'No recorded qualifying change'):
+            generate_recorded_map(later, {'alerts': []}, self.output)
+
 
 class NotebookCompatibilityTests(unittest.TestCase):
     def test_notebook_selection_and_measurements_are_preserved(self):

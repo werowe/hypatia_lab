@@ -231,6 +231,18 @@ def notify_published(map_url):
     LOG.info("Published-map Telegram notification delivered")
 
 
+def publish_last_recorded(directory):
+    """Explicit, publication-only replay; never notify or acknowledge a gain."""
+    from publish_map import generate_recorded_map
+    history = load_history()
+    state, _ = load_notification_state(history)
+    generate_recorded_map(history, state, directory)
+    if os.getenv("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+            output.write("publish=true\n")
+    LOG.info("Recorded-change map generated; no Telegram or detection-state update")
+
+
 def check(dry_run=False, *, prepare_map=None):
     pending_path = ROOT / ".hotspot_pending_map.json"
     if prepare_map is not None:
@@ -288,6 +300,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--dry-run", action="store_true")
     mode.add_argument("--prepare-map", type=Path, metavar="PUBLIC_DIRECTORY")
+    mode.add_argument("--publish-last-recorded", type=Path, metavar="PUBLIC_DIRECTORY")
     mode.add_argument("--notify-published", metavar="PUBLIC_URL")
     mode.add_argument("--migrate-state-to-mongodb", action="store_true")
     args = parser.parse_args()
@@ -315,6 +328,9 @@ def main():
                 return 0
             if args.notify_published:
                 notify_published(args.notify_published)
+                return 0
+            if args.publish_last_recorded:
+                publish_last_recorded(args.publish_last_recorded)
                 return 0
             return check(args.dry_run, prepare_map=args.prepare_map)
         except ConfigurationError as exc:

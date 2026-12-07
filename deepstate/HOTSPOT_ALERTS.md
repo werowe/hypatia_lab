@@ -29,6 +29,15 @@ remains public. Internal state pruning on no-gain checks is preserved.
 The first public page is created only after the first qualifying unreported
 change; previously acknowledged gains are not republished just to seed Pages.
 
+An explicit publication-only exception is available for initial previews:
+**Run workflow → publish_recorded_change**. This renders the most recent
+acknowledged alert's saved area, original measurements and comparison dates,
+using only history up to its recorded snapshot epoch. It never reruns detection,
+sends Telegram, writes pending notifications or changes the ledger. Normal
+scheduled/manual runs keep the existing new-change gate. The matching CLI is
+`check_hotspot.py --publish-last-recorded _site/deepstate`.
+The site root links/redirects to `deepstate/`, including under a custom domain.
+
 Public URL (after the first successful qualifying deployment):
 
 <https://werowe.github.io/hypatia_lab/deepstate/>
