@@ -4,10 +4,20 @@
 
 `.github/workflows/deepstate-map.yml` reuses this checker and its geometry
 ledger; it does not rerun or alter the notebook. The notebook and
-`hotspot_selector.py` are unchanged. The workflow checks MongoDB daily at
-06:30 UTC and supports **Run workflow**. The server cron remains responsible
-for downloading data; the workflow only analyzes stored snapshots. Adjust the
-Actions schedule if necessary to follow the server's download time.
+`hotspot_selector.py` are unchanged. The workflow runs daily at 06:30 UTC and
+supports **Run workflow**. Normal runs now execute `download_deepstate.py`
+first, store/verify the source snapshot in MongoDB, and only then analyze it.
+The same existing Actions secrets cover the entire pipeline; no server or cron
+job is required. After a successful full Actions run, remove the old server's
+`deepstate_download.sh` cron entry to avoid running two downloaders.
+
+The downloader retains the existing epoch-inclusive `doc_hash` format and
+requires the existing unique hash index. Duplicate inserts on reruns are
+successful no-ops. HTTP errors, malformed/empty responses, nonduplicate write
+errors and incomplete storage fail the run before analysis, Pages or Telegram.
+Logs omit raw driver errors and credential-bearing connection strings.
+Publication-only replays (`publish_recorded_change`) skip downloading and use
+the previously stored snapshot history.
 
 A qualifying *unreported* change follows this order:
 
@@ -62,7 +72,9 @@ and OpenStreetMap tiles need internet access; no Google Maps key is used.
 
 Do this handoff before enabling the workflow. **Use one notification runner**:
 do not leave the cron checker running alongside Actions with a separate local
-ledger. The download operation continues on the server.
+ledger. The steps below describe the original ledger migration. That migration
+is already complete for walker-server. Downloads now run in Actions too, so
+the old cron entry can be removed after a verified full Actions run.
 
 1. Set `DEEPSTATE_CHECK_IN_ACTIONS=1` in the server cron environment (for
    example, prefix its existing command with `DEEPSTATE_CHECK_IN_ACTIONS=1`).
@@ -117,16 +129,16 @@ deployment has succeeded; Actions supplies its confirmed deployment URL.
 Regression checks (no live Telegram messages or MongoDB needed):
 
 ```bash
-python -m unittest -v test_hotspot_notifications test_map_publication
+python -m unittest -v test_hotspot_notifications test_map_publication test_download_deepstate
 ```
 
-The existing server-only operation below remains available when Actions is
-not enabled. Once migrated to Actions, keep its local checker disabled.
+The legacy server-only operation below remains available as a manual fallback.
+Once the full Actions pipeline is enabled, keep its old cron entry removed.
 
-The existing 05:00 cron entry on walker-server runs `deepstate_download.sh`.
-After `download_deepstate.py` exits successfully, the wrapper runs
-`check_hotspot.py` with `/home/werowe/venvs/main/bin/python`. The notebook,
-downloader and cron schedule are unchanged.
+The legacy 05:00 cron entry on walker-server runs `deepstate_download.sh`.
+That wrapper downloads first, then skips its local checker when
+`DEEPSTATE_CHECK_IN_ACTIONS=1`. Actions now performs both operations itself;
+the wrapper is not used by the GitHub workflow.
 
 ## Calculation and Telegram message
 

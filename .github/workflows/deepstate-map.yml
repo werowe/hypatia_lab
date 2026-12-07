@@ -11,8 +11,7 @@ on:
         description: 'Check the bot can post to the channel without sending a message'
         type: boolean
         default: false
-  # The existing server cron remains responsible for downloading snapshots.
-  # Check after its documented 05:00 run; manual dispatch is also available.
+  # One daily pipeline owns download, analysis, map publication and notification.
   schedule:
     - cron: '30 6 * * *'
 
@@ -49,6 +48,9 @@ jobs:
           python-version: '3.14'
       - name: Install existing checker dependencies
         run: python -m pip install geopandas pandas shapely pymongo python-dotenv certifi requests
+      - name: Download latest DeepState snapshot into MongoDB
+        if: ${{ !inputs.publish_recorded_change }}
+        run: python deepstate/download_deepstate.py
       - name: Verify Telegram posting permission without sending
         if: inputs.verify_telegram
         env:
