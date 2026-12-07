@@ -204,6 +204,41 @@ class SelectorCompatibilityTests(unittest.TestCase):
 
 
 class TelegramResponseTests(unittest.TestCase):
+    def test_read_only_verification_checks_permission_without_posting(self):
+        with patch.dict(os.environ, {'TELEGRAM_BOT_TOKEN': 'test-token',
+                                    'TELEGRAM_CHAT_ID': '@test'}, clear=True), \
+                patch.object(notifier.requests, 'get') as get, \
+                patch.object(notifier.requests, 'post') as post:
+            get.return_value.ok = True
+            get.return_value.json.side_effect = [
+                {'ok': True, 'result': {'id': 42}},
+                {'ok': True, 'result': {'status': 'administrator', 'can_post_messages': True}},
+            ]
+            notifier.verify_telegram()
+            self.assertEqual(get.call_count, 2)
+            self.assertEqual(get.call_args.kwargs['params'], {'chat_id': '@test', 'user_id': 42})
+            post.assert_not_called()
+
+    def test_read_only_verification_rejects_missing_post_permission(self):
+        with patch.dict(os.environ, {'TELEGRAM_BOT_TOKEN': 'test-token',
+                                    'TELEGRAM_CHAT_ID': '@test'}, clear=True), \
+                patch.object(notifier.requests, 'get') as get:
+            get.return_value.ok = True
+            get.return_value.json.side_effect = [
+                {'ok': True, 'result': {'id': 42}},
+                {'ok': True, 'result': {'status': 'administrator', 'can_post_messages': False}},
+            ]
+            with self.assertRaisesRegex(notifier.ConfigurationError, 'posting permission'):
+                notifier.verify_telegram()
+
+    def test_read_only_network_failure_never_exposes_token_url(self):
+        with patch.dict(os.environ, {'TELEGRAM_BOT_TOKEN': 'test-token',
+                                    'TELEGRAM_CHAT_ID': '@test'}, clear=True), \
+                patch.object(notifier.requests, 'get', side_effect=notifier.requests.RequestException('https://api.telegram.org/bottest-token/getMe')):
+            with self.assertRaises(notifier.ConfigurationError) as error:
+                notifier.verify_telegram()
+            self.assertNotIn('test-token', str(error.exception))
+
     def test_retry_of_already_delivered_edit_can_record_state(self):
         with patch.dict(os.environ, {"TELEGRAM_BOT_TOKEN": "test-token",
                                     "TELEGRAM_CHAT_ID": "@test",

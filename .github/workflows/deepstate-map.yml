@@ -7,6 +7,10 @@ on:
         description: 'Publish the latest recorded qualifying change only (no Telegram or ledger changes)'
         type: boolean
         default: false
+      verify_telegram:
+        description: 'Check the bot can post to the channel without sending a message'
+        type: boolean
+        default: false
   # The existing server cron remains responsible for downloading snapshots.
   # Check after its documented 05:00 run; manual dispatch is also available.
   schedule:
@@ -45,6 +49,12 @@ jobs:
           python-version: '3.14'
       - name: Install existing checker dependencies
         run: python -m pip install geopandas pandas shapely pymongo python-dotenv certifi requests
+      - name: Verify Telegram posting permission without sending
+        if: inputs.verify_telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN || secrets.BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || secrets.CHANNEL_ID }}
+        run: python deepstate/check_hotspot.py --verify-telegram
       - name: Check for a qualifying unreported change and generate map
         id: analysis
         env:

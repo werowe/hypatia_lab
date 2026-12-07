@@ -13,6 +13,12 @@
     header { background: #14243a; color: white; }
     h1 { font-size: 1.5rem; margin: 0; }
     header p { margin: .25rem 0 0; }
+    header a { color: #c5dcff; }
+    .subscribe { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      padding: 1rem 1.5rem; background: #e8f0ff; border-bottom: 1px solid #becfe9; }
+    .subscribe p { margin: 0; }
+    .subscribe a { display: inline-block; padding: .6rem 1rem; background: #1746c7; color: white;
+      border-radius: .3rem; font-weight: 650; }
     main { display: grid; grid-template-columns: minmax(0, 1fr) 25rem; }
     #map { height: 78vh; min-height: 480px; }
     aside { background: white; }
@@ -31,8 +37,16 @@
 <body>
   <header>
     <h1>DeepState battlefield changes</h1>
+    <p>This web page and Telegram channel show changes in the front lines in the war in Ukraine.
+      It was built by Ukrainian students at
+      <a href="https://hypatiaacademy.io/">Hypatia Academy System</a>.</p>
+    <p>Created through Hypatia’s free computer engineering course.</p>
     <p>Walker Rowe analysis · <span id="period"></span></p>
   </header>
+  <section class="subscribe" aria-label="Battlefield updates">
+    <p><strong>Want updates on changes to the battlefield?</strong><br>Subscribe to our Telegram channel.</p>
+    <a href="https://t.me/trump_leaves_office">Subscribe on Telegram</a>
+  </section>
   <main>
     <div id="map" aria-label="Interactive battlefield map"></div>
     <aside>

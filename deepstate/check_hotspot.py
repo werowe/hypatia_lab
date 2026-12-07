@@ -100,6 +100,32 @@ def send_telegram(message):
                            f"error {result.get('error_code', 'unknown')})")
 
 
+def verify_telegram():
+    """Check the configured channel's bot permissions without posting anything."""
+    token, chat = telegram_settings()
+
+    def read(method, params=None):
+        try:
+            response = requests.get(
+                f"https://api.telegram.org/bot{token}/{method}",
+                params=params, timeout=(10, 30),
+            )
+            result = response.json()
+        except (requests.RequestException, ValueError):
+            # Exceptions may contain the token-bearing URL.
+            raise ConfigurationError("Telegram read-only verification request failed") from None
+        if not response.ok or not result.get("ok"):
+            raise ConfigurationError("Telegram read-only verification was rejected")
+        return result["result"]
+
+    bot = read("getMe")
+    member = read("getChatMember", {"chat_id": chat, "user_id": bot["id"]})
+    if not (member.get("status") == "creator" or
+            (member.get("status") == "administrator" and member.get("can_post_messages"))):
+        raise ConfigurationError("Configured Telegram bot lacks channel posting permission")
+    LOG.info("Telegram bot and channel posting permission verified; no message sent")
+
+
 def format_message(area, hotspot):
     lat = (area["top_left"][0] + area["bottom_right"][0]) / 2
     lon = (area["top_left"][1] + area["bottom_right"][1]) / 2
@@ -301,6 +327,7 @@ def main():
     mode.add_argument("--dry-run", action="store_true")
     mode.add_argument("--prepare-map", type=Path, metavar="PUBLIC_DIRECTORY")
     mode.add_argument("--publish-last-recorded", type=Path, metavar="PUBLIC_DIRECTORY")
+    mode.add_argument("--verify-telegram", action="store_true")
     mode.add_argument("--notify-published", metavar="PUBLIC_URL")
     mode.add_argument("--migrate-state-to-mongodb", action="store_true")
     args = parser.parse_args()
@@ -315,6 +342,9 @@ def main():
             LOG.info("Another hotspot check is running; skipping")
             return 0
         try:
+            if args.verify_telegram:
+                verify_telegram()
+                return 0
             if args.migrate_state_to_mongodb:
                 # Import the server's existing ledger once; never overwrite it.
                 if not (ROOT / ".hotspot_notification_state.json").exists():

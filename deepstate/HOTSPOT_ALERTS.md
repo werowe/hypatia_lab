@@ -37,6 +37,15 @@ sends Telegram, writes pending notifications or changes the ledger. Normal
 scheduled/manual runs keep the existing new-change gate. The matching CLI is
 `check_hotspot.py --publish-last-recorded _site/deepstate`.
 The site root links/redirects to `deepstate/`, including under a custom domain.
+The canonical public map is <https://walkerrowe.com/deepstate/>. Future normal
+qualifying runs deploy to that same Pages site, then append its confirmed
+deployment URL to Telegram. No-change runs keep the existing page and send nothing.
+
+For a live credential/permission check without posting, use **Run workflow →
+verify_telegram** (or `check_hotspot.py --verify-telegram`). This only calls
+Telegram's read-only `getMe` and `getChatMember` endpoints. It can be combined
+with `publish_recorded_change` to refresh page content without an alert or
+ledger update. Scheduled runs leave both manual options off.
 
 Public URL (after the first successful qualifying deployment):
 
