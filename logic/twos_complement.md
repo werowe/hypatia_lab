@@ -21,17 +21,9 @@ Here, `flipped_B` is B with each bit flipped:
 
 To calculate the result, take the remainder after dividing the sum by `2^n`:
 
-`(A + flipped_B + 1) mod 2^n`
+`(A + flipped_B + 1) mod 2^n` 
 
-This gives the same n-bit result as `A - B`.
-
-Look at the examples below and then you will understand that.  
-
-# Example Rules and Explanation
-
-If B > A then A - B will be negative.  So we interpret the result bits as a signed two's-complement number.  The examples below explain what that means.  
-
-Note that you could use A and B signed as well and the subtractor will still work.  Example 3 below shows that.  
+This gives the n-bit result of A - B. If A < B, the result wraps around modulo $2^n$; interpret the resulting bits as a two’s-complement number to read the negative difference.
 
 
 # Example One
