@@ -4,6 +4,8 @@ This document describes an algorithm and approach to automatically find the larg
 
 It downloads historical battlefield map snapshots from DeepState, stores every snapshot in MongoDB, and uses GeoPandas to calculate how occupied, contested, and liberated areas change over time.
 
+The published web map uses [OpenFreeMap](https://openfreemap.org/) vector tiles through MapLibre inside Leaflet. Place labels prefer English names (`name:en` / `name_en`) and otherwise use Latin transliterations (`name:latin`); local-script `name` and `name:nonlatin` are deliberately excluded. Road-number shields are preserved. No API key is required. If the vector basemap cannot initialize, the [FOSSGIS/OpenStreetMap German style](https://openstreetmap.de/germanstyle/) provides a raster fallback with Latin transliterations below the local names, and the page explains that fallback. Names are baked into raster tiles, so changing the page language cannot change standard OpenStreetMap tiles' Cyrillic labels. The background choice does not change DeepState's battlefield polygons, dates, or area calculations.
+
 The method searches the battlefield using overlapping 15 × 15 km windows, allowing it to detect concentrated changes even when they cross oblast boundaries. It also classifies changes in active battle areas (coded gray) as gains in favor of Ukraine based on the area's previous state.
 
 ## Contact

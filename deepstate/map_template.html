@@ -6,6 +6,7 @@
   <title>DeepState battlefield changes · Walker Rowe</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.15.0/dist/maplibre-gl.css">
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; color: #162237; background: #f3f5f8; font: 16px/1.5 system-ui, sans-serif; }
@@ -62,6 +63,7 @@
       <p id="bounds"></p>
       <button id="reset" type="button">Return to analysis area</button>
       <p>Drag to pan. Use the mouse wheel or + / − controls to zoom. Switch comparison snapshots with the layers control.</p>
+      <p id="map-labels">Place names use English names where available, otherwise Latin transliterations.</p>
     </aside>
   </main>
   <section class="notes">
@@ -88,6 +90,8 @@
   <script id="analysis" type="application/json">__ANALYSIS_JSON__</script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://unpkg.com/maplibre-gl@5.15.0/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.2/leaflet-maplibre-gl.js"></script>
   <script>
     const data = JSON.parse(document.getElementById('analysis').textContent);
     const h = data.hotspot;
@@ -104,11 +108,35 @@
     const tl = data.area.top_left, br = data.area.bottom_right;
     text('bounds', `Bounds (lat, lon): TL ${tl.map(v => v.toFixed(4)).join(', ')}; BR ${br.map(v => v.toFixed(4)).join(', ')}.`);
     const bounds = [[br[0], tl[1]], [tl[0], br[1]]];
-    const map = L.map('map', {scrollWheelZoom: true, zoomControl: true, preferCanvas: true})
+    const map = L.map('map', {scrollWheelZoom: true, zoomControl: true, preferCanvas: true, minZoom: 1, maxZoom: 19})
       .fitBounds(bounds, {padding: [30, 30]});
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    }).addTo(map);
+    function latinLabels(style) {
+      for (const layer of style.layers) {
+        const field = layer.layout?.['text-field'];
+        if (layer.type === 'symbol' && field && JSON.stringify(field).includes('name')) {
+          // Never fall back to name/name:nonlatin: those can be Cyrillic.
+          layer.layout['text-field'] = ['coalesce', ['get', 'name:en'], ['get', 'name_en'], ['get', 'name:latin'], ''];
+        }
+      }
+      return style;
+    }
+    async function addLatinBasemap() {
+      try {
+        const response = await fetch('https://tiles.openfreemap.org/styles/liberty');
+        if (!response.ok) throw new Error('Basemap style unavailable');
+        const style = latinLabels(await response.json());
+        L.maplibreGL({style}).addTo(map);
+      } catch (error) {
+        // Browsers without WebGL can still show readable romanized place names.
+        L.tileLayer('https://tile.openstreetmap.de/{z}/{x}/{y}.png', {
+          maxNativeZoom: 18, maxZoom: 19,
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · Tiles: <a href="https://openstreetmap.de/germanstyle/">FOSSGIS</a>'
+        }).addTo(map);
+        text('map-labels', 'Using the fallback map: Latin transliterations appear below local names.');
+        console.warn('Latin vector basemap unavailable; using romanized raster labels.', error);
+      }
+    }
+    addLatinBasemap();
     const colors = {liberated: 'blue', occupied: 'red', gray: 'gray'};
     function layer(key) {
       return L.geoJSON(data.snapshots[key], {
