@@ -41,7 +41,7 @@ Use the timing diagram again in the flip-flop lesson. The distinction between an
 
 Start with the familiar NAND symbol and truth table. Show a CMOS inverter first so students can see how the PMOS connects the output to the supply for a low input and how the NMOS connects it to ground for a high input. Then build or simulate a two-input CMOS NAND with **two PMOS in parallel** above the output and **two NMOS in series** below it.
 
-Give students a copy of the transistor schematic. For each of the four input combinations, have them mark the conducting transistors, trace the path from the output to the supply or ground, and predict the output. Use the truth table to check their predictions against the behavior of one gate in the 74HC00. This single activity is both *What’s Inside a NAND Gate?* and *Build a CMOS NAND Gate*. [CMOS NAND schematic, University of Texas at Austin](https://www.cs.utexas.edu/~fussell/cs310/lectures/cs310-lecture3.pdf#page=8)
+Give students a copy of the transistor schematic. For each of the four input combinations, have them mark the conducting transistors, trace the path from the output to the supply or ground, and predict the output. Use the truth table to check their predictions against the behavior of one gate in the 74HC00. This single activity is both *What’s Inside a NAND Gate?* and *Build a CMOS NAND Gate*. [CMOS NAND schematic, MIT OpenCourseWare, slide 17](https://ocw.mit.edu/courses/6-884-complex-digital-systems-spring-2005/5db68ba6abd100ecc232604ccfeb9f46_l03_cmos_gates.pdf#page=17)
 
 ## 4. D flip-flop
 
