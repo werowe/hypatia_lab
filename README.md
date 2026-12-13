@@ -147,6 +147,9 @@ to logic gates, memory, and PWM.
 | [Math vs Boolean Laws](logic/math_boolean_laws.md)  |
 
 
+## Computer Chip Design
+
+[Roadmap](https://github.com/werowe/hypatia_lab/blob/main/chips/digital_chip_design_roadmap.md)
 
 ---
 
