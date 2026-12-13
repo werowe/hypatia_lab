@@ -6,7 +6,7 @@
 
 Build a **4-bit arithmetic logic unit (ALU)** that can add, subtract, AND, and XOR two numbers. First, see how its gates and wires work. Then describe the same circuit in Verilog and write a testbench that checks the results.
 
-The finish line is a demonstration. Each student can predict a result, run the simulation, and explain which part of the Verilog describes the arithmetic, which part selects the result, and how the testbench checks it. An ALU connected to a register is the next build when the class is ready. Both are building blocks of the [4-bit CPU](../README.md) we are working toward.
+The finish line is a demonstration. Each student can predict a result, run the simulation, and explain which part of the Verilog describes the arithmetic, which part selects the result, and how the testbench checks it. An ALU connected to a register is the next build when the class is ready. Both are building blocks of the [4-bit CPU](4_bit_cpu.md) we are working toward.
 
 ## How we will work
 
@@ -68,7 +68,7 @@ Use two 4-bit inputs `A` and `B`, a 2-bit input `op`, and a 4-bit output `Y`. Th
 | `10` | AND | `A & B`, bit by bit |
 | `11` | XOR | `A ^ B`, bit by bit |
 
-A result of `1110` is unsigned `14` or signed two’s-complement `−2`. Choose the interpretation before reading it as a decimal number. The same four output wires carry the bits in either case. Four-bit signed results can represent `−8` through `+7`. Teach flags after the four operations work. For an optional extension, `Z` says the result is zero. A later lesson can explore carry out, unsigned borrow, and signed overflow separately. [Four-bit ripple-carry adder](boolean_logic/03_arithmetic/lesson_07.md) · [Subtraction using two’s complement](twos_complement.md)
+A result of `1110` is unsigned `14` or signed two’s-complement `−2`. Choose the interpretation before reading it as a decimal number. The same four output wires carry the bits in either case. Four-bit signed results can represent `−8` through `+7`. Teach flags after the four operations work. For an optional extension, `Z` says the result is zero. A later lesson can explore carry out, unsigned borrow, and signed overflow separately. [Four-bit ripple-carry adder](../logic/boolean_logic/03_arithmetic/lesson_07.md) · [Subtraction using two’s complement](../logic/twos_complement.md)
 
 ## 7. Write and test it in Verilog
 
