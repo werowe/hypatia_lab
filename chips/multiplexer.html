@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hypatia Academy | Multiplexer Simulator</title>
+<style>
+:root{color-scheme:dark;--navy:#0A2540;--panel:#102e48;--edge:#37536b;--muted:#aac0d1;--white:#f0f7fc;--green:#00B563;--bright:#58f6ac;--amber:#f6cb74;--wire:#7894aa}
+*{box-sizing:border-box}body{margin:0;background:var(--navy);color:var(--white);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:clamp(14px,1.05vw,28px);line-height:1.35}
+.shell{width:min(96%,178vh);max-width:3500px;margin:auto;padding:1.4em 0}
+header{display:flex;align-items:end;justify-content:space-between;gap:1em;margin-bottom:1em}
+.brand{font-size:.77em;letter-spacing:.13em;font-weight:750;color:var(--bright)}
+h1{font-size:2em;line-height:1.12;letter-spacing:-.04em;margin:.2em 0 0}
+h2{font-size:1.13em;margin:0;font-weight:700;letter-spacing:-.015em}
+.subtitle{color:var(--muted);font-size:.89em;margin:.35em 0 0}
+.actions{display:flex;gap:.45em;flex-wrap:wrap;justify-content:flex-end}
+button{font:inherit;color:inherit;cursor:pointer;background:#173852;border:1px solid #54738b;border-radius:.42em;transition:background .12s,border .12s}
+button:hover{background:#234b68}button:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+button.action{padding:.52em .78em;font-size:.81em;white-space:nowrap}
+.controls{display:grid;grid-template-columns:1fr 1fr 1.4fr 1.5fr;gap:.7em;margin-bottom:.8em}
+.control,.panel{background:var(--panel);border:1px solid var(--edge);border-radius:.7em}
+.control{padding:.8em 1em;min-width:0}
+.control-label{display:flex;align-items:baseline;justify-content:space-between;gap:.5em;color:var(--muted);font-weight:650;font-size:.8em}
+.dec{font-size:.85em;font-weight:500;white-space:nowrap}
+.bits{display:flex;gap:.55em;margin-top:.35em;align-items:flex-end}
+.bit-wrap{flex:1;min-width:0;text-align:center}
+.bit-label{font-size:.69em;display:block;margin-bottom:.18em;color:var(--muted)}
+.bit{display:block;width:100%;height:1.55em;font-weight:750;font-size:1.65em;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;line-height:1}
+.bit[aria-pressed=true]{background:#075338;border-color:var(--green);color:var(--bright);box-shadow:inset 0 0 0 1px var(--green)}
+.selector .bits{max-width:12em}
+.output .control-label{color:var(--bright)}
+.output-body{display:flex;align-items:end;gap:.85em;margin-top:.4em}
+.output-bits{white-space:nowrap;display:flex;gap:.16em;font:750 2.1em/1.1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.03em;color:var(--bright)}
+.output-bits span{background:#071d30;border:1px solid #35775c;border-radius:.15em;padding:.1em .22em;min-width:.85em;text-align:center}
+.stat{font-size:.81em;line-height:1.4;color:var(--muted)}
+.stat strong{color:var(--white);display:block;font-size:1.1em}
+.diagram-grid{display:grid;grid-template-columns:1.85fr 1fr;gap:.8em;align-items:stretch}
+.panel{padding:.8em .9em;min-width:0}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:.5em;margin-bottom:.25em}
+.legend{color:var(--muted);font-size:.68em;white-space:nowrap}
+.legend i{display:inline-block;width:1.3em;height:.18em;vertical-align:middle;background:var(--green);margin-right:.32em}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:system-ui,sans-serif;fill:var(--white);font-size:15px;dominant-baseline:middle}
+svg .small{font-size:12px;fill:var(--muted)}svg .label{font-size:14px;font-weight:600}
+svg .mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:20px;font-weight:750}
+svg .wire{stroke:var(--wire);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg .bus{stroke-width:2.5}svg .junction{fill:var(--wire)}
+svg .symbol{fill:#143a55;stroke:#9eb8ca;stroke-width:2;stroke-linejoin:round}
+svg .tag{fill:#0a233a;stroke:#4c6980;stroke-width:1}
+svg .selected .wire,svg .selected.wire{stroke:var(--green);stroke-width:3.6}
+svg .selected .symbol{fill:#0f4539;stroke:var(--green);stroke-width:2.7}
+svg .selected .tag{stroke:var(--green);fill:#0c392e}
+svg .selected .mono,svg .selected .opname{fill:var(--bright)}
+svg .highlight{stroke:var(--green);stroke-width:3.5;fill:none;stroke-linecap:round}
+svg .carry{stroke:var(--amber);stroke-width:3;fill:none;stroke-linecap:round}
+svg .carry-value{fill:var(--amber);font-weight:750}
+svg .carry-cold{stroke:var(--wire);stroke-width:2;stroke-dasharray:5 4;fill:none}
+svg .active-dot{fill:var(--green)}
+.explain{color:var(--muted);font-size:.82em;min-height:2.8em;margin:.3em 0 0}
+.explain strong{color:var(--white)}
+.add-panel{display:flex;flex-direction:column}
+.add-panel .subtitle{font-size:.76em;margin:.2em 0 .4em}
+.equation{margin:.5em 0;padding:.6em .7em;background:#09253a;border:1px solid var(--edge);border-radius:.45em;display:flex;align-items:center;justify-content:center;gap:.65em}
+.equation .number{font:700 1.3em ui-monospace,SFMono-Regular,Consolas,monospace;white-space:nowrap}
+.equation .number b{color:var(--amber)}.equation .equals{color:var(--muted);font-size:.8em}
+.add-note{font-size:.79em;color:var(--muted);margin:.35em 0}
+.add-note strong{color:var(--amber)}
+.selection-status{border-top:1px solid var(--edge);padding-top:.6em;margin-top:auto;font-size:.78em;color:var(--muted)}
+.selection-status strong{color:var(--white)}
+footer{display:flex;align-items:center;justify-content:space-between;gap:1em;margin-top:.7em;color:var(--muted);font-size:.73em}
+.test-ok{color:var(--bright)}.test-fail{color:#ff9797}
+details{margin-top:.65em;padding:.55em .75em;background:#09233a;border:1px solid var(--edge);border-radius:.4em;font-size:.78em;color:var(--muted)}
+summary{cursor:pointer;color:var(--white);font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:.55em 0 0;font:inherit}
+@media(max-width:1050px){.shell{width:96%}.controls{grid-template-columns:repeat(4,1fr)}.diagram-grid{grid-template-columns:1.7fr 1fr}.legend{white-space:normal}}
+@media(max-width:760px){header{align-items:flex-start;flex-direction:column}.actions{justify-content:flex-start}.controls{grid-template-columns:1fr 1fr}.diagram-grid{grid-template-columns:1fr}.legend{font-size:.7em}.shell{padding:.8em 0}.add-panel{max-width:none}footer{align-items:start;flex-direction:column;gap:.3em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header>
+  <div><div class="brand">HYPATIA ACADEMY</div><h1>How a computer chooses an operation</h1><p class="subtitle">A 2-bit arithmetic and logic unit (ALU) with a 4-to-1 multiplexer</p></div>
+  <div class="actions"><button type="button" class="action" id="example">Carry example</button><button type="button" class="action" id="reset">Reset</button><button type="button" class="action" id="fullscreen">Full screen</button></div>
+</header>
+<section class="controls" aria-label="Circuit controls">
+  <div class="control"><div class="control-label">Input A <span class="dec" id="a-dec"></span></div><div class="bits">
+    <div class="bit-wrap"><label class="bit-label" for="a1">A₁</label><button class="bit" id="a1" data-bit="a1" aria-label="Input A bit 1"></button></div>
+    <div class="bit-wrap"><label class="bit-label" for="a0">A₀</label><button class="bit" id="a0" data-bit="a0" aria-label="Input A bit 0"></button></div>
+  </div></div>
+  <div class="control"><div class="control-label">Input B <span class="dec" id="b-dec"></span></div><div class="bits">
+    <div class="bit-wrap"><label class="bit-label" for="b1">B₁</label><button class="bit" id="b1" data-bit="b1" aria-label="Input B bit 1"></button></div>
+    <div class="bit-wrap"><label class="bit-label" for="b0">B₀</label><button class="bit" id="b0" data-bit="b0" aria-label="Input B bit 0"></button></div>
+  </div></div>
+  <div class="control selector"><div class="control-label">Selection lines <span class="dec" id="selected-op"></span></div><div class="bits">
+    <div class="bit-wrap"><label class="bit-label" for="s1">S₁</label><button class="bit" id="s1" data-bit="s1" aria-label="Selector S1"></button></div>
+    <div class="bit-wrap"><label class="bit-label" for="s0">S₀</label><button class="bit" id="s0" data-bit="s0" aria-label="Selector S0"></button></div>
+  </div></div>
+  <div class="control output"><div class="control-label">MUX output Y₁ Y₀ <span class="dec" id="y-dec"></span></div><div class="output-body" aria-live="polite">
+    <div class="output-bits"><span id="y1"></span><span id="y0"></span></div>
+    <div class="stat">Carry-out C₂<strong id="carry-display"></strong></div>
+  </div></div>
+</section>
+<div class="diagram-grid">
+  <section class="panel">
+    <div class="panel-head"><h2>Four operations, one output</h2><span class="legend"><i></i>Selected path (not logic 1)</span></div>
+    <svg id="circuit" viewBox="0 0 860 480" role="img" aria-label="Two-bit AND, OR, XOR and adder circuits feed a four-input multiplexer. Two selector lines determine which result reaches the output.">
+      <text x="54" y="20" text-anchor="middle" class="label">A</text>
+      <rect x="25" y="33" width="58" height="32" rx="5" class="tag"/><text id="svg-a" x="54" y="50" text-anchor="middle" class="mono"/>
+      <text x="132" y="20" text-anchor="middle" class="label">B</text>
+      <rect x="103" y="33" width="58" height="32" rx="5" class="tag"/><text id="svg-b" x="132" y="50" text-anchor="middle" class="mono"/>
+      <path d="M54 65 V404 M132 65 V428" class="wire bus"/>
+      <path d="M44 76 l20 -8 M122 76 l20 -8" class="wire"/><text x="73" y="80" class="small">2</text><text x="151" y="80" class="small">2</text>
+      <g id="operation-rows"></g>
+      <path d="M580 78 L685 151 V344 L580 417 Z" class="symbol" style="fill:#0b283e"/>
+      <path id="mux-path" d="" class="highlight"/>
+      <text x="630" y="54" font-size="16" font-weight="800" text-anchor="middle">4 : 1 MUX</text>
+      <path d="M685 247 H772" class="highlight"/><path d="M714 256 l17 -17" class="highlight"/><text x="732" y="267" class="small">2</text>
+      <rect x="772" y="222" width="72" height="50" rx="6" class="tag" style="stroke:var(--green)"/>
+      <text id="svg-y" x="808" y="247" text-anchor="middle" class="mono" style="fill:var(--bright);font-size:26px"/>
+      <text x="808" y="208" class="label" text-anchor="middle">Y₁ Y₀</text>
+      <path d="M607 398 V445 M656 364 V445" class="wire"/>
+      <rect x="591" y="445" width="32" height="30" rx="4" class="tag"/><text id="svg-s1" x="607" y="460" text-anchor="middle" class="mono"/>
+      <rect x="640" y="445" width="32" height="30" rx="4" class="tag"/><text id="svg-s0" x="656" y="460" text-anchor="middle" class="mono"/>
+      <text x="580" y="460" text-anchor="end" class="small">S₁</text><text x="683" y="460" class="small">S₀</text>
+      <text x="25" y="465" class="small"> / 2 = two parallel wires (a 2-bit bus)</text>
+    </svg>
+    <p class="explain" id="operation-explain" aria-live="polite"></p>
+  </section>
+  <section class="panel add-panel">
+    <div class="panel-head"><h2>Inside the ADD circuit</h2></div>
+    <p class="subtitle">Two full adders, linked by a carry wire</p>
+    <svg viewBox="0 0 440 288" role="img" aria-label="The low-bit full adder adds A0, B0 and carry-in zero. Its carry-out enters the high-bit full adder with A1 and B1.">
+      <text x="111" y="20" text-anchor="middle" class="small">LOW BIT</text><text x="328" y="20" text-anchor="middle" class="small">HIGH BIT</text>
+      <g>
+        <text x="80" y="45" text-anchor="middle" class="label">A₀</text><text x="138" y="45" text-anchor="middle" class="label">B₀</text>
+        <rect x="65" y="57" width="30" height="29" rx="4" class="tag"/><rect x="123" y="57" width="30" height="29" rx="4" class="tag"/>
+        <text id="fa-a0" x="80" y="72" class="mono" text-anchor="middle"/><text id="fa-b0" x="138" y="72" class="mono" text-anchor="middle"/>
+        <path d="M80 86 V108 M138 86 V108" class="wire"/>
+        <rect x="51" y="108" width="120" height="89" rx="7" class="symbol"/><text x="111" y="137" text-anchor="middle" class="label">FULL</text><text x="111" y="156" text-anchor="middle" class="label">ADDER 0</text>
+        <text x="60" y="181" class="small">Cᵢₙ</text><text x="160" y="181" text-anchor="end" class="small">Cₒᵤₜ</text>
+        <path d="M10 151 H51" class="wire"/><text x="10" y="136" class="small">C₀</text><text x="13" y="169" class="mono">0</text>
+        <path d="M111 197 V228" class="wire"/>
+        <rect x="90" y="228" width="42" height="36" rx="4" class="tag"/><text id="fa-s0" x="111" y="246" class="mono" text-anchor="middle"/><text x="111" y="279" class="small" text-anchor="middle">Sum₀</text>
+      </g>
+      <g>
+        <text x="299" y="45" text-anchor="middle" class="label">A₁</text><text x="357" y="45" text-anchor="middle" class="label">B₁</text>
+        <rect x="284" y="57" width="30" height="29" rx="4" class="tag"/><rect x="342" y="57" width="30" height="29" rx="4" class="tag"/>
+        <text id="fa-a1" x="299" y="72" class="mono" text-anchor="middle"/><text id="fa-b1" x="357" y="72" class="mono" text-anchor="middle"/>
+        <path d="M299 86 V108 M357 86 V108" class="wire"/>
+        <rect x="269" y="108" width="120" height="89" rx="7" class="symbol"/><text x="329" y="137" text-anchor="middle" class="label">FULL</text><text x="329" y="156" text-anchor="middle" class="label">ADDER 1</text>
+        <text x="278" y="181" class="small">Cᵢₙ</text><text x="379" y="181" class="small" text-anchor="end">Cₒᵤₜ</text>
+        <path d="M329 197 V228" class="wire"/>
+        <rect x="308" y="228" width="42" height="36" rx="4" class="tag"/><text id="fa-s1" x="329" y="246" class="mono" text-anchor="middle"/><text x="329" y="279" class="small" text-anchor="middle">Sum₁</text>
+      </g>
+      <path id="carry-wire" d="M171 151 H269" class="carry"/><path id="carry-arrow" d="M260 146 L269 151 L260 156" class="carry"/>
+      <rect x="201" y="121" width="39" height="29" rx="4" class="tag"/><text id="fa-c1" x="220" y="136" class="mono carry-value" text-anchor="middle"/>
+      <text x="220" y="169" text-anchor="middle" class="small">C₁</text>
+      <path id="carry-out-wire" d="M389 151 H429" class="carry"/><text x="420" y="136" class="small" text-anchor="middle">C₂</text><text id="fa-c2" x="420" y="169" text-anchor="middle" class="mono carry-value"/>
+    </svg>
+    <div class="equation"><span class="number" id="equation-input"></span><span class="equals">=</span><span class="number"><b id="equation-carry"></b><span id="equation-sum"></span></span></div>
+    <p class="add-note" id="carry-explain"></p>
+    <div class="selection-status" id="add-status"></div>
+  </section>
+</div>
+<footer><span>Click any bit to toggle it. All four circuits compute in parallel.</span><span id="test-status" role="status"></span></footer>
+<details id="test-details"><summary>Verification results</summary><pre id="test-report"></pre></details>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const bits=(n,width=2)=>n.toString(2).padStart(width,"0");
+const names=["AND","OR","XOR","ADD"];
+function fullAdder(a,b,cin){
+  const propagate=a^b;
+  return {sum:propagate^cin,carry:(a&b)|(propagate&cin)};
+}
+function evaluate(a,b,s1,s0){
+  const a0=a&1,a1=(a>>1)&1,b0=b&1,b1=(b>>1)&1;
+  const low=fullAdder(a0,b0,0),high=fullAdder(a1,b1,low.carry);
+  const sum=(high.sum<<1)|low.sum;
+  const results=[a&b,a|b,a^b,sum];
+  const selector=(s1<<1)|s0;
+  // Two identical 4:1 multiplexers, one for each output bit.
+  // Each selector minterm enables exactly one operation.
+  const enables=[(1-s1)&(1-s0),(1-s1)&s0,s1&(1-s0),s1&s0];
+  const muxBit=k=>results.reduce((out,r,i)=>out|(((r>>k)&1)&enables[i]),0);
+  const y=(muxBit(1)<<1)|muxBit(0);
+  return {low,high,sum,results,selector,enables,y,carry:enables[3]?high.carry:null};
+}
+let state={a1:0,a0:1,b1:1,b0:1,s1:1,s0:1};
+const getInputs=()=>({a:(state.a1<<1)|state.a0,b:(state.b1<<1)|state.b0,s1:state.s1,s0:state.s0});
+const rowY=[106,205,304,403];
+function gateShape(i,y){
+  // Standard ANSI-style logic gate silhouettes. Each stands for two parallel gates.
+  if(i===0)return '<path class="symbol" d="M248 '+(y-28)+' H283 A28 28 0 0 1 283 '+(y+28)+' H248 Z"/>';
+  if(i===1||i===2)return (i===2?'<path class="wire" d="M240 '+(y-28)+' Q258 '+y+' 240 '+(y+28)+'"/>':'')+'<path class="symbol" d="M248 '+(y-28)+' Q285 '+(y-29)+' 317 '+y+' Q285 '+(y+29)+' 248 '+(y+28)+' Q269 '+y+' 248 '+(y-28)+' Z"/>';
+  return '<rect x="248" y="'+(y-28)+'" width="69" height="56" rx="5" class="symbol"/><text x="282.5" y="'+y+'" text-anchor="middle" style="font-size:25px;font-weight:650">+</text>';
+}
+$("operation-rows").innerHTML=rowY.map((y,i)=>{
+  const pinX=i===0||i===3?248:i===2?255:257;
+  return '<g id="row-'+i+'">'+
+  '<path d="M54 '+(y-12)+' H'+pinX+' M132 '+(y+12)+' H'+pinX+'" class="wire bus"/>'+
+  '<circle cx="54" cy="'+(y-12)+'" r="3.5" class="junction"/><circle cx="132" cy="'+(y+12)+'" r="3.5" class="junction"/>'+
+  gateShape(i,y)+
+  '<text x="282" y="'+(y-38)+'" class="opname label" text-anchor="middle">'+names[i]+'</text>'+
+  '<path d="M'+(i===0?311:317)+' '+y+' H580" class="wire bus"/>'+
+  '<rect x="358" y="'+(y-17)+'" width="56" height="34" rx="5" class="tag"/><text x="386" y="'+y+'" id="result-'+i+'" text-anchor="middle" class="mono"/>'+
+  '<text x="568" y="'+(y-13)+'" text-anchor="end" class="small">'+bits(i)+'</text>'+
+  '</g>';
+}).join("");
+function render(){
+  const {a,b,s1,s0}=getInputs(),r=evaluate(a,b,s1,s0);
+  for(const key of Object.keys(state)){const el=$(key);el.textContent=state[key];el.setAttribute("aria-pressed",String(Boolean(state[key])));}
+  $("a-dec").textContent="decimal "+a;$("b-dec").textContent="decimal "+b;
+  $("selected-op").textContent=bits(r.selector)+" · "+names[r.selector];
+  $("y1").textContent=(r.y>>1)&1;$("y0").textContent=r.y&1;$("y-dec").textContent="decimal "+r.y;
+  $("carry-display").textContent=r.carry===null?"—":String(r.carry);
+  $("svg-a").textContent=bits(a);$("svg-b").textContent=bits(b);$("svg-y").textContent=bits(r.y);
+  $("svg-s1").textContent=s1;$("svg-s0").textContent=s0;
+  for(let i=0;i<4;i++){ $("row-"+i).classList.toggle("selected",i===r.selector);$("result-"+i).textContent=bits(r.results[i]);}
+  $("mux-path").setAttribute("d","M580 "+rowY[r.selector]+" L685 247");
+  for(const key of ["a0","a1","b0","b1"])$("fa-"+key).textContent=state[key];
+  $("fa-s0").textContent=r.low.sum;$("fa-s1").textContent=r.high.sum;
+  $("fa-c1").textContent=r.low.carry;$("fa-c2").textContent=r.high.carry;
+  for(const [id,value] of [["carry-wire",r.low.carry],["carry-arrow",r.low.carry],["carry-out-wire",r.high.carry]])
+    $(id).setAttribute("class",value?"carry":"carry-cold");
+  $("equation-input").textContent=bits(a)+" + "+bits(b);
+  $("equation-carry").textContent=r.high.carry;$("equation-sum").textContent=bits(r.sum);
+  $("carry-explain").textContent=r.low.carry?"Carry C₁ = 1: the low-bit adder sends an extra 1 into the high-bit adder.":"Carry C₁ = 0: the low-bit adder sends no extra 1 into the high-bit adder.";
+  $("add-status").innerHTML=s1&&s0?"<strong>ADD selected.</strong> The MUX sends the two sum bits to Y. C₂ is a separate carry-out; together they form the full 3-bit sum.":"<strong>ADD not selected.</strong> Both adders still compute, but their sum and carry are not the selected result.";
+  const descriptions=["Each result bit is 1 only when both input bits are 1.","Each result bit is 1 when either input bit is 1.","Each result bit is 1 when the input bits differ.","The two low sum bits pass through the MUX; the final carry-out is shown separately."];
+  $("operation-explain").innerHTML="<strong>"+bits(r.selector)+" → "+names[r.selector]+"</strong> · "+descriptions[r.selector];
+  window.currentCircuit={a,b,s1,s0,...r};
+}
+document.querySelectorAll("[data-bit]").forEach(el=>el.addEventListener("click",()=>{const key=el.dataset.bit;state[key]^=1;render();}));
+$("reset").onclick=()=>{state={a1:0,a0:0,b1:0,b0:0,s1:0,s0:0};render();};
+$("example").onclick=()=>{state={a1:0,a0:1,b1:1,b0:1,s1:1,s0:1};render();};
+$("fullscreen").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch(e){$("fullscreen").textContent="Use browser full screen";}};
+document.addEventListener("fullscreenchange",()=>{$("fullscreen").textContent=document.fullscreenElement?"Exit full screen":"Full screen";});
+function runTests(){
+  let count=0;const failures=[];
+  function check(condition,description){count++;if(!condition)failures.push(description);}
+  for(let a=0;a<2;a++)for(let b=0;b<2;b++)for(let cin=0;cin<2;cin++){
+    const r=fullAdder(a,b,cin),expected=a+b+cin;
+    check(r.sum===expected%2&&r.carry===Math.floor(expected/2),"Full adder: "+a+b+cin);
+  }
+  for(let a=0;a<4;a++)for(let b=0;b<4;b++)for(let sel=0;sel<4;sel++){
+    const r=evaluate(a,b,sel>>1,sel&1),expected=[a&b,a|b,a^b,(a+b)%4];
+    const c1=Math.floor(((a%2)+(b%2))/2);
+    check(r.results.every((v,i)=>v===expected[i])&&r.y===expected[sel]&&r.enables.every((v,i)=>v===Number(i===sel))&&r.low.carry===c1&&r.low.sum===((a+b)%2)&&r.high.sum===Math.floor((a+b)%4/2)&&r.high.carry===Math.floor((a+b)/4)&&r.carry===(sel===3?Math.floor((a+b)/4):null),"A="+bits(a)+" B="+bits(b)+" selector="+bits(sel));
+  }
+  $("test-status").textContent=failures.length?failures.length+" failed checks":"✓ "+count+"/"+count+" circuit cases passed";
+  $("test-status").className=failures.length?"test-fail":"test-ok";
+  $("test-report").textContent="8 full-adder input combinations (including carry-in).\n64 ALU/MUX combinations: all 16 pairs of 2-bit inputs × all 4 selector settings.\nChecked parallel operation values, selected result, one-hot selector decoding, both sum bits, carry propagation, final carry and carry visibility.\n"+(failures.length?failures.join("\n"):"All "+count+" cases passed.");
+  return {count,failures};
+}
+window.circuitTestResults=runTests();
+render();
+</script>
+</body>
+</html>
