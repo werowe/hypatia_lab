@@ -103,7 +103,7 @@ summary{cursor:pointer;color:var(--white);font-weight:600}pre{white-space:pre-wr
 <div class="diagram-grid">
   <section class="panel">
     <div class="panel-head"><h2>Four operations, one output</h2><span class="legend"><i></i>Selected path (not logic 1)</span></div>
-    <svg id="circuit" viewBox="0 0 860 480" role="img" aria-label="Two-bit AND, OR, XOR and adder circuits feed a four-input multiplexer. Two selector lines determine which result reaches the output.">
+    <svg id="circuit" viewBox="0 0 860 480" role="img" aria-label="Two-bit addition, subtraction, AND and XOR circuits feed a four-input multiplexer. Two selector lines determine which result reaches the output.">
       <text x="54" y="20" text-anchor="middle" class="label">A</text>
       <rect x="25" y="33" width="58" height="32" rx="5" class="tag"/><text id="svg-a" x="54" y="50" text-anchor="middle" class="mono"/>
       <text x="132" y="20" text-anchor="middle" class="label">B</text>
@@ -169,7 +169,8 @@ summary{cursor:pointer;color:var(--white);font-weight:600}pre{white-space:pre-wr
 "use strict";
 const $=id=>document.getElementById(id);
 const bits=(n,width=2)=>n.toString(2).padStart(width,"0");
-const names=["AND","OR","XOR","ADD"];
+// Match the selector codes in 4_bit_cpu.md.
+const names=["ADD","SUB","AND","XOR"];
 function fullAdder(a,b,cin){
   const propagate=a^b;
   return {sum:propagate^cin,carry:(a&b)|(propagate&cin)};
@@ -178,32 +179,35 @@ function evaluate(a,b,s1,s0){
   const a0=a&1,a1=(a>>1)&1,b0=b&1,b1=(b>>1)&1;
   const low=fullAdder(a0,b0,0),high=fullAdder(a1,b1,low.carry);
   const sum=(high.sum<<1)|low.sum;
-  const results=[a&b,a|b,a^b,sum];
+  // Subtraction is A + inverted B + 1, keeping the low two bits.
+  const subLow=fullAdder(a0,b0^1,1),subHigh=fullAdder(a1,b1^1,subLow.carry);
+  const difference=(subHigh.sum<<1)|subLow.sum;
+  const results=[sum,difference,a&b,a^b];
   const selector=(s1<<1)|s0;
   // Two identical 4:1 multiplexers, one for each output bit.
   // Each selector minterm enables exactly one operation.
   const enables=[(1-s1)&(1-s0),(1-s1)&s0,s1&(1-s0),s1&s0];
   const muxBit=k=>results.reduce((out,r,i)=>out|(((r>>k)&1)&enables[i]),0);
   const y=(muxBit(1)<<1)|muxBit(0);
-  return {low,high,sum,results,selector,enables,y,carry:enables[3]?high.carry:null};
+  return {low,high,sum,results,selector,enables,y,carry:enables[0]?high.carry:null};
 }
-let state={a1:0,a0:1,b1:1,b0:1,s1:1,s0:1};
+let state={a1:0,a0:1,b1:1,b0:1,s1:0,s0:0};
 const getInputs=()=>({a:(state.a1<<1)|state.a0,b:(state.b1<<1)|state.b0,s1:state.s1,s0:state.s0});
 const rowY=[106,205,304,403];
 function gateShape(i,y){
-  // Standard ANSI-style logic gate silhouettes. Each stands for two parallel gates.
-  if(i===0)return '<path class="symbol" d="M248 '+(y-28)+' H283 A28 28 0 0 1 283 '+(y+28)+' H248 Z"/>';
-  if(i===1||i===2)return (i===2?'<path class="wire" d="M240 '+(y-28)+' Q258 '+y+' 240 '+(y+28)+'"/>':'')+'<path class="symbol" d="M248 '+(y-28)+' Q285 '+(y-29)+' 317 '+y+' Q285 '+(y+29)+' 248 '+(y+28)+' Q269 '+y+' 248 '+(y-28)+' Z"/>';
-  return '<rect x="248" y="'+(y-28)+'" width="69" height="56" rx="5" class="symbol"/><text x="282.5" y="'+y+'" text-anchor="middle" style="font-size:25px;font-weight:650">+</text>';
+  // The arithmetic blocks operate on both bits; logic gates act bit by bit.
+  if(i===2)return '<path class="symbol" d="M248 '+(y-28)+' H283 A28 28 0 0 1 283 '+(y+28)+' H248 Z"/>';
+  if(i===3)return '<path class="wire" d="M240 '+(y-28)+' Q258 '+y+' 240 '+(y+28)+'"/>'+'<path class="symbol" d="M248 '+(y-28)+' Q285 '+(y-29)+' 317 '+y+' Q285 '+(y+29)+' 248 '+(y+28)+' Q269 '+y+' 248 '+(y-28)+' Z"/>';
+  return '<rect x="248" y="'+(y-28)+'" width="69" height="56" rx="5" class="symbol"/><text x="282.5" y="'+y+'" text-anchor="middle" style="font-size:25px;font-weight:650">'+(i===0?"+":"−")+'</text>';
 }
 $("operation-rows").innerHTML=rowY.map((y,i)=>{
-  const pinX=i===0||i===3?248:i===2?255:257;
+  const pinX=i===3?255:248;
   return '<g id="row-'+i+'">'+
   '<path d="M54 '+(y-12)+' H'+pinX+' M132 '+(y+12)+' H'+pinX+'" class="wire bus"/>'+
   '<circle cx="54" cy="'+(y-12)+'" r="3.5" class="junction"/><circle cx="132" cy="'+(y+12)+'" r="3.5" class="junction"/>'+
   gateShape(i,y)+
   '<text x="282" y="'+(y-38)+'" class="opname label" text-anchor="middle">'+names[i]+'</text>'+
-  '<path d="M'+(i===0?311:317)+' '+y+' H580" class="wire bus"/>'+
+  '<path d="M'+(i===2?311:317)+' '+y+' H580" class="wire bus"/>'+
   '<rect x="358" y="'+(y-17)+'" width="56" height="34" rx="5" class="tag"/><text x="386" y="'+y+'" id="result-'+i+'" text-anchor="middle" class="mono"/>'+
   '<text x="568" y="'+(y-13)+'" text-anchor="end" class="small">'+bits(i)+'</text>'+
   '</g>';
@@ -227,14 +231,14 @@ function render(){
   $("equation-input").textContent=bits(a)+" + "+bits(b);
   $("equation-carry").textContent=r.high.carry;$("equation-sum").textContent=bits(r.sum);
   $("carry-explain").textContent=r.low.carry?"Carry C₁ = 1: the low-bit adder sends an extra 1 into the high-bit adder.":"Carry C₁ = 0: the low-bit adder sends no extra 1 into the high-bit adder.";
-  $("add-status").innerHTML=s1&&s0?"<strong>ADD selected.</strong> The MUX sends the two sum bits to Y. C₂ is a separate carry-out; together they form the full 3-bit sum.":"<strong>ADD not selected.</strong> Both adders still compute, but their sum and carry are not the selected result.";
-  const descriptions=["Each result bit is 1 only when both input bits are 1.","Each result bit is 1 when either input bit is 1.","Each result bit is 1 when the input bits differ.","The two low sum bits pass through the MUX; the final carry-out is shown separately."];
+  $("add-status").innerHTML=r.selector===0?"<strong>ADD selected.</strong> The MUX sends the two sum bits to Y. C₂ is a separate carry-out; together they form the full 3-bit sum.":"<strong>ADD not selected.</strong> Both adders still compute, but their sum and carry are not the selected result.";
+  const descriptions=["The two low sum bits pass through the MUX; the final carry-out is shown separately.","The MUX forwards the two low bits of A − B. For example, −1 appears as 11 in two’s complement.","Each result bit is 1 only when both input bits are 1.","Each result bit is 1 when the input bits differ."];
   $("operation-explain").innerHTML="<strong>"+bits(r.selector)+" → "+names[r.selector]+"</strong> · "+descriptions[r.selector];
   window.currentCircuit={a,b,s1,s0,...r};
 }
 document.querySelectorAll("[data-bit]").forEach(el=>el.addEventListener("click",()=>{const key=el.dataset.bit;state[key]^=1;render();}));
 $("reset").onclick=()=>{state={a1:0,a0:0,b1:0,b0:0,s1:0,s0:0};render();};
-$("example").onclick=()=>{state={a1:0,a0:1,b1:1,b0:1,s1:1,s0:1};render();};
+$("example").onclick=()=>{state={a1:0,a0:1,b1:1,b0:1,s1:0,s0:0};render();};
 $("fullscreen").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch(e){$("fullscreen").textContent="Use browser full screen";}};
 document.addEventListener("fullscreenchange",()=>{$("fullscreen").textContent=document.fullscreenElement?"Exit full screen":"Full screen";});
 function runTests(){
@@ -245,9 +249,9 @@ function runTests(){
     check(r.sum===expected%2&&r.carry===Math.floor(expected/2),"Full adder: "+a+b+cin);
   }
   for(let a=0;a<4;a++)for(let b=0;b<4;b++)for(let sel=0;sel<4;sel++){
-    const r=evaluate(a,b,sel>>1,sel&1),expected=[a&b,a|b,a^b,(a+b)%4];
+    const r=evaluate(a,b,sel>>1,sel&1),expected=[(a+b)%4,(a-b+4)%4,a&b,a^b];
     const c1=Math.floor(((a%2)+(b%2))/2);
-    check(r.results.every((v,i)=>v===expected[i])&&r.y===expected[sel]&&r.enables.every((v,i)=>v===Number(i===sel))&&r.low.carry===c1&&r.low.sum===((a+b)%2)&&r.high.sum===Math.floor((a+b)%4/2)&&r.high.carry===Math.floor((a+b)/4)&&r.carry===(sel===3?Math.floor((a+b)/4):null),"A="+bits(a)+" B="+bits(b)+" selector="+bits(sel));
+    check(r.results.every((v,i)=>v===expected[i])&&r.y===expected[sel]&&r.enables.every((v,i)=>v===Number(i===sel))&&r.low.carry===c1&&r.low.sum===((a+b)%2)&&r.high.sum===Math.floor((a+b)%4/2)&&r.high.carry===Math.floor((a+b)/4)&&r.carry===(sel===0?Math.floor((a+b)/4):null),"A="+bits(a)+" B="+bits(b)+" selector="+bits(sel));
   }
   $("test-status").textContent=failures.length?failures.length+" failed checks":"✓ "+count+"/"+count+" circuit cases passed";
   $("test-status").className=failures.length?"test-fail":"test-ok";
