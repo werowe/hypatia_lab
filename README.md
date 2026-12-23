@@ -118,34 +118,22 @@ to logic gates, memory, and PWM.
 
 ---
 
-## Logic
+## Reference
 
 > Start with this [Detailed Introduction and Index](logic/README.md)
 
- 
-
-| |  
-|---| 
-| [Browse the logic lessons](logic/boolean_logic.md)  |
-| [Basic Boolean Rules](logic/boolean_logic/01_algebra/reference.md#laws) and [Proofs](logic/proofs.md) |
-| [Switches and expressions](logic/boolean_logic/01_algebra/lesson_01.md) |
-|  [Laws and proofs](logic/boolean_logic/01_algebra/lesson_02.md) |
-|  [Reference](logic/boolean_logic/01_algebra/reference.md) |
-|  [Exercises](logic/boolean_logic/01_algebra/exercises.md) |
-|  [Simplify a circuit](logic/boolean_logic/02_simplification/lesson_03.md) |
-|  [Design from requirements](logic/boolean_logic/02_simplification/lesson_04.md) |
-|  [Reference](logic/boolean_logic/02_simplification/reference.md) |
-|  [Exercises](logic/boolean_logic/02_simplification/exercises.md) |
-|  [Binary and the half adder](logic/boolean_logic/03_arithmetic/lesson_05.md) |
-|  [The full adder](logic/boolean_logic/03_arithmetic/lesson_06.md) |
-|  [A four-bit adder](logic/boolean_logic/03_arithmetic/lesson_07.md) |
-|  [Reference](logic/boolean_logic/03_arithmetic/reference.md) |
-|  [Exercises](logic/boolean_logic/03_arithmetic/exercises.md) |
-|  [Optional subtraction](logic/boolean_logic/03_arithmetic/extension_subtraction.md) |
-| [Connecting Gates to Boolean Algebra](logic/boolean_logic/01_algebra/connecting_gates_to_boolean_algebra.md)  |
-| [Additional Proofs](logic/additional_proofs.md)  |
-| [Math vs Boolean Laws](logic/math_boolean_laws.md)  |
-
+| | |
+|---|---|
+| [Browse the logic lessons](logic/boolean_logic.md) | [Basic Boolean Rules](logic/boolean_logic/01_algebra/reference.md#laws) and [Proofs](logic/proofs.md) |
+| [Switches and expressions](logic/boolean_logic/01_algebra/lesson_01.md) | [Laws and proofs](logic/boolean_logic/01_algebra/lesson_02.md) |
+| [Reference](logic/boolean_logic/01_algebra/reference.md) | [Exercises](logic/boolean_logic/01_algebra/exercises.md) |
+| [Simplify a circuit](logic/boolean_logic/02_simplification/lesson_03.md) | [Design from requirements](logic/boolean_logic/02_simplification/lesson_04.md) |
+| [Reference](logic/boolean_logic/02_simplification/reference.md) | [Exercises](logic/boolean_logic/02_simplification/exercises.md) |
+| [Binary and the half adder](logic/boolean_logic/03_arithmetic/lesson_05.md) | [The full adder](logic/boolean_logic/03_arithmetic/lesson_06.md) |
+| [A four-bit adder](logic/boolean_logic/03_arithmetic/lesson_07.md) | [Optional subtraction](logic/boolean_logic/03_arithmetic/extension_subtraction.md) |
+| [Reference](logic/boolean_logic/03_arithmetic/reference.md) | [Exercises](logic/boolean_logic/03_arithmetic/exercises.md) |
+| [Connecting Gates to Boolean Algebra](logic/boolean_logic/01_algebra/connecting_gates_to_boolean_algebra.md) | [Additional Proofs](logic/additional_proofs.md) |
+| [Math vs Boolean Laws](logic/math_boolean_laws.md) | |
 
 ## Computer Chip Design
 | Reference | Circuit | Video  |  |
