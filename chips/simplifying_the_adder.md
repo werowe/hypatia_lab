@@ -1,3 +1,121 @@
+
+# How a Multiplexer Works
+
+*From Four NAND Gates to an ALU*
+
+## What a multiplexer does
+
+A multiplexer (MUX) is a digital selector. A 2-to-1 multiplexer has:
+
+- Two data inputs: `D0` and `D1`
+- One select input: `S`
+- One output: `Y`
+
+When `S = 0`, `Y` follows `D0`. When `S = 1`, `Y` follows `D1`.
+
+| Select (S) | Output (Y) |
+|------------|------------|
+| 0          | D0         |
+| 1          | D1         |
+
+The select bit tells the circuit **which input to read**; it doesn't tell the output whether to be 0 or 1.
+
+For example, if `D0 = 0` and `D1 = 1`, changing `S` changes the output. But if both inputs are 1, the output stays 1 whichever input you select.
+
+## Why the logic works
+
+$$
+Y = (D_0 \land \overline{S}) \lor (D_1 \land S)
+$$
+
+Think of the two AND operations as two paths.
+
+- When `S = 0`, NOT S is 1, so the first AND passes D0 and the second AND gives 0. The OR therefore gives D0.
+- When `S = 1`, the first AND gives 0, the second passes D1, and the OR gives D1.
+
+In either case, the unselected input has no effect on the output.
+
+## Building it with one 74HC00
+
+A 74HC00 has four two-input NAND gates, exactly enough to build this circuit:
+
+| Gate | Expression | Purpose |
+|------|------------|---------|
+| 1 | `N = NAND(S, S)` | Inverts S |
+| 2 | `P = NAND(D0, N)` | Inverts the first path |
+| 3 | `Q = NAND(D1, S)` | Inverts the second path |
+| 4 | `Y = NAND(P, Q)` | Combines the two paths |
+
+Tying both inputs together makes the first NAND act as NOT, so:
+
+$$
+N = \overline{S}
+$$
+
+By De Morgan's law, NANDing the two inverted paths gives the OR of the original paths.
+
+### Wiring the SN74HC00N
+
+On the 14-pin SN74HC00N, make the following connections:
+
+| Signal | Pin(s) |
+|--------|--------|
+| S | 1, 2, 10 |
+| D0 | 4 |
+| D1 | 9 |
+| Y (output) | 11 |
+| +5 V | 14 |
+| Ground | 7 |
+
+Connect the following jumper wires:
+
+| From pin | To pin |
+|----------|--------|
+| 3 | 5 |
+| 6 | 12 |
+| 8 | 13 |
+
+- Connect a 100 nF decoupling capacitor between pins 14 and 7, near the chip.
+- Give each switch input a definite high or low; don't leave it floating.
+- Use a logic probe or a high-efficiency LED with a 1 kΩ series resistor from pin 11 to ground.
+
+See the [Texas Instruments SN74HC00 datasheet](https://www.ti.com/lit/ds/symlink/sn74hc00.pdf#page=3) for the pinout.
+
+### Testing the circuit
+
+1. Set `D0 = 0`, `D1 = 1` and `S = 0`.
+2. The LED should be off.
+3. Flip D1. The LED should remain off.
+4. Return D1 to 1.
+5. Set `S = 1`.
+6. The LED should now light and follow D1 when you flip it.
+
+## Where it fits in the ALU
+
+Our adder/subtractor shows how one circuit can add or subtract by changing the inputs to the adder.
+
+The MUX does a different job: **it chooses which result gets through.**
+
+Imagine feeding the same two 4-bit operands, `0001` and `0010`, to both an adder and a bitwise AND circuit.
+
+| Operation | Operand A | Operand B | Result |
+|-----------|-----------|-----------|--------|
+| ADD | `0001` | `0010` | `0011` |
+| AND | `0001` | `0010` | `0000` |
+
+Put one 2-to-1 MUX on each of the four output bits and wire all four to the same select signal.
+
+| Select (S) | Operation | ALU output |
+|------------|-----------|------------|
+| 0 | ADD | `0011` |
+| 1 | AND | `0000` |
+
+When `S = 0`, all four ADD result bits are sent to the output.
+
+When `S = 1`, all four AND result bits are sent to the output.
+
+**The MUX doesn't do the math. It selects the answer the rest of the CPU sees.**
+
 # Build a compact 2-bit ALU: simplifying the adder
 
 *Hypatia Academy · How Computers Work from the Ground Up*
