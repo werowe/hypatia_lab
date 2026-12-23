@@ -3,6 +3,29 @@
 
 *From Four NAND Gates to an ALU*
 
+
+## Table of Contents
+
+- [How a Multiplexer Works](#how-a-multiplexer-works)
+  - [What a multiplexer does](#what-a-multiplexer-does)
+  - [Why the logic works](#why-the-logic-works)
+  - [Building it with one 74HC00](#building-it-with-one-74hc00)
+    - [Wiring the SN74HC00N](#wiring-the-sn74hc00n)
+    - [Testing the circuit](#testing-the-circuit)
+  - [Where it fits in the ALU](#where-it-fits-in-the-alu)
+- [Build a compact 2-bit ALU: simplifying the adder](#build-a-compact-2-bit-alu-simplifying-the-adder)
+  - [1. Why the first full adder can be a half adder](#1-why-the-first-full-adder-can-be-a-half-adder)
+    - [Gate count](#gate-count)
+  - [2. Build the actual seven-gate circuit](#2-build-the-actual-seven-gate-circuit)
+    - [Example: 3 + 1](#example-3--1)
+  - [3. Reuse logic already inside the adder](#3-reuse-logic-already-inside-the-adder)
+  - [4. EveryCircuit](#4-everycircuit)
+  - [5. Tinkercad and a real breadboard](#5-tinkercad-and-a-real-breadboard)
+  - [6. Logisim Evolution: moving toward a CPU](#6-logisim-evolution-moving-toward-a-cpu)
+    - [Classroom exercise](#classroom-exercise)
+    - 
+
+
 ## What a multiplexer does
 
 A multiplexer (MUX) is a digital selector. A 2-to-1 multiplexer has:
