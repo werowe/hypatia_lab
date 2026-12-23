@@ -128,7 +128,7 @@ to logic gates, memory, and PWM.
 |---|---|---|---|
 |[Roadmap](chips/digital_chip_design_roadmap.md) | | |
 | [Build a 4-Bit CPU](chips/4_bit_cpu.md) | | |
-| [Multiplexer Simulator](https://werowe.github.io/walkercodetutorials/multiplexer.html) | | |
+| [Multiplexer Theory and Design](https://github.com/werowe/hypatia_lab/blob/main/chips/simplifying_the_adder.md)  |   [Multiplexer Web Simulator](https://werowe.github.io/walkercodetutorials/multiplexer.html) |  |
 
 ---
 
