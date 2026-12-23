@@ -124,7 +124,7 @@ to logic gates, memory, and PWM.
 | [Math vs Boolean Laws](logic/math_boolean_laws.md) | | |
 
 ## Computer Chip Design
-| Reference | Circuit | Video  |  |
+| Reference | Circuit 1 | Video  |  Circuit 2 |
 |---|---|---|---|
 |[Roadmap](chips/digital_chip_design_roadmap.md) | | |
 | [Build a 4-Bit CPU](chips/4_bit_cpu.md) | | |
