@@ -148,10 +148,11 @@ to logic gates, memory, and PWM.
 
 
 ## Computer Chip Design
-
-- [Roadmap](chips/digital_chip_design_roadmap.md)
-- [Build a 4-Bit CPU](chips/4_bit_cpu.md)
-- [Multiplexer Simulator](chips/multiplexer.html)
+| Reference | Circuit | Video  |  |
+|---|---|---|---|
+|[Roadmap](chips/digital_chip_design_roadmap.md) | | |
+| [Build a 4-Bit CPU](chips/4_bit_cpu.md) | | |
+| [Multiplexer Simulator](chips/multiplexer.html](https://werowe.github.io/walkercodetutorials/multiplexer.html) | | |
 
 ---
 
