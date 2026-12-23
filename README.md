@@ -104,17 +104,13 @@ to logic gates, memory, and PWM.
 | Subtraction and Two's Complement | [theory](logic/twos_complement.md) | [1 bit everycircuit](https://everycircuit.com/circuit/5030932880949248) <br> [2 bit ader and subtractor everycircuit](https://everycircuit.com/circuit/4800417825423360)| [Python](https://colab.research.google.com/drive/1jMZEyqFlIsL-OwVjd7P5sM2hl0o9yH74?usp=sharing) <br> [Google Sheets](https://docs.google.com/spreadsheets/d/1mCQM4pl0lYZebiyeCi_n_UwoWWVPjFR_2HQnZ7WxiCI/edit?gid=1949435707#gid=1949435707) |
 
 
-
-
-
-
 ---
 
 ## Reference
 
 > Start with this [Detailed Introduction and Index](logic/README.md)
 
-| | |
+| | | |
 |---|---|---|
 | [Browse the logic lessons](logic/boolean_logic.md) | [Basic Boolean Rules](logic/boolean_logic/01_algebra/reference.md#laws) and [Proofs](logic/proofs.md) | [Programming Tools and Circuit Simulators](arduino/TOC.md) |
 | [Switches and expressions](logic/boolean_logic/01_algebra/lesson_01.md) | [Laws and proofs](logic/boolean_logic/01_algebra/lesson_02.md) | [Arduino Basic Info](arduino/ARDUINO.md) |
