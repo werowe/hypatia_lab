@@ -23,7 +23,7 @@
   - [5. Tinkercad and a real breadboard](#5-tinkercad-and-a-real-breadboard)
   - [6. Logisim Evolution: moving toward a CPU](#6-logisim-evolution-moving-toward-a-cpu)
     - [Classroom exercise](#classroom-exercise)
-    - 
+   
 
 
 ## What a multiplexer does
