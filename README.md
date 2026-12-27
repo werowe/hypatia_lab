@@ -126,6 +126,21 @@ to logic gates, memory, and PWM.
 
 - [Simplifying a circuit: XY + XZ = X(Y + Z)](https://github.com/werowe/hypatia_lab/blob/main/logic/boolean_logic/01_algebra/connecting_gates_to_boolean_algebra.md#5-read-a-network-before-simplifying-it)
 
+- [Parallel switches — OR logic](https://github.com/werowe/hypatia_lab/blob/main/logic/boolean_logic/01_algebra/connecting_gates_to_boolean_algebra.md#1-parallel-branches-make-or-visible)
+
+- [Reading and simplifying equivalent electrical circuits](https://github.com/werowe/hypatia_lab/blob/main/logic/boolean_logic/01_algebra/connecting_gates_to_boolean_algebra.md#5-read-a-network-before-simplifying-it)
+
+- [De Morgan's laws — Proofs using truth tables](https://github.com/werowe/hypatia_lab/blob/main/logic/proofs.md#10-de-morgans-laws)
+
+- [De Morgan's law — NOT of OR](https://github.com/werowe/hypatia_lab/blob/main/logic/proofs.md#not-of-or)
+
+- [De Morgan's laws demonstrated using electrical circuits](https://github.com/werowe/hypatia_lab/blob/main/logic/boolean_logic/01_algebra/connecting_gates_to_boolean_algebra.md#7-de-morgan-describes-complementary-networks)
+
+- [Applying De Morgan's laws to compound Boolean expressions](https://github.com/werowe/hypatia_lab/blob/main/logic/boolean_logic/01_algebra/lesson_02.md#4-complement-a-whole-condition-20-minutes)
+
+- [Complete reference — Boolean algebra laws and proofs](https://github.com/werowe/hypatia_lab/blob/main/logic/proofs.md)
+
+  
 ---
 
 ## Reference
