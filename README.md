@@ -106,6 +106,28 @@ to logic gates, memory, and PWM.
 
 ---
 
+## Boolean Logic
+
+ 
+
+- [Boolean algebra laws — Associative, commutative, distributive, and identity](https://github.com/werowe/hypatia_lab/blob/main/logic/boolean_logic/01_algebra/reference.md#laws)
+
+- [Boolean notation and operators](https://github.com/werowe/hypatia_lab/blob/main/logic/boolean_logic/01_algebra/reference.md#meaning-and-order)
+
+- [Electrical switches and Boolean expressions](https://github.com/werowe/hypatia_lab/blob/main/logic/boolean_logic/01_algebra/lesson_01.md)
+
+- [Parallel switches — OR logic](https://github.com/werowe/hypatia_lab/blob/main/logic/boolean_logic/01_algebra/connecting_gates_to_boolean_algebra.md#1-parallel-branches-make-or-visible)
+
+- [Series switches — AND logic](https://github.com/werowe/hypatia_lab/blob/main/logic/boolean_logic/01_algebra/connecting_gates_to_boolean_algebra.md#2-series-contacts-make-and-visible)
+
+- [The identity law using electrical circuits](https://github.com/werowe/hypatia_lab/blob/main/logic/boolean_logic/01_algebra/connecting_gates_to_boolean_algebra.md#3-prove-the-basic-rules-using-paths)
+
+- [The distributive law — Expanding and factoring](https://github.com/werowe/hypatia_lab/blob/main/logic/boolean_logic/01_algebra/lesson_02.md#2-expand-and-factor-20-minutes)
+
+- [Simplifying a circuit: XY + XZ = X(Y + Z)](https://github.com/werowe/hypatia_lab/blob/main/logic/boolean_logic/01_algebra/connecting_gates_to_boolean_algebra.md#5-read-a-network-before-simplifying-it)
+
+---
+
 ## Reference
 
 > Start with this [Detailed Introduction and Index](logic/README.md)
