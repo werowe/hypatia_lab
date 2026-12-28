@@ -168,6 +168,13 @@ to logic gates, memory, and PWM.
 | [Why a 2-bit ALU needs only seven adder gates](chips/Adder_Video_Codex_Brief.md) | | |
 | [Multiplexer Theory and Design](https://github.com/werowe/hypatia_lab/blob/main/chips/simplifying_the_adder.md)  |   [Multiplexer Web Simulator](https://werowe.github.io/walkercodetutorials/multiplexer.html) |  |
 
+
+## Building a 2-Bit Arithmetic Logic Unit
+
+- [Build a 2-Bit ALU in EveryCircuit and Tinkercad](everycircuit_tinkercad_2bit_alu.md)
+- [Manim Video Production Guide: Simplifying the Adder](Adder_Video_Codex_Brief.md)
+- [Video Narration Script: Why a 2-Bit ALU Needs Only Seven Adder Gates](Adder_Video_Narration.md)
+  
 ---
 
 ## 📐 Math and Circuit Theory
