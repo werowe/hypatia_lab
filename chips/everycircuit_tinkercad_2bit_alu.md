@@ -363,15 +363,43 @@ flowchart LR
 
 This top-view plan assumes upper socket rows a–e, lower rows f–j, and the center trench between e and f. Orient every DIP horizontally, notch toward the left (pin 1 on the lower-left side). Jumper wires can connect to any other socket in the same five-hole strip as a pin — a–e form one strip and f–j form a separate strip in each numbered column.
 
-![Two full-size breadboards with chip placements, numbered columns, and inter-board signals](images/alu_two_breadboards.png)
+```text
+ BOARD A — CALCULATION                    one full-size breadboard
+ +5V  ==============================================================
+ GND  --------------------------------------------------------------
+      Operand switches (in free strips, not across the chip legs)
+ a–e     [ U1 74HC86 ]       [ U2 74HC08 ]       [ U3 74HC32 ]
+ trench   < 5–11 >           < 23–29 >           < 41–47 >
+ f–j      1       7           1       7           1       7
+          XOR / sum           AND / carry         OR / carry
+ +5V  ==============================================================
+ GND  --------------------------------------------------------------
+           | s0, s1, P1, C1, G1, R0, R1, c2 | plus +5V and GND
+           v
+ BOARD B — SELECTION                      one full-size breadboard
+ +5V  ==============================================================
+ GND  --------------------------------------------------------------
+          Q1 Q0 switches                         Y0 Y1 c2 LEDs
+ a–e  [ U4 ]   [ U5 ]   [ U6 ]   [ U7 ]   [ U8 ]   [ U9 ]
+ trench 3–9     13–19    23–29    33–39    43–49    53–59
+ f–j   NOT      decoder  AND Y0   AND Y1   OR Y0    OR Y1
+ +5V  ==============================================================
+ GND  --------------------------------------------------------------
+```
 
-**Figure 4B.** Suggested component placement. Board A contains U1–U3; board B contains U4–U9. Keep each IC across the center trench, pin 1 on row f. The illustration shows component locations and the signal bundle; use the wiring tables for individual jumpers. Place the switches and LEDs in spare strips or alongside the breadboards as space allows.
+**Figure 4B.** Suggested component placement (not to scale). Keep each chip across the trench, with its pins in different upper and lower socket strips. The arrows refer to the labeled jumper bundle, not a direct connection of outputs together. In Tinkercad place the input switches and LEDs in free socket strips or alongside the breadboard as space allows.
 
-When the notch faces left, pin 1 is at the lower-left and pin 14 at the upper-left.
+When the notch faces left, the pin numbers run as follows:
 
-![Top view of the 14-pin IC with pin numbering, notch and power connections](images/alu_dip14_orientation.png)
-
-**Figure 4D.** Orientation for all nine DIP-14 ICs. Pin 14 connects to +5 V; pin 7 connects to GND. The exact gate input/output pin assignments differ for the 74HC04; see its dedicated pinout in section 7.
+```text
+         upper half (row e)
+        14 13 12 11 10  9  8
+        +-------------------+
+  notch (    14-pin IC      |
+        +-------------------+
+         1  2  3  4  5  6  7
+         lower half (row f)
+```
 
 | Board | IC | Function | Pin 1 (lower-left) | Pin 7 | Pin 14 (upper-left) | Pin 8 |
 |---|---|---|---|---|---|---|
