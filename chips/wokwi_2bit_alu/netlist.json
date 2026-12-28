@@ -1,0 +1,2906 @@
+{
+  "chips": {
+    "U1": {
+      "board": "A",
+      "column": 5,
+      "part": "74HC86",
+      "role": "XOR and sum",
+      "pins": {
+        "1": {
+          "socket": "A:f5",
+          "direction": "in",
+          "net": "A0"
+        },
+        "2": {
+          "socket": "A:f6",
+          "direction": "in",
+          "net": "B0"
+        },
+        "3": {
+          "socket": "A:f7",
+          "direction": "out",
+          "net": "s0"
+        },
+        "4": {
+          "socket": "A:f8",
+          "direction": "in",
+          "net": "A1"
+        },
+        "5": {
+          "socket": "A:f9",
+          "direction": "in",
+          "net": "B1"
+        },
+        "6": {
+          "socket": "A:f10",
+          "direction": "out",
+          "net": "P1"
+        },
+        "7": {
+          "socket": "A:f11",
+          "direction": "power",
+          "net": "GND"
+        },
+        "8": {
+          "socket": "A:e11",
+          "direction": "out",
+          "net": "s1"
+        },
+        "9": {
+          "socket": "A:e10",
+          "direction": "in",
+          "net": "P1"
+        },
+        "10": {
+          "socket": "A:e9",
+          "direction": "in",
+          "net": "C1"
+        },
+        "11": {
+          "socket": "A:e8",
+          "direction": "out",
+          "net": null
+        },
+        "12": {
+          "socket": "A:e7",
+          "direction": "in",
+          "net": "GND"
+        },
+        "13": {
+          "socket": "A:e6",
+          "direction": "in",
+          "net": "GND"
+        },
+        "14": {
+          "socket": "A:e5",
+          "direction": "power",
+          "net": "VCC"
+        }
+      }
+    },
+    "U2": {
+      "board": "A",
+      "column": 23,
+      "part": "74HC08",
+      "role": "AND and carry",
+      "pins": {
+        "1": {
+          "socket": "A:f23",
+          "direction": "in",
+          "net": "A0"
+        },
+        "2": {
+          "socket": "A:f24",
+          "direction": "in",
+          "net": "B0"
+        },
+        "3": {
+          "socket": "A:f25",
+          "direction": "out",
+          "net": "C1"
+        },
+        "4": {
+          "socket": "A:f26",
+          "direction": "in",
+          "net": "A1"
+        },
+        "5": {
+          "socket": "A:f27",
+          "direction": "in",
+          "net": "B1"
+        },
+        "6": {
+          "socket": "A:f28",
+          "direction": "out",
+          "net": "G1"
+        },
+        "7": {
+          "socket": "A:f29",
+          "direction": "power",
+          "net": "GND"
+        },
+        "8": {
+          "socket": "A:e29",
+          "direction": "out",
+          "net": "T1"
+        },
+        "9": {
+          "socket": "A:e28",
+          "direction": "in",
+          "net": "P1"
+        },
+        "10": {
+          "socket": "A:e27",
+          "direction": "in",
+          "net": "C1"
+        },
+        "11": {
+          "socket": "A:e26",
+          "direction": "out",
+          "net": null
+        },
+        "12": {
+          "socket": "A:e25",
+          "direction": "in",
+          "net": "GND"
+        },
+        "13": {
+          "socket": "A:e24",
+          "direction": "in",
+          "net": "GND"
+        },
+        "14": {
+          "socket": "A:e23",
+          "direction": "power",
+          "net": "VCC"
+        }
+      }
+    },
+    "U3": {
+      "board": "A",
+      "column": 41,
+      "part": "74HC32",
+      "role": "Carry and bitwise OR",
+      "pins": {
+        "1": {
+          "socket": "A:f41",
+          "direction": "in",
+          "net": "G1"
+        },
+        "2": {
+          "socket": "A:f42",
+          "direction": "in",
+          "net": "T1"
+        },
+        "3": {
+          "socket": "A:f43",
+          "direction": "out",
+          "net": "c2"
+        },
+        "4": {
+          "socket": "A:f44",
+          "direction": "in",
+          "net": "A0"
+        },
+        "5": {
+          "socket": "A:f45",
+          "direction": "in",
+          "net": "B0"
+        },
+        "6": {
+          "socket": "A:f46",
+          "direction": "out",
+          "net": "R0"
+        },
+        "7": {
+          "socket": "A:f47",
+          "direction": "power",
+          "net": "GND"
+        },
+        "8": {
+          "socket": "A:e47",
+          "direction": "out",
+          "net": "R1"
+        },
+        "9": {
+          "socket": "A:e46",
+          "direction": "in",
+          "net": "A1"
+        },
+        "10": {
+          "socket": "A:e45",
+          "direction": "in",
+          "net": "B1"
+        },
+        "11": {
+          "socket": "A:e44",
+          "direction": "out",
+          "net": null
+        },
+        "12": {
+          "socket": "A:e43",
+          "direction": "in",
+          "net": "GND"
+        },
+        "13": {
+          "socket": "A:e42",
+          "direction": "in",
+          "net": "GND"
+        },
+        "14": {
+          "socket": "A:e41",
+          "direction": "power",
+          "net": "VCC"
+        }
+      }
+    },
+    "U4": {
+      "board": "B",
+      "column": 3,
+      "part": "74HC04",
+      "role": "Selector inverters",
+      "pins": {
+        "1": {
+          "socket": "B:f3",
+          "direction": "in",
+          "net": "Q0"
+        },
+        "2": {
+          "socket": "B:f4",
+          "direction": "out",
+          "net": "q0n"
+        },
+        "3": {
+          "socket": "B:f5",
+          "direction": "in",
+          "net": "Q1"
+        },
+        "4": {
+          "socket": "B:f6",
+          "direction": "out",
+          "net": "q1n"
+        },
+        "5": {
+          "socket": "B:f7",
+          "direction": "in",
+          "net": "GND"
+        },
+        "6": {
+          "socket": "B:f8",
+          "direction": "out",
+          "net": null
+        },
+        "7": {
+          "socket": "B:f9",
+          "direction": "power",
+          "net": "GND"
+        },
+        "8": {
+          "socket": "B:e9",
+          "direction": "out",
+          "net": null
+        },
+        "9": {
+          "socket": "B:e8",
+          "direction": "in",
+          "net": "GND"
+        },
+        "10": {
+          "socket": "B:e7",
+          "direction": "out",
+          "net": null
+        },
+        "11": {
+          "socket": "B:e6",
+          "direction": "in",
+          "net": "GND"
+        },
+        "12": {
+          "socket": "B:e5",
+          "direction": "out",
+          "net": null
+        },
+        "13": {
+          "socket": "B:e4",
+          "direction": "in",
+          "net": "GND"
+        },
+        "14": {
+          "socket": "B:e3",
+          "direction": "power",
+          "net": "VCC"
+        }
+      }
+    },
+    "U5": {
+      "board": "B",
+      "column": 13,
+      "part": "74HC08",
+      "role": "One-hot decoder",
+      "pins": {
+        "1": {
+          "socket": "B:f13",
+          "direction": "in",
+          "net": "q1n"
+        },
+        "2": {
+          "socket": "B:f14",
+          "direction": "in",
+          "net": "q0n"
+        },
+        "3": {
+          "socket": "B:f15",
+          "direction": "out",
+          "net": "D0"
+        },
+        "4": {
+          "socket": "B:f16",
+          "direction": "in",
+          "net": "q1n"
+        },
+        "5": {
+          "socket": "B:f17",
+          "direction": "in",
+          "net": "Q0"
+        },
+        "6": {
+          "socket": "B:f18",
+          "direction": "out",
+          "net": "D1"
+        },
+        "7": {
+          "socket": "B:f19",
+          "direction": "power",
+          "net": "GND"
+        },
+        "8": {
+          "socket": "B:e19",
+          "direction": "out",
+          "net": "D2"
+        },
+        "9": {
+          "socket": "B:e18",
+          "direction": "in",
+          "net": "Q1"
+        },
+        "10": {
+          "socket": "B:e17",
+          "direction": "in",
+          "net": "q0n"
+        },
+        "11": {
+          "socket": "B:e16",
+          "direction": "out",
+          "net": "D3"
+        },
+        "12": {
+          "socket": "B:e15",
+          "direction": "in",
+          "net": "Q1"
+        },
+        "13": {
+          "socket": "B:e14",
+          "direction": "in",
+          "net": "Q0"
+        },
+        "14": {
+          "socket": "B:e13",
+          "direction": "power",
+          "net": "VCC"
+        }
+      }
+    },
+    "U6": {
+      "board": "B",
+      "column": 23,
+      "part": "74HC08",
+      "role": "Low-bit data gates",
+      "pins": {
+        "1": {
+          "socket": "B:f23",
+          "direction": "in",
+          "net": "D0"
+        },
+        "2": {
+          "socket": "B:f24",
+          "direction": "in",
+          "net": "s0"
+        },
+        "3": {
+          "socket": "B:f25",
+          "direction": "out",
+          "net": "L0"
+        },
+        "4": {
+          "socket": "B:f26",
+          "direction": "in",
+          "net": "D1"
+        },
+        "5": {
+          "socket": "B:f27",
+          "direction": "in",
+          "net": "s0"
+        },
+        "6": {
+          "socket": "B:f28",
+          "direction": "out",
+          "net": "L1"
+        },
+        "7": {
+          "socket": "B:f29",
+          "direction": "power",
+          "net": "GND"
+        },
+        "8": {
+          "socket": "B:e29",
+          "direction": "out",
+          "net": "L2"
+        },
+        "9": {
+          "socket": "B:e28",
+          "direction": "in",
+          "net": "D2"
+        },
+        "10": {
+          "socket": "B:e27",
+          "direction": "in",
+          "net": "C1"
+        },
+        "11": {
+          "socket": "B:e26",
+          "direction": "out",
+          "net": "L3"
+        },
+        "12": {
+          "socket": "B:e25",
+          "direction": "in",
+          "net": "D3"
+        },
+        "13": {
+          "socket": "B:e24",
+          "direction": "in",
+          "net": "R0"
+        },
+        "14": {
+          "socket": "B:e23",
+          "direction": "power",
+          "net": "VCC"
+        }
+      }
+    },
+    "U7": {
+      "board": "B",
+      "column": 33,
+      "part": "74HC08",
+      "role": "High-bit data gates",
+      "pins": {
+        "1": {
+          "socket": "B:f33",
+          "direction": "in",
+          "net": "D0"
+        },
+        "2": {
+          "socket": "B:f34",
+          "direction": "in",
+          "net": "s1"
+        },
+        "3": {
+          "socket": "B:f35",
+          "direction": "out",
+          "net": "H0"
+        },
+        "4": {
+          "socket": "B:f36",
+          "direction": "in",
+          "net": "D1"
+        },
+        "5": {
+          "socket": "B:f37",
+          "direction": "in",
+          "net": "P1"
+        },
+        "6": {
+          "socket": "B:f38",
+          "direction": "out",
+          "net": "H1"
+        },
+        "7": {
+          "socket": "B:f39",
+          "direction": "power",
+          "net": "GND"
+        },
+        "8": {
+          "socket": "B:e39",
+          "direction": "out",
+          "net": "H2"
+        },
+        "9": {
+          "socket": "B:e38",
+          "direction": "in",
+          "net": "D2"
+        },
+        "10": {
+          "socket": "B:e37",
+          "direction": "in",
+          "net": "G1"
+        },
+        "11": {
+          "socket": "B:e36",
+          "direction": "out",
+          "net": "H3"
+        },
+        "12": {
+          "socket": "B:e35",
+          "direction": "in",
+          "net": "D3"
+        },
+        "13": {
+          "socket": "B:e34",
+          "direction": "in",
+          "net": "R1"
+        },
+        "14": {
+          "socket": "B:e33",
+          "direction": "power",
+          "net": "VCC"
+        }
+      }
+    },
+    "U8": {
+      "board": "B",
+      "column": 43,
+      "part": "74HC32",
+      "role": "Low-bit OR tree",
+      "pins": {
+        "1": {
+          "socket": "B:f43",
+          "direction": "in",
+          "net": "L0"
+        },
+        "2": {
+          "socket": "B:f44",
+          "direction": "in",
+          "net": "L1"
+        },
+        "3": {
+          "socket": "B:f45",
+          "direction": "out",
+          "net": "L01"
+        },
+        "4": {
+          "socket": "B:f46",
+          "direction": "in",
+          "net": "L2"
+        },
+        "5": {
+          "socket": "B:f47",
+          "direction": "in",
+          "net": "L3"
+        },
+        "6": {
+          "socket": "B:f48",
+          "direction": "out",
+          "net": "L23"
+        },
+        "7": {
+          "socket": "B:f49",
+          "direction": "power",
+          "net": "GND"
+        },
+        "8": {
+          "socket": "B:e49",
+          "direction": "out",
+          "net": "Y0"
+        },
+        "9": {
+          "socket": "B:e48",
+          "direction": "in",
+          "net": "L01"
+        },
+        "10": {
+          "socket": "B:e47",
+          "direction": "in",
+          "net": "L23"
+        },
+        "11": {
+          "socket": "B:e46",
+          "direction": "out",
+          "net": null
+        },
+        "12": {
+          "socket": "B:e45",
+          "direction": "in",
+          "net": "GND"
+        },
+        "13": {
+          "socket": "B:e44",
+          "direction": "in",
+          "net": "GND"
+        },
+        "14": {
+          "socket": "B:e43",
+          "direction": "power",
+          "net": "VCC"
+        }
+      }
+    },
+    "U9": {
+      "board": "B",
+      "column": 53,
+      "part": "74HC32",
+      "role": "High-bit OR tree",
+      "pins": {
+        "1": {
+          "socket": "B:f53",
+          "direction": "in",
+          "net": "H0"
+        },
+        "2": {
+          "socket": "B:f54",
+          "direction": "in",
+          "net": "H1"
+        },
+        "3": {
+          "socket": "B:f55",
+          "direction": "out",
+          "net": "H01"
+        },
+        "4": {
+          "socket": "B:f56",
+          "direction": "in",
+          "net": "H2"
+        },
+        "5": {
+          "socket": "B:f57",
+          "direction": "in",
+          "net": "H3"
+        },
+        "6": {
+          "socket": "B:f58",
+          "direction": "out",
+          "net": "H23"
+        },
+        "7": {
+          "socket": "B:f59",
+          "direction": "power",
+          "net": "GND"
+        },
+        "8": {
+          "socket": "B:e59",
+          "direction": "out",
+          "net": "Y1"
+        },
+        "9": {
+          "socket": "B:e58",
+          "direction": "in",
+          "net": "H01"
+        },
+        "10": {
+          "socket": "B:e57",
+          "direction": "in",
+          "net": "H23"
+        },
+        "11": {
+          "socket": "B:e56",
+          "direction": "out",
+          "net": null
+        },
+        "12": {
+          "socket": "B:e55",
+          "direction": "in",
+          "net": "GND"
+        },
+        "13": {
+          "socket": "B:e54",
+          "direction": "in",
+          "net": "GND"
+        },
+        "14": {
+          "socket": "B:e53",
+          "direction": "power",
+          "net": "VCC"
+        }
+      }
+    }
+  },
+  "gates": [
+    {
+      "chip": "U1",
+      "op": "XOR",
+      "args": [
+        "A0",
+        "B0"
+      ],
+      "output": "s0",
+      "scene": 4,
+      "inputs": [
+        "U1-1",
+        "U1-2"
+      ],
+      "pin": "U1-3"
+    },
+    {
+      "chip": "U2",
+      "op": "AND",
+      "args": [
+        "A0",
+        "B0"
+      ],
+      "output": "C1",
+      "scene": 4,
+      "inputs": [
+        "U2-1",
+        "U2-2"
+      ],
+      "pin": "U2-3"
+    },
+    {
+      "chip": "U1",
+      "op": "XOR",
+      "args": [
+        "A1",
+        "B1"
+      ],
+      "output": "P1",
+      "scene": 5,
+      "inputs": [
+        "U1-4",
+        "U1-5"
+      ],
+      "pin": "U1-6"
+    },
+    {
+      "chip": "U2",
+      "op": "AND",
+      "args": [
+        "A1",
+        "B1"
+      ],
+      "output": "G1",
+      "scene": 5,
+      "inputs": [
+        "U2-4",
+        "U2-5"
+      ],
+      "pin": "U2-6"
+    },
+    {
+      "chip": "U1",
+      "op": "XOR",
+      "args": [
+        "P1",
+        "C1"
+      ],
+      "output": "s1",
+      "scene": 5,
+      "inputs": [
+        "U1-9",
+        "U1-10"
+      ],
+      "pin": "U1-8"
+    },
+    {
+      "chip": "U2",
+      "op": "AND",
+      "args": [
+        "P1",
+        "C1"
+      ],
+      "output": "T1",
+      "scene": 5,
+      "inputs": [
+        "U2-9",
+        "U2-10"
+      ],
+      "pin": "U2-8"
+    },
+    {
+      "chip": "U3",
+      "op": "OR",
+      "args": [
+        "G1",
+        "T1"
+      ],
+      "output": "c2",
+      "scene": 5,
+      "inputs": [
+        "U3-1",
+        "U3-2"
+      ],
+      "pin": "U3-3"
+    },
+    {
+      "chip": "U3",
+      "op": "OR",
+      "args": [
+        "A0",
+        "B0"
+      ],
+      "output": "R0",
+      "scene": 6,
+      "inputs": [
+        "U3-4",
+        "U3-5"
+      ],
+      "pin": "U3-6"
+    },
+    {
+      "chip": "U3",
+      "op": "OR",
+      "args": [
+        "A1",
+        "B1"
+      ],
+      "output": "R1",
+      "scene": 6,
+      "inputs": [
+        "U3-9",
+        "U3-10"
+      ],
+      "pin": "U3-8"
+    },
+    {
+      "chip": "U4",
+      "op": "NOT",
+      "args": [
+        "Q0"
+      ],
+      "output": "q0n",
+      "scene": 7,
+      "inputs": [
+        "U4-1"
+      ],
+      "pin": "U4-2"
+    },
+    {
+      "chip": "U4",
+      "op": "NOT",
+      "args": [
+        "Q1"
+      ],
+      "output": "q1n",
+      "scene": 7,
+      "inputs": [
+        "U4-3"
+      ],
+      "pin": "U4-4"
+    },
+    {
+      "chip": "U5",
+      "op": "AND",
+      "args": [
+        "q1n",
+        "q0n"
+      ],
+      "output": "D0",
+      "scene": 7,
+      "inputs": [
+        "U5-1",
+        "U5-2"
+      ],
+      "pin": "U5-3"
+    },
+    {
+      "chip": "U5",
+      "op": "AND",
+      "args": [
+        "q1n",
+        "Q0"
+      ],
+      "output": "D1",
+      "scene": 7,
+      "inputs": [
+        "U5-4",
+        "U5-5"
+      ],
+      "pin": "U5-6"
+    },
+    {
+      "chip": "U5",
+      "op": "AND",
+      "args": [
+        "Q1",
+        "q0n"
+      ],
+      "output": "D2",
+      "scene": 7,
+      "inputs": [
+        "U5-9",
+        "U5-10"
+      ],
+      "pin": "U5-8"
+    },
+    {
+      "chip": "U5",
+      "op": "AND",
+      "args": [
+        "Q1",
+        "Q0"
+      ],
+      "output": "D3",
+      "scene": 7,
+      "inputs": [
+        "U5-12",
+        "U5-13"
+      ],
+      "pin": "U5-11"
+    },
+    {
+      "chip": "U6",
+      "op": "AND",
+      "args": [
+        "D0",
+        "s0"
+      ],
+      "output": "L0",
+      "scene": 9,
+      "inputs": [
+        "U6-1",
+        "U6-2"
+      ],
+      "pin": "U6-3"
+    },
+    {
+      "chip": "U6",
+      "op": "AND",
+      "args": [
+        "D1",
+        "s0"
+      ],
+      "output": "L1",
+      "scene": 9,
+      "inputs": [
+        "U6-4",
+        "U6-5"
+      ],
+      "pin": "U6-6"
+    },
+    {
+      "chip": "U6",
+      "op": "AND",
+      "args": [
+        "D2",
+        "C1"
+      ],
+      "output": "L2",
+      "scene": 9,
+      "inputs": [
+        "U6-9",
+        "U6-10"
+      ],
+      "pin": "U6-8"
+    },
+    {
+      "chip": "U6",
+      "op": "AND",
+      "args": [
+        "D3",
+        "R0"
+      ],
+      "output": "L3",
+      "scene": 9,
+      "inputs": [
+        "U6-12",
+        "U6-13"
+      ],
+      "pin": "U6-11"
+    },
+    {
+      "chip": "U8",
+      "op": "OR",
+      "args": [
+        "L0",
+        "L1"
+      ],
+      "output": "L01",
+      "scene": 9,
+      "inputs": [
+        "U8-1",
+        "U8-2"
+      ],
+      "pin": "U8-3"
+    },
+    {
+      "chip": "U8",
+      "op": "OR",
+      "args": [
+        "L2",
+        "L3"
+      ],
+      "output": "L23",
+      "scene": 9,
+      "inputs": [
+        "U8-4",
+        "U8-5"
+      ],
+      "pin": "U8-6"
+    },
+    {
+      "chip": "U8",
+      "op": "OR",
+      "args": [
+        "L01",
+        "L23"
+      ],
+      "output": "Y0",
+      "scene": 9,
+      "inputs": [
+        "U8-9",
+        "U8-10"
+      ],
+      "pin": "U8-8"
+    },
+    {
+      "chip": "U7",
+      "op": "AND",
+      "args": [
+        "D0",
+        "s1"
+      ],
+      "output": "H0",
+      "scene": 9,
+      "inputs": [
+        "U7-1",
+        "U7-2"
+      ],
+      "pin": "U7-3"
+    },
+    {
+      "chip": "U7",
+      "op": "AND",
+      "args": [
+        "D1",
+        "P1"
+      ],
+      "output": "H1",
+      "scene": 9,
+      "inputs": [
+        "U7-4",
+        "U7-5"
+      ],
+      "pin": "U7-6"
+    },
+    {
+      "chip": "U7",
+      "op": "AND",
+      "args": [
+        "D2",
+        "G1"
+      ],
+      "output": "H2",
+      "scene": 9,
+      "inputs": [
+        "U7-9",
+        "U7-10"
+      ],
+      "pin": "U7-8"
+    },
+    {
+      "chip": "U7",
+      "op": "AND",
+      "args": [
+        "D3",
+        "R1"
+      ],
+      "output": "H3",
+      "scene": 9,
+      "inputs": [
+        "U7-12",
+        "U7-13"
+      ],
+      "pin": "U7-11"
+    },
+    {
+      "chip": "U9",
+      "op": "OR",
+      "args": [
+        "H0",
+        "H1"
+      ],
+      "output": "H01",
+      "scene": 9,
+      "inputs": [
+        "U9-1",
+        "U9-2"
+      ],
+      "pin": "U9-3"
+    },
+    {
+      "chip": "U9",
+      "op": "OR",
+      "args": [
+        "H2",
+        "H3"
+      ],
+      "output": "H23",
+      "scene": 9,
+      "inputs": [
+        "U9-4",
+        "U9-5"
+      ],
+      "pin": "U9-6"
+    },
+    {
+      "chip": "U9",
+      "op": "OR",
+      "args": [
+        "H01",
+        "H23"
+      ],
+      "output": "Y1",
+      "scene": 9,
+      "inputs": [
+        "U9-9",
+        "U9-10"
+      ],
+      "pin": "U9-8"
+    }
+  ],
+  "components": [
+    {
+      "kind": "switch",
+      "name": "A0",
+      "ports": [
+        "A:b13",
+        "A:b14",
+        "A:b15"
+      ],
+      "scene": 4
+    },
+    {
+      "kind": "switch",
+      "name": "B0",
+      "ports": [
+        "A:b16",
+        "A:b17",
+        "A:b18"
+      ],
+      "scene": 4
+    },
+    {
+      "kind": "switch",
+      "name": "A1",
+      "ports": [
+        "A:b31",
+        "A:b32",
+        "A:b33"
+      ],
+      "scene": 5
+    },
+    {
+      "kind": "switch",
+      "name": "B1",
+      "ports": [
+        "A:b34",
+        "A:b35",
+        "A:b36"
+      ],
+      "scene": 5
+    },
+    {
+      "kind": "switch",
+      "name": "Q0",
+      "ports": [
+        "B:i10",
+        "B:i11",
+        "B:i12"
+      ],
+      "scene": 7
+    },
+    {
+      "kind": "switch",
+      "name": "Q1",
+      "ports": [
+        "B:i60",
+        "B:i61",
+        "B:i62"
+      ],
+      "scene": 7
+    },
+    {
+      "kind": "resistor",
+      "name": "Y0 1 k\u03a9",
+      "ports": [
+        "B:b40",
+        "B:b41"
+      ],
+      "scene": 10
+    },
+    {
+      "kind": "led",
+      "name": "Y0",
+      "ports": [
+        "B:d41",
+        "B:b42"
+      ],
+      "scene": 10
+    },
+    {
+      "kind": "resistor",
+      "name": "Y1 1 k\u03a9",
+      "ports": [
+        "B:b50",
+        "B:b51"
+      ],
+      "scene": 10
+    },
+    {
+      "kind": "led",
+      "name": "Y1",
+      "ports": [
+        "B:d51",
+        "B:b52"
+      ],
+      "scene": 10
+    },
+    {
+      "kind": "resistor",
+      "name": "c2 1 k\u03a9",
+      "ports": [
+        "B:i63",
+        "B:b63"
+      ],
+      "scene": 10
+    },
+    {
+      "kind": "led",
+      "name": "c2",
+      "ports": [
+        "B:d63",
+        "B:b62"
+      ],
+      "scene": 10
+    },
+    {
+      "kind": "capacitor",
+      "name": "U1 100 nF",
+      "ports": [
+        "A:c5",
+        "A:h11"
+      ],
+      "scene": 3
+    },
+    {
+      "kind": "capacitor",
+      "name": "U2 100 nF",
+      "ports": [
+        "A:c23",
+        "A:h29"
+      ],
+      "scene": 3
+    },
+    {
+      "kind": "capacitor",
+      "name": "U3 100 nF",
+      "ports": [
+        "A:c41",
+        "A:h47"
+      ],
+      "scene": 3
+    },
+    {
+      "kind": "capacitor",
+      "name": "U4 100 nF",
+      "ports": [
+        "B:c3",
+        "B:h9"
+      ],
+      "scene": 3
+    },
+    {
+      "kind": "capacitor",
+      "name": "U5 100 nF",
+      "ports": [
+        "B:c13",
+        "B:h19"
+      ],
+      "scene": 3
+    },
+    {
+      "kind": "capacitor",
+      "name": "U6 100 nF",
+      "ports": [
+        "B:c23",
+        "B:h29"
+      ],
+      "scene": 3
+    },
+    {
+      "kind": "capacitor",
+      "name": "U7 100 nF",
+      "ports": [
+        "B:c33",
+        "B:h39"
+      ],
+      "scene": 3
+    },
+    {
+      "kind": "capacitor",
+      "name": "U8 100 nF",
+      "ports": [
+        "B:c43",
+        "B:h49"
+      ],
+      "scene": 3
+    },
+    {
+      "kind": "capacitor",
+      "name": "U9 100 nF",
+      "ports": [
+        "B:c53",
+        "B:h59"
+      ],
+      "scene": 3
+    }
+  ],
+  "wires": [
+    {
+      "net": "VCC",
+      "start": "A:t+1",
+      "end": "A:t+32",
+      "from_ref": "A t rail left",
+      "to_ref": "A t rail right",
+      "scene": 3,
+      "group": "Rail bridges",
+      "kind": "jumper",
+      "id": "J001",
+      "color": "red"
+    },
+    {
+      "net": "VCC",
+      "start": "A:b+1",
+      "end": "A:b+32",
+      "from_ref": "A b rail left",
+      "to_ref": "A b rail right",
+      "scene": 3,
+      "group": "Rail bridges",
+      "kind": "jumper",
+      "id": "J002",
+      "color": "red"
+    },
+    {
+      "net": "VCC",
+      "start": "A:t+2",
+      "end": "A:b+2",
+      "from_ref": "A upper rail",
+      "to_ref": "A lower rail",
+      "scene": 3,
+      "group": "Rail bridges",
+      "kind": "jumper",
+      "id": "J003",
+      "color": "red"
+    },
+    {
+      "net": "GND",
+      "start": "A:t-1",
+      "end": "A:t-32",
+      "from_ref": "A t rail left",
+      "to_ref": "A t rail right",
+      "scene": 3,
+      "group": "Rail bridges",
+      "kind": "jumper",
+      "id": "J004",
+      "color": "black"
+    },
+    {
+      "net": "GND",
+      "start": "A:b-1",
+      "end": "A:b-32",
+      "from_ref": "A b rail left",
+      "to_ref": "A b rail right",
+      "scene": 3,
+      "group": "Rail bridges",
+      "kind": "jumper",
+      "id": "J005",
+      "color": "black"
+    },
+    {
+      "net": "GND",
+      "start": "A:t-2",
+      "end": "A:b-2",
+      "from_ref": "A upper rail",
+      "to_ref": "A lower rail",
+      "scene": 3,
+      "group": "Rail bridges",
+      "kind": "jumper",
+      "id": "J006",
+      "color": "black"
+    },
+    {
+      "net": "VCC",
+      "start": "B:t+1",
+      "end": "B:t+32",
+      "from_ref": "B t rail left",
+      "to_ref": "B t rail right",
+      "scene": 3,
+      "group": "Rail bridges",
+      "kind": "jumper",
+      "id": "J007",
+      "color": "red"
+    },
+    {
+      "net": "VCC",
+      "start": "B:b+1",
+      "end": "B:b+32",
+      "from_ref": "B b rail left",
+      "to_ref": "B b rail right",
+      "scene": 3,
+      "group": "Rail bridges",
+      "kind": "jumper",
+      "id": "J008",
+      "color": "red"
+    },
+    {
+      "net": "VCC",
+      "start": "B:t+2",
+      "end": "B:b+2",
+      "from_ref": "B upper rail",
+      "to_ref": "B lower rail",
+      "scene": 3,
+      "group": "Rail bridges",
+      "kind": "jumper",
+      "id": "J009",
+      "color": "red"
+    },
+    {
+      "net": "GND",
+      "start": "B:t-1",
+      "end": "B:t-32",
+      "from_ref": "B t rail left",
+      "to_ref": "B t rail right",
+      "scene": 3,
+      "group": "Rail bridges",
+      "kind": "jumper",
+      "id": "J010",
+      "color": "black"
+    },
+    {
+      "net": "GND",
+      "start": "B:b-1",
+      "end": "B:b-32",
+      "from_ref": "B b rail left",
+      "to_ref": "B b rail right",
+      "scene": 3,
+      "group": "Rail bridges",
+      "kind": "jumper",
+      "id": "J011",
+      "color": "black"
+    },
+    {
+      "net": "GND",
+      "start": "B:t-2",
+      "end": "B:b-2",
+      "from_ref": "B upper rail",
+      "to_ref": "B lower rail",
+      "scene": 3,
+      "group": "Rail bridges",
+      "kind": "jumper",
+      "id": "J012",
+      "color": "black"
+    },
+    {
+      "net": "VCC",
+      "start": "Supply:+",
+      "end": "A:t+3",
+      "from_ref": "5 V supply",
+      "to_ref": "A upper rail",
+      "scene": 3,
+      "group": "Shared supply",
+      "kind": "jumper",
+      "id": "J013",
+      "color": "red"
+    },
+    {
+      "net": "VCC",
+      "start": "A:t+4",
+      "end": "B:t+3",
+      "from_ref": "A upper rail",
+      "to_ref": "B upper rail",
+      "scene": 3,
+      "group": "Shared supply",
+      "kind": "jumper",
+      "id": "J014",
+      "color": "red"
+    },
+    {
+      "net": "GND",
+      "start": "Supply:-",
+      "end": "A:t-3",
+      "from_ref": "5 V supply",
+      "to_ref": "A upper rail",
+      "scene": 3,
+      "group": "Shared supply",
+      "kind": "jumper",
+      "id": "J015",
+      "color": "black"
+    },
+    {
+      "net": "GND",
+      "start": "A:t-4",
+      "end": "B:t-3",
+      "from_ref": "A upper rail",
+      "to_ref": "B upper rail",
+      "scene": 3,
+      "group": "Shared supply",
+      "kind": "jumper",
+      "id": "J016",
+      "color": "black"
+    },
+    {
+      "net": "VCC",
+      "start": "A:t+5",
+      "end": "A:d13",
+      "from_ref": "A upper rail",
+      "to_ref": "A0 throw",
+      "scene": 4,
+      "group": "A0",
+      "kind": "jumper",
+      "id": "J017",
+      "color": "red"
+    },
+    {
+      "net": "GND",
+      "start": "A:t-5",
+      "end": "A:d15",
+      "from_ref": "A upper rail",
+      "to_ref": "A0 throw",
+      "scene": 4,
+      "group": "A0",
+      "kind": "jumper",
+      "id": "J018",
+      "color": "black"
+    },
+    {
+      "net": "VCC",
+      "start": "A:t+6",
+      "end": "A:d16",
+      "from_ref": "A upper rail",
+      "to_ref": "B0 throw",
+      "scene": 4,
+      "group": "B0",
+      "kind": "jumper",
+      "id": "J019",
+      "color": "red"
+    },
+    {
+      "net": "GND",
+      "start": "A:t-6",
+      "end": "A:d18",
+      "from_ref": "A upper rail",
+      "to_ref": "B0 throw",
+      "scene": 4,
+      "group": "B0",
+      "kind": "jumper",
+      "id": "J020",
+      "color": "black"
+    },
+    {
+      "net": "VCC",
+      "start": "A:t+7",
+      "end": "A:d31",
+      "from_ref": "A upper rail",
+      "to_ref": "A1 throw",
+      "scene": 5,
+      "group": "A1",
+      "kind": "jumper",
+      "id": "J021",
+      "color": "red"
+    },
+    {
+      "net": "GND",
+      "start": "A:t-7",
+      "end": "A:d33",
+      "from_ref": "A upper rail",
+      "to_ref": "A1 throw",
+      "scene": 5,
+      "group": "A1",
+      "kind": "jumper",
+      "id": "J022",
+      "color": "black"
+    },
+    {
+      "net": "VCC",
+      "start": "A:t+8",
+      "end": "A:d34",
+      "from_ref": "A upper rail",
+      "to_ref": "B1 throw",
+      "scene": 5,
+      "group": "B1",
+      "kind": "jumper",
+      "id": "J023",
+      "color": "red"
+    },
+    {
+      "net": "GND",
+      "start": "A:t-8",
+      "end": "A:d36",
+      "from_ref": "A upper rail",
+      "to_ref": "B1 throw",
+      "scene": 5,
+      "group": "B1",
+      "kind": "jumper",
+      "id": "J024",
+      "color": "black"
+    },
+    {
+      "net": "VCC",
+      "start": "B:t+4",
+      "end": "B:g10",
+      "from_ref": "B upper rail",
+      "to_ref": "Q0 throw",
+      "scene": 7,
+      "group": "Q0",
+      "kind": "jumper",
+      "id": "J025",
+      "color": "red"
+    },
+    {
+      "net": "GND",
+      "start": "B:t-4",
+      "end": "B:g12",
+      "from_ref": "B upper rail",
+      "to_ref": "Q0 throw",
+      "scene": 7,
+      "group": "Q0",
+      "kind": "jumper",
+      "id": "J026",
+      "color": "black"
+    },
+    {
+      "net": "VCC",
+      "start": "B:t+5",
+      "end": "B:g60",
+      "from_ref": "B upper rail",
+      "to_ref": "Q1 throw",
+      "scene": 7,
+      "group": "Q1",
+      "kind": "jumper",
+      "id": "J027",
+      "color": "red"
+    },
+    {
+      "net": "GND",
+      "start": "B:t-5",
+      "end": "B:g62",
+      "from_ref": "B upper rail",
+      "to_ref": "Q1 throw",
+      "scene": 7,
+      "group": "Q1",
+      "kind": "jumper",
+      "id": "J028",
+      "color": "black"
+    },
+    {
+      "net": "VCC",
+      "start": "A:t+9",
+      "end": "A:d5",
+      "from_ref": "A power rail",
+      "to_ref": "U1-14",
+      "scene": 3,
+      "group": "U1",
+      "kind": "jumper",
+      "id": "J029",
+      "color": "red"
+    },
+    {
+      "net": "GND",
+      "start": "A:b-3",
+      "end": "A:g11",
+      "from_ref": "A power rail",
+      "to_ref": "U1-7",
+      "scene": 3,
+      "group": "U1",
+      "kind": "jumper",
+      "id": "J030",
+      "color": "black"
+    },
+    {
+      "net": "GND",
+      "start": "A:t-9",
+      "end": "A:d7",
+      "from_ref": "A ground rail",
+      "to_ref": "U1-12",
+      "scene": 3,
+      "group": "U1",
+      "kind": "jumper",
+      "id": "J031",
+      "color": "black"
+    },
+    {
+      "net": "GND",
+      "start": "A:t-10",
+      "end": "A:d6",
+      "from_ref": "A ground rail",
+      "to_ref": "U1-13",
+      "scene": 3,
+      "group": "U1",
+      "kind": "jumper",
+      "id": "J032",
+      "color": "black"
+    },
+    {
+      "net": "VCC",
+      "start": "A:t+10",
+      "end": "A:d23",
+      "from_ref": "A power rail",
+      "to_ref": "U2-14",
+      "scene": 3,
+      "group": "U2",
+      "kind": "jumper",
+      "id": "J033",
+      "color": "red"
+    },
+    {
+      "net": "GND",
+      "start": "A:b-4",
+      "end": "A:g29",
+      "from_ref": "A power rail",
+      "to_ref": "U2-7",
+      "scene": 3,
+      "group": "U2",
+      "kind": "jumper",
+      "id": "J034",
+      "color": "black"
+    },
+    {
+      "net": "GND",
+      "start": "A:t-11",
+      "end": "A:d25",
+      "from_ref": "A ground rail",
+      "to_ref": "U2-12",
+      "scene": 3,
+      "group": "U2",
+      "kind": "jumper",
+      "id": "J035",
+      "color": "black"
+    },
+    {
+      "net": "GND",
+      "start": "A:t-12",
+      "end": "A:d24",
+      "from_ref": "A ground rail",
+      "to_ref": "U2-13",
+      "scene": 3,
+      "group": "U2",
+      "kind": "jumper",
+      "id": "J036",
+      "color": "black"
+    },
+    {
+      "net": "VCC",
+      "start": "A:t+33",
+      "end": "A:d41",
+      "from_ref": "A power rail",
+      "to_ref": "U3-14",
+      "scene": 3,
+      "group": "U3",
+      "kind": "jumper",
+      "id": "J037",
+      "color": "red"
+    },
+    {
+      "net": "GND",
+      "start": "A:b-33",
+      "end": "A:g47",
+      "from_ref": "A power rail",
+      "to_ref": "U3-7",
+      "scene": 3,
+      "group": "U3",
+      "kind": "jumper",
+      "id": "J038",
+      "color": "black"
+    },
+    {
+      "net": "GND",
+      "start": "A:t-33",
+      "end": "A:d43",
+      "from_ref": "A ground rail",
+      "to_ref": "U3-12",
+      "scene": 3,
+      "group": "U3",
+      "kind": "jumper",
+      "id": "J039",
+      "color": "black"
+    },
+    {
+      "net": "GND",
+      "start": "A:t-34",
+      "end": "A:d42",
+      "from_ref": "A ground rail",
+      "to_ref": "U3-13",
+      "scene": 3,
+      "group": "U3",
+      "kind": "jumper",
+      "id": "J040",
+      "color": "black"
+    },
+    {
+      "net": "VCC",
+      "start": "B:t+6",
+      "end": "B:d3",
+      "from_ref": "B power rail",
+      "to_ref": "U4-14",
+      "scene": 3,
+      "group": "U4",
+      "kind": "jumper",
+      "id": "J041",
+      "color": "red"
+    },
+    {
+      "net": "GND",
+      "start": "B:b-3",
+      "end": "B:g9",
+      "from_ref": "B power rail",
+      "to_ref": "U4-7",
+      "scene": 3,
+      "group": "U4",
+      "kind": "jumper",
+      "id": "J042",
+      "color": "black"
+    },
+    {
+      "net": "GND",
+      "start": "B:t-6",
+      "end": "B:g7",
+      "from_ref": "B ground rail",
+      "to_ref": "U4-5",
+      "scene": 3,
+      "group": "U4",
+      "kind": "jumper",
+      "id": "J043",
+      "color": "black"
+    },
+    {
+      "net": "GND",
+      "start": "B:t-7",
+      "end": "B:d8",
+      "from_ref": "B ground rail",
+      "to_ref": "U4-9",
+      "scene": 3,
+      "group": "U4",
+      "kind": "jumper",
+      "id": "J044",
+      "color": "black"
+    },
+    {
+      "net": "GND",
+      "start": "B:t-8",
+      "end": "B:d6",
+      "from_ref": "B ground rail",
+      "to_ref": "U4-11",
+      "scene": 3,
+      "group": "U4",
+      "kind": "jumper",
+      "id": "J045",
+      "color": "black"
+    },
+    {
+      "net": "GND",
+      "start": "B:t-9",
+      "end": "B:d4",
+      "from_ref": "B ground rail",
+      "to_ref": "U4-13",
+      "scene": 3,
+      "group": "U4",
+      "kind": "jumper",
+      "id": "J046",
+      "color": "black"
+    },
+    {
+      "net": "VCC",
+      "start": "B:t+7",
+      "end": "B:d13",
+      "from_ref": "B power rail",
+      "to_ref": "U5-14",
+      "scene": 3,
+      "group": "U5",
+      "kind": "jumper",
+      "id": "J047",
+      "color": "red"
+    },
+    {
+      "net": "GND",
+      "start": "B:b-4",
+      "end": "B:g19",
+      "from_ref": "B power rail",
+      "to_ref": "U5-7",
+      "scene": 3,
+      "group": "U5",
+      "kind": "jumper",
+      "id": "J048",
+      "color": "black"
+    },
+    {
+      "net": "VCC",
+      "start": "B:t+8",
+      "end": "B:d23",
+      "from_ref": "B power rail",
+      "to_ref": "U6-14",
+      "scene": 3,
+      "group": "U6",
+      "kind": "jumper",
+      "id": "J049",
+      "color": "red"
+    },
+    {
+      "net": "GND",
+      "start": "B:b-5",
+      "end": "B:g29",
+      "from_ref": "B power rail",
+      "to_ref": "U6-7",
+      "scene": 3,
+      "group": "U6",
+      "kind": "jumper",
+      "id": "J050",
+      "color": "black"
+    },
+    {
+      "net": "VCC",
+      "start": "B:t+33",
+      "end": "B:d33",
+      "from_ref": "B power rail",
+      "to_ref": "U7-14",
+      "scene": 3,
+      "group": "U7",
+      "kind": "jumper",
+      "id": "J051",
+      "color": "red"
+    },
+    {
+      "net": "GND",
+      "start": "B:b-33",
+      "end": "B:g39",
+      "from_ref": "B power rail",
+      "to_ref": "U7-7",
+      "scene": 3,
+      "group": "U7",
+      "kind": "jumper",
+      "id": "J052",
+      "color": "black"
+    },
+    {
+      "net": "VCC",
+      "start": "B:t+34",
+      "end": "B:d43",
+      "from_ref": "B power rail",
+      "to_ref": "U8-14",
+      "scene": 3,
+      "group": "U8",
+      "kind": "jumper",
+      "id": "J053",
+      "color": "red"
+    },
+    {
+      "net": "GND",
+      "start": "B:b-34",
+      "end": "B:g49",
+      "from_ref": "B power rail",
+      "to_ref": "U8-7",
+      "scene": 3,
+      "group": "U8",
+      "kind": "jumper",
+      "id": "J054",
+      "color": "black"
+    },
+    {
+      "net": "GND",
+      "start": "B:t-33",
+      "end": "B:d45",
+      "from_ref": "B ground rail",
+      "to_ref": "U8-12",
+      "scene": 3,
+      "group": "U8",
+      "kind": "jumper",
+      "id": "J055",
+      "color": "black"
+    },
+    {
+      "net": "GND",
+      "start": "B:t-34",
+      "end": "B:d44",
+      "from_ref": "B ground rail",
+      "to_ref": "U8-13",
+      "scene": 3,
+      "group": "U8",
+      "kind": "jumper",
+      "id": "J056",
+      "color": "black"
+    },
+    {
+      "net": "VCC",
+      "start": "B:t+35",
+      "end": "B:d53",
+      "from_ref": "B power rail",
+      "to_ref": "U9-14",
+      "scene": 3,
+      "group": "U9",
+      "kind": "jumper",
+      "id": "J057",
+      "color": "red"
+    },
+    {
+      "net": "GND",
+      "start": "B:b-35",
+      "end": "B:g59",
+      "from_ref": "B power rail",
+      "to_ref": "U9-7",
+      "scene": 3,
+      "group": "U9",
+      "kind": "jumper",
+      "id": "J058",
+      "color": "black"
+    },
+    {
+      "net": "GND",
+      "start": "B:t-35",
+      "end": "B:d55",
+      "from_ref": "B ground rail",
+      "to_ref": "U9-12",
+      "scene": 3,
+      "group": "U9",
+      "kind": "jumper",
+      "id": "J059",
+      "color": "black"
+    },
+    {
+      "net": "GND",
+      "start": "B:t-36",
+      "end": "B:d54",
+      "from_ref": "B ground rail",
+      "to_ref": "U9-13",
+      "scene": 3,
+      "group": "U9",
+      "kind": "jumper",
+      "id": "J060",
+      "color": "black"
+    },
+    {
+      "net": "A0",
+      "start": "A:d14",
+      "end": "A:g5",
+      "from_ref": "A0",
+      "to_ref": "U1-1",
+      "scene": 4,
+      "group": "s0",
+      "kind": "jumper",
+      "id": "J061",
+      "color": "orange"
+    },
+    {
+      "net": "B0",
+      "start": "A:d17",
+      "end": "A:g6",
+      "from_ref": "B0",
+      "to_ref": "U1-2",
+      "scene": 4,
+      "group": "s0",
+      "kind": "jumper",
+      "id": "J062",
+      "color": "orange"
+    },
+    {
+      "net": "A0",
+      "start": "A:c14",
+      "end": "A:g23",
+      "from_ref": "A0",
+      "to_ref": "U2-1",
+      "scene": 4,
+      "group": "C1",
+      "kind": "jumper",
+      "id": "J063",
+      "color": "orange"
+    },
+    {
+      "net": "B0",
+      "start": "A:c17",
+      "end": "A:g24",
+      "from_ref": "B0",
+      "to_ref": "U2-2",
+      "scene": 4,
+      "group": "C1",
+      "kind": "jumper",
+      "id": "J064",
+      "color": "orange"
+    },
+    {
+      "net": "A1",
+      "start": "A:d32",
+      "end": "A:g8",
+      "from_ref": "A1",
+      "to_ref": "U1-4",
+      "scene": 5,
+      "group": "P1",
+      "kind": "jumper",
+      "id": "J065",
+      "color": "orange"
+    },
+    {
+      "net": "B1",
+      "start": "A:d35",
+      "end": "A:g9",
+      "from_ref": "B1",
+      "to_ref": "U1-5",
+      "scene": 5,
+      "group": "P1",
+      "kind": "jumper",
+      "id": "J066",
+      "color": "orange"
+    },
+    {
+      "net": "A1",
+      "start": "A:c32",
+      "end": "A:g26",
+      "from_ref": "A1",
+      "to_ref": "U2-4",
+      "scene": 5,
+      "group": "G1",
+      "kind": "jumper",
+      "id": "J067",
+      "color": "orange"
+    },
+    {
+      "net": "B1",
+      "start": "A:c35",
+      "end": "A:g27",
+      "from_ref": "B1",
+      "to_ref": "U2-5",
+      "scene": 5,
+      "group": "G1",
+      "kind": "jumper",
+      "id": "J068",
+      "color": "orange"
+    },
+    {
+      "net": "P1",
+      "start": "A:g10",
+      "end": "A:d10",
+      "from_ref": "U1-6",
+      "to_ref": "U1-9",
+      "scene": 5,
+      "group": "s1",
+      "kind": "jumper",
+      "id": "J069",
+      "color": "orange"
+    },
+    {
+      "net": "C1",
+      "start": "A:g25",
+      "end": "A:d9",
+      "from_ref": "U2-3",
+      "to_ref": "U1-10",
+      "scene": 5,
+      "group": "s1",
+      "kind": "jumper",
+      "id": "J070",
+      "color": "orange"
+    },
+    {
+      "net": "P1",
+      "start": "A:h10",
+      "end": "A:d28",
+      "from_ref": "U1-6",
+      "to_ref": "U2-9",
+      "scene": 5,
+      "group": "T1",
+      "kind": "jumper",
+      "id": "J071",
+      "color": "orange"
+    },
+    {
+      "net": "C1",
+      "start": "A:h25",
+      "end": "A:d27",
+      "from_ref": "U2-3",
+      "to_ref": "U2-10",
+      "scene": 5,
+      "group": "T1",
+      "kind": "jumper",
+      "id": "J072",
+      "color": "orange"
+    },
+    {
+      "net": "G1",
+      "start": "A:g28",
+      "end": "A:g41",
+      "from_ref": "U2-6",
+      "to_ref": "U3-1",
+      "scene": 5,
+      "group": "c2",
+      "kind": "jumper",
+      "id": "J073",
+      "color": "orange"
+    },
+    {
+      "net": "T1",
+      "start": "A:d29",
+      "end": "A:g42",
+      "from_ref": "U2-8",
+      "to_ref": "U3-2",
+      "scene": 5,
+      "group": "c2",
+      "kind": "jumper",
+      "id": "J074",
+      "color": "orange"
+    },
+    {
+      "net": "A0",
+      "start": "A:a14",
+      "end": "A:g44",
+      "from_ref": "A0",
+      "to_ref": "U3-4",
+      "scene": 6,
+      "group": "R0",
+      "kind": "jumper",
+      "id": "J075",
+      "color": "orange"
+    },
+    {
+      "net": "B0",
+      "start": "A:a17",
+      "end": "A:g45",
+      "from_ref": "B0",
+      "to_ref": "U3-5",
+      "scene": 6,
+      "group": "R0",
+      "kind": "jumper",
+      "id": "J076",
+      "color": "orange"
+    },
+    {
+      "net": "A1",
+      "start": "A:a32",
+      "end": "A:d46",
+      "from_ref": "A1",
+      "to_ref": "U3-9",
+      "scene": 6,
+      "group": "R1",
+      "kind": "jumper",
+      "id": "J077",
+      "color": "orange"
+    },
+    {
+      "net": "B1",
+      "start": "A:a35",
+      "end": "A:d45",
+      "from_ref": "B1",
+      "to_ref": "U3-10",
+      "scene": 6,
+      "group": "R1",
+      "kind": "jumper",
+      "id": "J078",
+      "color": "orange"
+    },
+    {
+      "net": "Q0",
+      "start": "B:g11",
+      "end": "B:g3",
+      "from_ref": "Q0",
+      "to_ref": "U4-1",
+      "scene": 7,
+      "group": "q0n",
+      "kind": "jumper",
+      "id": "J079",
+      "color": "blue"
+    },
+    {
+      "net": "Q1",
+      "start": "B:g61",
+      "end": "B:g5",
+      "from_ref": "Q1",
+      "to_ref": "U4-3",
+      "scene": 7,
+      "group": "q1n",
+      "kind": "jumper",
+      "id": "J080",
+      "color": "blue"
+    },
+    {
+      "net": "q1n",
+      "start": "B:g6",
+      "end": "B:g13",
+      "from_ref": "U4-4",
+      "to_ref": "U5-1",
+      "scene": 7,
+      "group": "D0",
+      "kind": "jumper",
+      "id": "J081",
+      "color": "blue"
+    },
+    {
+      "net": "q0n",
+      "start": "B:g4",
+      "end": "B:g14",
+      "from_ref": "U4-2",
+      "to_ref": "U5-2",
+      "scene": 7,
+      "group": "D0",
+      "kind": "jumper",
+      "id": "J082",
+      "color": "blue"
+    },
+    {
+      "net": "q1n",
+      "start": "B:h6",
+      "end": "B:g16",
+      "from_ref": "U4-4",
+      "to_ref": "U5-4",
+      "scene": 7,
+      "group": "D1",
+      "kind": "jumper",
+      "id": "J083",
+      "color": "blue"
+    },
+    {
+      "net": "Q0",
+      "start": "B:h11",
+      "end": "B:g17",
+      "from_ref": "Q0",
+      "to_ref": "U5-5",
+      "scene": 7,
+      "group": "D1",
+      "kind": "jumper",
+      "id": "J084",
+      "color": "blue"
+    },
+    {
+      "net": "Q1",
+      "start": "B:h61",
+      "end": "B:d18",
+      "from_ref": "Q1",
+      "to_ref": "U5-9",
+      "scene": 7,
+      "group": "D2",
+      "kind": "jumper",
+      "id": "J085",
+      "color": "blue"
+    },
+    {
+      "net": "q0n",
+      "start": "B:h4",
+      "end": "B:d17",
+      "from_ref": "U4-2",
+      "to_ref": "U5-10",
+      "scene": 7,
+      "group": "D2",
+      "kind": "jumper",
+      "id": "J086",
+      "color": "blue"
+    },
+    {
+      "net": "Q1",
+      "start": "B:j61",
+      "end": "B:d15",
+      "from_ref": "Q1",
+      "to_ref": "U5-12",
+      "scene": 7,
+      "group": "D3",
+      "kind": "jumper",
+      "id": "J087",
+      "color": "blue"
+    },
+    {
+      "net": "Q0",
+      "start": "B:j11",
+      "end": "B:d14",
+      "from_ref": "Q0",
+      "to_ref": "U5-13",
+      "scene": 7,
+      "group": "D3",
+      "kind": "jumper",
+      "id": "J088",
+      "color": "blue"
+    },
+    {
+      "net": "D0",
+      "start": "B:g15",
+      "end": "B:g23",
+      "from_ref": "U5-3",
+      "to_ref": "U6-1",
+      "scene": 9,
+      "group": "L0",
+      "kind": "jumper",
+      "id": "J089",
+      "color": "green"
+    },
+    {
+      "net": "D1",
+      "start": "B:g18",
+      "end": "B:g26",
+      "from_ref": "U5-6",
+      "to_ref": "U6-4",
+      "scene": 9,
+      "group": "L1",
+      "kind": "jumper",
+      "id": "J090",
+      "color": "green"
+    },
+    {
+      "net": "D2",
+      "start": "B:d19",
+      "end": "B:d28",
+      "from_ref": "U5-8",
+      "to_ref": "U6-9",
+      "scene": 9,
+      "group": "L2",
+      "kind": "jumper",
+      "id": "J091",
+      "color": "green"
+    },
+    {
+      "net": "D3",
+      "start": "B:d16",
+      "end": "B:d25",
+      "from_ref": "U5-11",
+      "to_ref": "U6-12",
+      "scene": 9,
+      "group": "L3",
+      "kind": "jumper",
+      "id": "J092",
+      "color": "green"
+    },
+    {
+      "net": "L0",
+      "start": "B:g25",
+      "end": "B:g43",
+      "from_ref": "U6-3",
+      "to_ref": "U8-1",
+      "scene": 9,
+      "group": "L01",
+      "kind": "jumper",
+      "id": "J093",
+      "color": "orange"
+    },
+    {
+      "net": "L1",
+      "start": "B:g28",
+      "end": "B:g44",
+      "from_ref": "U6-6",
+      "to_ref": "U8-2",
+      "scene": 9,
+      "group": "L01",
+      "kind": "jumper",
+      "id": "J094",
+      "color": "orange"
+    },
+    {
+      "net": "L2",
+      "start": "B:d29",
+      "end": "B:g46",
+      "from_ref": "U6-8",
+      "to_ref": "U8-4",
+      "scene": 9,
+      "group": "L23",
+      "kind": "jumper",
+      "id": "J095",
+      "color": "orange"
+    },
+    {
+      "net": "L3",
+      "start": "B:d26",
+      "end": "B:g47",
+      "from_ref": "U6-11",
+      "to_ref": "U8-5",
+      "scene": 9,
+      "group": "L23",
+      "kind": "jumper",
+      "id": "J096",
+      "color": "orange"
+    },
+    {
+      "net": "L01",
+      "start": "B:g45",
+      "end": "B:d48",
+      "from_ref": "U8-3",
+      "to_ref": "U8-9",
+      "scene": 9,
+      "group": "Y0",
+      "kind": "jumper",
+      "id": "J097",
+      "color": "orange"
+    },
+    {
+      "net": "L23",
+      "start": "B:g48",
+      "end": "B:d47",
+      "from_ref": "U8-6",
+      "to_ref": "U8-10",
+      "scene": 9,
+      "group": "Y0",
+      "kind": "jumper",
+      "id": "J098",
+      "color": "orange"
+    },
+    {
+      "net": "D0",
+      "start": "B:h15",
+      "end": "B:g33",
+      "from_ref": "U5-3",
+      "to_ref": "U7-1",
+      "scene": 9,
+      "group": "H0",
+      "kind": "jumper",
+      "id": "J099",
+      "color": "green"
+    },
+    {
+      "net": "D1",
+      "start": "B:h18",
+      "end": "B:g36",
+      "from_ref": "U5-6",
+      "to_ref": "U7-4",
+      "scene": 9,
+      "group": "H1",
+      "kind": "jumper",
+      "id": "J100",
+      "color": "green"
+    },
+    {
+      "net": "D2",
+      "start": "B:c19",
+      "end": "B:d38",
+      "from_ref": "U5-8",
+      "to_ref": "U7-9",
+      "scene": 9,
+      "group": "H2",
+      "kind": "jumper",
+      "id": "J101",
+      "color": "green"
+    },
+    {
+      "net": "D3",
+      "start": "B:c16",
+      "end": "B:d35",
+      "from_ref": "U5-11",
+      "to_ref": "U7-12",
+      "scene": 9,
+      "group": "H3",
+      "kind": "jumper",
+      "id": "J102",
+      "color": "green"
+    },
+    {
+      "net": "H0",
+      "start": "B:g35",
+      "end": "B:g53",
+      "from_ref": "U7-3",
+      "to_ref": "U9-1",
+      "scene": 9,
+      "group": "H01",
+      "kind": "jumper",
+      "id": "J103",
+      "color": "orange"
+    },
+    {
+      "net": "H1",
+      "start": "B:g38",
+      "end": "B:g54",
+      "from_ref": "U7-6",
+      "to_ref": "U9-2",
+      "scene": 9,
+      "group": "H01",
+      "kind": "jumper",
+      "id": "J104",
+      "color": "orange"
+    },
+    {
+      "net": "H2",
+      "start": "B:d39",
+      "end": "B:g56",
+      "from_ref": "U7-8",
+      "to_ref": "U9-4",
+      "scene": 9,
+      "group": "H23",
+      "kind": "jumper",
+      "id": "J105",
+      "color": "orange"
+    },
+    {
+      "net": "H3",
+      "start": "B:d36",
+      "end": "B:g57",
+      "from_ref": "U7-11",
+      "to_ref": "U9-5",
+      "scene": 9,
+      "group": "H23",
+      "kind": "jumper",
+      "id": "J106",
+      "color": "orange"
+    },
+    {
+      "net": "H01",
+      "start": "B:g55",
+      "end": "B:d58",
+      "from_ref": "U9-3",
+      "to_ref": "U9-9",
+      "scene": 9,
+      "group": "Y1",
+      "kind": "jumper",
+      "id": "J107",
+      "color": "orange"
+    },
+    {
+      "net": "H23",
+      "start": "B:g58",
+      "end": "B:d57",
+      "from_ref": "U9-6",
+      "to_ref": "U9-10",
+      "scene": 9,
+      "group": "Y1",
+      "kind": "jumper",
+      "id": "J108",
+      "color": "orange"
+    },
+    {
+      "net": "s0",
+      "start": "A:j7",
+      "end": "B:j24",
+      "from_ref": "U1-3",
+      "to_ref": "U6-2",
+      "scene": 8,
+      "group": "Eight inter-board signals",
+      "kind": "jumper",
+      "id": "J109",
+      "color": "orange"
+    },
+    {
+      "net": "C1",
+      "start": "A:j25",
+      "end": "B:d27",
+      "from_ref": "U2-3",
+      "to_ref": "U6-10",
+      "scene": 8,
+      "group": "Eight inter-board signals",
+      "kind": "jumper",
+      "id": "J110",
+      "color": "orange"
+    },
+    {
+      "net": "R0",
+      "start": "A:j46",
+      "end": "B:d24",
+      "from_ref": "U3-6",
+      "to_ref": "U6-13",
+      "scene": 8,
+      "group": "Eight inter-board signals",
+      "kind": "jumper",
+      "id": "J111",
+      "color": "orange"
+    },
+    {
+      "net": "s1",
+      "start": "A:d11",
+      "end": "B:j34",
+      "from_ref": "U1-8",
+      "to_ref": "U7-2",
+      "scene": 8,
+      "group": "Eight inter-board signals",
+      "kind": "jumper",
+      "id": "J112",
+      "color": "orange"
+    },
+    {
+      "net": "P1",
+      "start": "A:j10",
+      "end": "B:j37",
+      "from_ref": "U1-6",
+      "to_ref": "U7-5",
+      "scene": 8,
+      "group": "Eight inter-board signals",
+      "kind": "jumper",
+      "id": "J113",
+      "color": "orange"
+    },
+    {
+      "net": "G1",
+      "start": "A:j28",
+      "end": "B:d37",
+      "from_ref": "U2-6",
+      "to_ref": "U7-10",
+      "scene": 8,
+      "group": "Eight inter-board signals",
+      "kind": "jumper",
+      "id": "J114",
+      "color": "orange"
+    },
+    {
+      "net": "R1",
+      "start": "A:d47",
+      "end": "B:d34",
+      "from_ref": "U3-8",
+      "to_ref": "U7-13",
+      "scene": 8,
+      "group": "Eight inter-board signals",
+      "kind": "jumper",
+      "id": "J115",
+      "color": "orange"
+    },
+    {
+      "net": "c2",
+      "start": "A:j43",
+      "end": "B:j63",
+      "from_ref": "U3-3",
+      "to_ref": "Carry strip",
+      "scene": 8,
+      "group": "Eight inter-board signals",
+      "kind": "jumper",
+      "id": "J116",
+      "color": "purple"
+    },
+    {
+      "net": "s0",
+      "start": "B:i24",
+      "end": "B:i27",
+      "from_ref": "U6-2",
+      "to_ref": "U6-5",
+      "scene": 8,
+      "group": "Local s0 fan-out",
+      "kind": "jumper",
+      "id": "J117",
+      "color": "orange"
+    },
+    {
+      "net": "Y0",
+      "start": "B:d49",
+      "end": "B:d40",
+      "from_ref": "U8-8",
+      "to_ref": "Y0 1 k\u03a9",
+      "scene": 10,
+      "group": "Y0",
+      "kind": "jumper",
+      "id": "J118",
+      "color": "orange"
+    },
+    {
+      "net": "GND",
+      "start": "B:d42",
+      "end": "B:b-36",
+      "from_ref": "Y0 cathode",
+      "to_ref": "B ground rail",
+      "scene": 10,
+      "group": "Y0",
+      "kind": "jumper",
+      "id": "J119",
+      "color": "black"
+    },
+    {
+      "net": "Y1",
+      "start": "B:d59",
+      "end": "B:d50",
+      "from_ref": "U9-8",
+      "to_ref": "Y1 1 k\u03a9",
+      "scene": 10,
+      "group": "Y1",
+      "kind": "jumper",
+      "id": "J120",
+      "color": "orange"
+    },
+    {
+      "net": "GND",
+      "start": "B:d52",
+      "end": "B:b-37",
+      "from_ref": "Y1 cathode",
+      "to_ref": "B ground rail",
+      "scene": 10,
+      "group": "Y1",
+      "kind": "jumper",
+      "id": "J121",
+      "color": "black"
+    },
+    {
+      "net": "GND",
+      "start": "B:d62",
+      "end": "B:b-38",
+      "from_ref": "c2 cathode",
+      "to_ref": "B ground rail",
+      "scene": 10,
+      "group": "c2",
+      "kind": "jumper",
+      "id": "J122",
+      "color": "black"
+    }
+  ],
+  "unused_outputs": [
+    "U1-11",
+    "U2-11",
+    "U3-11",
+    "U4-6",
+    "U4-8",
+    "U4-10",
+    "U4-12",
+    "U8-11",
+    "U9-11"
+  ],
+  "switches": {
+    "A0": "A:b14",
+    "B0": "A:b17",
+    "A1": "A:b32",
+    "B1": "A:b35",
+    "Q0": "B:i11",
+    "Q1": "B:i61"
+  },
+  "aliases": {
+    "P0": "s0",
+    "G0": "C1"
+  },
+  "exact_interboard": [
+    [
+      "s0",
+      "U1-3",
+      "A:j7",
+      "U6-2",
+      "B:j24"
+    ],
+    [
+      "C1",
+      "U2-3",
+      "A:j25",
+      "U6-10",
+      "B:d27"
+    ],
+    [
+      "R0",
+      "U3-6",
+      "A:j46",
+      "U6-13",
+      "B:d24"
+    ],
+    [
+      "s1",
+      "U1-8",
+      "A:d11",
+      "U7-2",
+      "B:j34"
+    ],
+    [
+      "P1",
+      "U1-6",
+      "A:j10",
+      "U7-5",
+      "B:j37"
+    ],
+    [
+      "G1",
+      "U2-6",
+      "A:j28",
+      "U7-10",
+      "B:d37"
+    ],
+    [
+      "R1",
+      "U3-8",
+      "A:d47",
+      "U7-13",
+      "B:d34"
+    ],
+    [
+      "c2",
+      "U3-3",
+      "A:j43",
+      "Carry strip",
+      "B:j63"
+    ]
+  ],
+  "defaults": {
+    "A0": 1,
+    "B0": 1,
+    "A1": 1,
+    "B1": 0,
+    "Q0": 0,
+    "Q1": 0
+  },
+  "web_layout": {
+    "boards": {
+      "A": {
+        "left": 0,
+        "top": 0
+      },
+      "B": {
+        "left": 0,
+        "top": 279
+      }
+    },
+    "power": "wokwi-vcc and wokwi-gnd ideal digital rails",
+    "decouplers": "physical BOM only; no suitable part verified",
+    "dip_orientation": 270
+  }
+}

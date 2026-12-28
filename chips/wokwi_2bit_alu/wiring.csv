@@ -1,0 +1,270 @@
+id,scene,net,color,from_ref,from_pin,to_ref,to_pin,route
+U1_P1,2,A0,orange,U1 pin 1,U1:P1,A:f5,A:5b.f,v0
+U1_P2,2,B0,orange,U1 pin 2,U1:P2,A:f6,A:6b.f,v0
+U1_P3,2,s0,orange,U1 pin 3,U1:P3,A:f7,A:7b.f,v0
+U1_P4,2,A1,orange,U1 pin 4,U1:P4,A:f8,A:8b.f,v0
+U1_P5,2,B1,orange,U1 pin 5,U1:P5,A:f9,A:9b.f,v0
+U1_P6,2,P1,orange,U1 pin 6,U1:P6,A:f10,A:10b.f,v0
+U1_P7,2,GND,black,U1 pin 7,U1:GND,A:f11,A:11b.f,v0
+U1_P8,2,s1,orange,U1 pin 8,U1:P8,A:e11,A:11t.e,v0
+U1_P9,2,P1,orange,U1 pin 9,U1:P9,A:e10,A:10t.e,v0
+U1_P10,2,C1,orange,U1 pin 10,U1:P10,A:e9,A:9t.e,v0
+U1_P12,2,GND,black,U1 pin 12,U1:P12,A:e7,A:7t.e,v0
+U1_P13,2,GND,black,U1 pin 13,U1:P13,A:e6,A:6t.e,v0
+U1_P14,2,VCC,red,U1 pin 14,U1:VCC,A:e5,A:5t.e,v0
+U2_P1,2,A0,orange,U2 pin 1,U2:P1,A:f23,A:23b.f,v0
+U2_P2,2,B0,orange,U2 pin 2,U2:P2,A:f24,A:24b.f,v0
+U2_P3,2,C1,orange,U2 pin 3,U2:P3,A:f25,A:25b.f,v0
+U2_P4,2,A1,orange,U2 pin 4,U2:P4,A:f26,A:26b.f,v0
+U2_P5,2,B1,orange,U2 pin 5,U2:P5,A:f27,A:27b.f,v0
+U2_P6,2,G1,orange,U2 pin 6,U2:P6,A:f28,A:28b.f,v0
+U2_P7,2,GND,black,U2 pin 7,U2:GND,A:f29,A:29b.f,v0
+U2_P8,2,T1,orange,U2 pin 8,U2:P8,A:e29,A:29t.e,v0
+U2_P9,2,P1,orange,U2 pin 9,U2:P9,A:e28,A:28t.e,v0
+U2_P10,2,C1,orange,U2 pin 10,U2:P10,A:e27,A:27t.e,v0
+U2_P12,2,GND,black,U2 pin 12,U2:P12,A:e25,A:25t.e,v0
+U2_P13,2,GND,black,U2 pin 13,U2:P13,A:e24,A:24t.e,v0
+U2_P14,2,VCC,red,U2 pin 14,U2:VCC,A:e23,A:23t.e,v0
+U3_P1,2,G1,orange,U3 pin 1,U3:P1,A:f41,A:41b.f,v0
+U3_P2,2,T1,orange,U3 pin 2,U3:P2,A:f42,A:42b.f,v0
+U3_P3,2,c2,purple,U3 pin 3,U3:P3,A:f43,A:43b.f,v0
+U3_P4,2,A0,orange,U3 pin 4,U3:P4,A:f44,A:44b.f,v0
+U3_P5,2,B0,orange,U3 pin 5,U3:P5,A:f45,A:45b.f,v0
+U3_P6,2,R0,orange,U3 pin 6,U3:P6,A:f46,A:46b.f,v0
+U3_P7,2,GND,black,U3 pin 7,U3:GND,A:f47,A:47b.f,v0
+U3_P8,2,R1,orange,U3 pin 8,U3:P8,A:e47,A:47t.e,v0
+U3_P9,2,A1,orange,U3 pin 9,U3:P9,A:e46,A:46t.e,v0
+U3_P10,2,B1,orange,U3 pin 10,U3:P10,A:e45,A:45t.e,v0
+U3_P12,2,GND,black,U3 pin 12,U3:P12,A:e43,A:43t.e,v0
+U3_P13,2,GND,black,U3 pin 13,U3:P13,A:e42,A:42t.e,v0
+U3_P14,2,VCC,red,U3 pin 14,U3:VCC,A:e41,A:41t.e,v0
+U4_P1,2,Q0,blue,U4 pin 1,U4:P1,B:f3,B:3b.f,v0
+U4_P2,2,q0n,blue,U4 pin 2,U4:P2,B:f4,B:4b.f,v0
+U4_P3,2,Q1,blue,U4 pin 3,U4:P3,B:f5,B:5b.f,v0
+U4_P4,2,q1n,blue,U4 pin 4,U4:P4,B:f6,B:6b.f,v0
+U4_P5,2,GND,black,U4 pin 5,U4:P5,B:f7,B:7b.f,v0
+U4_P7,2,GND,black,U4 pin 7,U4:GND,B:f9,B:9b.f,v0
+U4_P9,2,GND,black,U4 pin 9,U4:P9,B:e8,B:8t.e,v0
+U4_P11,2,GND,black,U4 pin 11,U4:P11,B:e6,B:6t.e,v0
+U4_P13,2,GND,black,U4 pin 13,U4:P13,B:e4,B:4t.e,v0
+U4_P14,2,VCC,red,U4 pin 14,U4:VCC,B:e3,B:3t.e,v0
+U5_P1,2,q1n,blue,U5 pin 1,U5:P1,B:f13,B:13b.f,v0
+U5_P2,2,q0n,blue,U5 pin 2,U5:P2,B:f14,B:14b.f,v0
+U5_P3,2,D0,green,U5 pin 3,U5:P3,B:f15,B:15b.f,v0
+U5_P4,2,q1n,blue,U5 pin 4,U5:P4,B:f16,B:16b.f,v0
+U5_P5,2,Q0,blue,U5 pin 5,U5:P5,B:f17,B:17b.f,v0
+U5_P6,2,D1,green,U5 pin 6,U5:P6,B:f18,B:18b.f,v0
+U5_P7,2,GND,black,U5 pin 7,U5:GND,B:f19,B:19b.f,v0
+U5_P8,2,D2,green,U5 pin 8,U5:P8,B:e19,B:19t.e,v0
+U5_P9,2,Q1,blue,U5 pin 9,U5:P9,B:e18,B:18t.e,v0
+U5_P10,2,q0n,blue,U5 pin 10,U5:P10,B:e17,B:17t.e,v0
+U5_P11,2,D3,green,U5 pin 11,U5:P11,B:e16,B:16t.e,v0
+U5_P12,2,Q1,blue,U5 pin 12,U5:P12,B:e15,B:15t.e,v0
+U5_P13,2,Q0,blue,U5 pin 13,U5:P13,B:e14,B:14t.e,v0
+U5_P14,2,VCC,red,U5 pin 14,U5:VCC,B:e13,B:13t.e,v0
+U6_P1,2,D0,green,U6 pin 1,U6:P1,B:f23,B:23b.f,v0
+U6_P2,2,s0,orange,U6 pin 2,U6:P2,B:f24,B:24b.f,v0
+U6_P3,2,L0,orange,U6 pin 3,U6:P3,B:f25,B:25b.f,v0
+U6_P4,2,D1,green,U6 pin 4,U6:P4,B:f26,B:26b.f,v0
+U6_P5,2,s0,orange,U6 pin 5,U6:P5,B:f27,B:27b.f,v0
+U6_P6,2,L1,orange,U6 pin 6,U6:P6,B:f28,B:28b.f,v0
+U6_P7,2,GND,black,U6 pin 7,U6:GND,B:f29,B:29b.f,v0
+U6_P8,2,L2,orange,U6 pin 8,U6:P8,B:e29,B:29t.e,v0
+U6_P9,2,D2,green,U6 pin 9,U6:P9,B:e28,B:28t.e,v0
+U6_P10,2,C1,orange,U6 pin 10,U6:P10,B:e27,B:27t.e,v0
+U6_P11,2,L3,orange,U6 pin 11,U6:P11,B:e26,B:26t.e,v0
+U6_P12,2,D3,green,U6 pin 12,U6:P12,B:e25,B:25t.e,v0
+U6_P13,2,R0,orange,U6 pin 13,U6:P13,B:e24,B:24t.e,v0
+U6_P14,2,VCC,red,U6 pin 14,U6:VCC,B:e23,B:23t.e,v0
+U7_P1,2,D0,green,U7 pin 1,U7:P1,B:f33,B:33b.f,v0
+U7_P2,2,s1,orange,U7 pin 2,U7:P2,B:f34,B:34b.f,v0
+U7_P3,2,H0,orange,U7 pin 3,U7:P3,B:f35,B:35b.f,v0
+U7_P4,2,D1,green,U7 pin 4,U7:P4,B:f36,B:36b.f,v0
+U7_P5,2,P1,orange,U7 pin 5,U7:P5,B:f37,B:37b.f,v0
+U7_P6,2,H1,orange,U7 pin 6,U7:P6,B:f38,B:38b.f,v0
+U7_P7,2,GND,black,U7 pin 7,U7:GND,B:f39,B:39b.f,v0
+U7_P8,2,H2,orange,U7 pin 8,U7:P8,B:e39,B:39t.e,v0
+U7_P9,2,D2,green,U7 pin 9,U7:P9,B:e38,B:38t.e,v0
+U7_P10,2,G1,orange,U7 pin 10,U7:P10,B:e37,B:37t.e,v0
+U7_P11,2,H3,orange,U7 pin 11,U7:P11,B:e36,B:36t.e,v0
+U7_P12,2,D3,green,U7 pin 12,U7:P12,B:e35,B:35t.e,v0
+U7_P13,2,R1,orange,U7 pin 13,U7:P13,B:e34,B:34t.e,v0
+U7_P14,2,VCC,red,U7 pin 14,U7:VCC,B:e33,B:33t.e,v0
+U8_P1,2,L0,orange,U8 pin 1,U8:P1,B:f43,B:43b.f,v0
+U8_P2,2,L1,orange,U8 pin 2,U8:P2,B:f44,B:44b.f,v0
+U8_P3,2,L01,orange,U8 pin 3,U8:P3,B:f45,B:45b.f,v0
+U8_P4,2,L2,orange,U8 pin 4,U8:P4,B:f46,B:46b.f,v0
+U8_P5,2,L3,orange,U8 pin 5,U8:P5,B:f47,B:47b.f,v0
+U8_P6,2,L23,orange,U8 pin 6,U8:P6,B:f48,B:48b.f,v0
+U8_P7,2,GND,black,U8 pin 7,U8:GND,B:f49,B:49b.f,v0
+U8_P8,2,Y0,orange,U8 pin 8,U8:P8,B:e49,B:49t.e,v0
+U8_P9,2,L01,orange,U8 pin 9,U8:P9,B:e48,B:48t.e,v0
+U8_P10,2,L23,orange,U8 pin 10,U8:P10,B:e47,B:47t.e,v0
+U8_P12,2,GND,black,U8 pin 12,U8:P12,B:e45,B:45t.e,v0
+U8_P13,2,GND,black,U8 pin 13,U8:P13,B:e44,B:44t.e,v0
+U8_P14,2,VCC,red,U8 pin 14,U8:VCC,B:e43,B:43t.e,v0
+U9_P1,2,H0,orange,U9 pin 1,U9:P1,B:f53,B:53b.f,v0
+U9_P2,2,H1,orange,U9 pin 2,U9:P2,B:f54,B:54b.f,v0
+U9_P3,2,H01,orange,U9 pin 3,U9:P3,B:f55,B:55b.f,v0
+U9_P4,2,H2,orange,U9 pin 4,U9:P4,B:f56,B:56b.f,v0
+U9_P5,2,H3,orange,U9 pin 5,U9:P5,B:f57,B:57b.f,v0
+U9_P6,2,H23,orange,U9 pin 6,U9:P6,B:f58,B:58b.f,v0
+U9_P7,2,GND,black,U9 pin 7,U9:GND,B:f59,B:59b.f,v0
+U9_P8,2,Y1,orange,U9 pin 8,U9:P8,B:e59,B:59t.e,v0
+U9_P9,2,H01,orange,U9 pin 9,U9:P9,B:e58,B:58t.e,v0
+U9_P10,2,H23,orange,U9 pin 10,U9:P10,B:e57,B:57t.e,v0
+U9_P12,2,GND,black,U9 pin 12,U9:P12,B:e55,B:55t.e,v0
+U9_P13,2,GND,black,U9 pin 13,U9:P13,B:e54,B:54t.e,v0
+U9_P14,2,VCC,red,U9 pin 14,U9:VCC,B:e53,B:53t.e,v0
+A0_P1,4,VCC,red,A0 terminal 1,A0:1,A:b13,A:13t.b,v0
+A0_P2,4,A0,orange,A0 terminal 2,A0:2,A:b14,A:14t.b,v0
+A0_P3,4,GND,black,A0 terminal 3,A0:3,A:b15,A:15t.b,v0
+B0_P1,4,VCC,red,B0 terminal 1,B0:1,A:b16,A:16t.b,v0
+B0_P2,4,B0,orange,B0 terminal 2,B0:2,A:b17,A:17t.b,v0
+B0_P3,4,GND,black,B0 terminal 3,B0:3,A:b18,A:18t.b,v0
+A1_P1,5,VCC,red,A1 terminal 1,A1:1,A:b31,A:31t.b,v0
+A1_P2,5,A1,orange,A1 terminal 2,A1:2,A:b32,A:32t.b,v0
+A1_P3,5,GND,black,A1 terminal 3,A1:3,A:b33,A:33t.b,v0
+B1_P1,5,VCC,red,B1 terminal 1,B1:1,A:b34,A:34t.b,v0
+B1_P2,5,B1,orange,B1 terminal 2,B1:2,A:b35,A:35t.b,v0
+B1_P3,5,GND,black,B1 terminal 3,B1:3,A:b36,A:36t.b,v0
+Q0_P1,7,VCC,red,Q0 terminal 1,Q0:1,B:i10,B:10b.i,v0
+Q0_P2,7,Q0,blue,Q0 terminal 2,Q0:2,B:i11,B:11b.i,v0
+Q0_P3,7,GND,black,Q0 terminal 3,Q0:3,B:i12,B:12b.i,v0
+Q1_P1,7,VCC,red,Q1 terminal 1,Q1:1,B:i60,B:60b.i,v0
+Q1_P2,7,Q1,blue,Q1 terminal 2,Q1:2,B:i61,B:61b.i,v0
+Q1_P3,7,GND,black,Q1 terminal 3,Q1:3,B:i62,B:62b.i,v0
+R_Y0_1,10,Y0,orange,Y0 1 kΩ pin 1,R_Y0:1,B:b40,B:40t.b,v0
+R_Y0_2,10,Y0_anode,orange,Y0 1 kΩ pin 2,R_Y0:2,B:b41,B:41t.b,v0
+Y0_A,10,Y0_anode,orange,Y0 A,Y0:A,B:d41,B:41t.d,v0
+Y0_C,10,GND,black,Y0 C,Y0:C,B:b42,B:42t.b,v0
+R_Y1_1,10,Y1,orange,Y1 1 kΩ pin 1,R_Y1:1,B:b50,B:50t.b,v0
+R_Y1_2,10,Y1_anode,orange,Y1 1 kΩ pin 2,R_Y1:2,B:b51,B:51t.b,v0
+Y1_A,10,Y1_anode,orange,Y1 A,Y1:A,B:d51,B:51t.d,v0
+Y1_C,10,GND,black,Y1 C,Y1:C,B:b52,B:52t.b,v0
+R_c2_1,10,c2,purple,c2 1 kΩ pin 1,R_c2:1,B:i63,B:63b.i,v0
+R_c2_2,10,c2_anode,purple,c2 1 kΩ pin 2,R_c2:2,B:b63,B:63t.b,v0
+c2_A,10,c2_anode,purple,c2 A,c2:A,B:d63,B:63t.d,v0
+c2_C,10,GND,black,c2 C,c2:C,B:b62,B:62t.b,v0
+J001,3,VCC,red,A t rail left,A:tp.1,A t rail right,A:tp.26,v0
+J002,3,VCC,red,A b rail left,A:bp.1,A b rail right,A:bp.26,v0
+J003,3,VCC,red,A upper rail,A:tp.2,A lower rail,A:bp.2,v0
+J004,3,GND,black,A t rail left,A:tn.1,A t rail right,A:tn.26,v0
+J005,3,GND,black,A b rail left,A:bn.1,A b rail right,A:bn.26,v0
+J006,3,GND,black,A upper rail,A:tn.2,A lower rail,A:bn.2,v0
+J007,3,VCC,red,B t rail left,B:tp.1,B t rail right,B:tp.26,v0
+J008,3,VCC,red,B b rail left,B:bp.1,B b rail right,B:bp.26,v0
+J009,3,VCC,red,B upper rail,B:tp.2,B lower rail,B:bp.2,v0
+J010,3,GND,black,B t rail left,B:tn.1,B t rail right,B:tn.26,v0
+J011,3,GND,black,B b rail left,B:bn.1,B b rail right,B:bn.26,v0
+J012,3,GND,black,B upper rail,B:tn.2,B lower rail,B:bn.2,v0
+J013,3,VCC,red,5 V supply,power:VCC,A upper rail,A:tp.3,v0
+J014,3,VCC,red,A upper rail,A:tp.4,B upper rail,B:tp.3,v0
+J015,3,GND,black,5 V supply,ground:GND,A upper rail,A:tn.3,v0
+J016,3,GND,black,A upper rail,A:tn.4,B upper rail,B:tn.3,v0
+J017,4,VCC,red,A upper rail,A:tp.5,A0 throw,A:13t.d,v0
+J018,4,GND,black,A upper rail,A:tn.5,A0 throw,A:15t.d,v0
+J019,4,VCC,red,A upper rail,A:tp.6,B0 throw,A:16t.d,v0
+J020,4,GND,black,A upper rail,A:tn.6,B0 throw,A:18t.d,v0
+J021,5,VCC,red,A upper rail,A:tp.7,A1 throw,A:31t.d,v0
+J022,5,GND,black,A upper rail,A:tn.7,A1 throw,A:33t.d,v0
+J023,5,VCC,red,A upper rail,A:tp.8,B1 throw,A:34t.d,v0
+J024,5,GND,black,A upper rail,A:tn.8,B1 throw,A:36t.d,v0
+J025,7,VCC,red,B upper rail,B:tp.4,Q0 throw,B:10b.g,v0
+J026,7,GND,black,B upper rail,B:tn.4,Q0 throw,B:12b.g,v0
+J027,7,VCC,red,B upper rail,B:tp.5,Q1 throw,B:60b.g,v0
+J028,7,GND,black,B upper rail,B:tn.5,Q1 throw,B:62b.g,v0
+J029,3,VCC,red,A power rail,A:tp.9,U1-14,A:5t.d,v0
+J030,3,GND,black,A power rail,A:bn.3,U1-7,A:11b.g,v0
+J031,3,GND,black,A ground rail,A:tn.9,U1-12,A:7t.d,v0
+J032,3,GND,black,A ground rail,A:tn.10,U1-13,A:6t.d,v0
+J033,3,VCC,red,A power rail,A:tp.10,U2-14,A:23t.d,v0
+J034,3,GND,black,A power rail,A:bn.4,U2-7,A:29b.g,v0
+J035,3,GND,black,A ground rail,A:tn.11,U2-12,A:25t.d,v0
+J036,3,GND,black,A ground rail,A:tn.12,U2-13,A:24t.d,v0
+J037,3,VCC,red,A power rail,A:tp.27,U3-14,A:41t.d,v0
+J038,3,GND,black,A power rail,A:bn.27,U3-7,A:47b.g,v0
+J039,3,GND,black,A ground rail,A:tn.27,U3-12,A:43t.d,v0
+J040,3,GND,black,A ground rail,A:tn.28,U3-13,A:42t.d,v0
+J041,3,VCC,red,B power rail,B:tp.6,U4-14,B:3t.d,v0
+J042,3,GND,black,B power rail,B:bn.3,U4-7,B:9b.g,v0
+J043,3,GND,black,B ground rail,B:tn.6,U4-5,B:7b.g,v0
+J044,3,GND,black,B ground rail,B:tn.7,U4-9,B:8t.d,v0
+J045,3,GND,black,B ground rail,B:tn.8,U4-11,B:6t.d,v0
+J046,3,GND,black,B ground rail,B:tn.9,U4-13,B:4t.d,v0
+J047,3,VCC,red,B power rail,B:tp.7,U5-14,B:13t.d,v0
+J048,3,GND,black,B power rail,B:bn.4,U5-7,B:19b.g,v0
+J049,3,VCC,red,B power rail,B:tp.8,U6-14,B:23t.d,v0
+J050,3,GND,black,B power rail,B:bn.5,U6-7,B:29b.g,v0
+J051,3,VCC,red,B power rail,B:tp.27,U7-14,B:33t.d,v0
+J052,3,GND,black,B power rail,B:bn.27,U7-7,B:39b.g,v0
+J053,3,VCC,red,B power rail,B:tp.28,U8-14,B:43t.d,v0
+J054,3,GND,black,B power rail,B:bn.28,U8-7,B:49b.g,v0
+J055,3,GND,black,B ground rail,B:tn.27,U8-12,B:45t.d,v0
+J056,3,GND,black,B ground rail,B:tn.28,U8-13,B:44t.d,v0
+J057,3,VCC,red,B power rail,B:tp.29,U9-14,B:53t.d,v0
+J058,3,GND,black,B power rail,B:bn.29,U9-7,B:59b.g,v0
+J059,3,GND,black,B ground rail,B:tn.29,U9-12,B:55t.d,v0
+J060,3,GND,black,B ground rail,B:tn.30,U9-13,B:54t.d,v0
+J061,4,A0,orange,A0,A:14t.d,U1-1,A:5b.g,v0
+J062,4,B0,orange,B0,A:17t.d,U1-2,A:6b.g,v0
+J063,4,A0,orange,A0,A:14t.c,U2-1,A:23b.g,v0
+J064,4,B0,orange,B0,A:17t.c,U2-2,A:24b.g,v0
+J065,5,A1,orange,A1,A:32t.d,U1-4,A:8b.g,v0
+J066,5,B1,orange,B1,A:35t.d,U1-5,A:9b.g,v0
+J067,5,A1,orange,A1,A:32t.c,U2-4,A:26b.g,v0
+J068,5,B1,orange,B1,A:35t.c,U2-5,A:27b.g,v0
+J069,5,P1,orange,U1-6,A:10b.g,U1-9,A:10t.d,v0
+J070,5,C1,orange,U2-3,A:25b.g,U1-10,A:9t.d,v0
+J071,5,P1,orange,U1-6,A:10b.h,U2-9,A:28t.d,v0
+J072,5,C1,orange,U2-3,A:25b.h,U2-10,A:27t.d,v0
+J073,5,G1,orange,U2-6,A:28b.g,U3-1,A:41b.g,v0
+J074,5,T1,orange,U2-8,A:29t.d,U3-2,A:42b.g,v0
+J075,6,A0,orange,A0,A:14t.a,U3-4,A:44b.g,v0
+J076,6,B0,orange,B0,A:17t.a,U3-5,A:45b.g,v0
+J077,6,A1,orange,A1,A:32t.a,U3-9,A:46t.d,v0
+J078,6,B1,orange,B1,A:35t.a,U3-10,A:45t.d,v0
+J079,7,Q0,blue,Q0,B:11b.g,U4-1,B:3b.g,v0
+J080,7,Q1,blue,Q1,B:61b.g,U4-3,B:5b.g,v0
+J081,7,q1n,blue,U4-4,B:6b.g,U5-1,B:13b.g,v0
+J082,7,q0n,blue,U4-2,B:4b.g,U5-2,B:14b.g,v0
+J083,7,q1n,blue,U4-4,B:6b.h,U5-4,B:16b.g,v0
+J084,7,Q0,blue,Q0,B:11b.h,U5-5,B:17b.g,v0
+J085,7,Q1,blue,Q1,B:61b.h,U5-9,B:18t.d,v0
+J086,7,q0n,blue,U4-2,B:4b.h,U5-10,B:17t.d,v0
+J087,7,Q1,blue,Q1,B:61b.j,U5-12,B:15t.d,v0
+J088,7,Q0,blue,Q0,B:11b.j,U5-13,B:14t.d,v0
+J089,9,D0,green,U5-3,B:15b.g,U6-1,B:23b.g,v0
+J090,9,D1,green,U5-6,B:18b.g,U6-4,B:26b.g,v0
+J091,9,D2,green,U5-8,B:19t.d,U6-9,B:28t.d,v0
+J092,9,D3,green,U5-11,B:16t.d,U6-12,B:25t.d,v0
+J093,9,L0,orange,U6-3,B:25b.g,U8-1,B:43b.g,v0
+J094,9,L1,orange,U6-6,B:28b.g,U8-2,B:44b.g,v0
+J095,9,L2,orange,U6-8,B:29t.d,U8-4,B:46b.g,v0
+J096,9,L3,orange,U6-11,B:26t.d,U8-5,B:47b.g,v0
+J097,9,L01,orange,U8-3,B:45b.g,U8-9,B:48t.d,v0
+J098,9,L23,orange,U8-6,B:48b.g,U8-10,B:47t.d,v0
+J099,9,D0,green,U5-3,B:15b.h,U7-1,B:33b.g,v0
+J100,9,D1,green,U5-6,B:18b.h,U7-4,B:36b.g,v0
+J101,9,D2,green,U5-8,B:19t.c,U7-9,B:38t.d,v0
+J102,9,D3,green,U5-11,B:16t.c,U7-12,B:35t.d,v0
+J103,9,H0,orange,U7-3,B:35b.g,U9-1,B:53b.g,v0
+J104,9,H1,orange,U7-6,B:38b.g,U9-2,B:54b.g,v0
+J105,9,H2,orange,U7-8,B:39t.d,U9-4,B:56b.g,v0
+J106,9,H3,orange,U7-11,B:36t.d,U9-5,B:57b.g,v0
+J107,9,H01,orange,U9-3,B:55b.g,U9-9,B:58t.d,v0
+J108,9,H23,orange,U9-6,B:58b.g,U9-10,B:57t.d,v0
+J109,8,s0,orange,U1-3,A:7b.j,U6-2,B:24b.j,v28.4 h163.2
+J110,8,C1,orange,U2-3,A:25b.j,U6-10,B:27t.d,v38.0 h19.2
+J111,8,R0,orange,U3-6,A:46b.j,U6-13,B:24t.d,v47.6 h-211.2
+J112,8,s1,orange,U1-8,A:11t.d,U7-2,B:34b.j,v134.0 h220.8
+J113,8,P1,orange,U1-6,A:10b.j,U7-5,B:37b.j,v66.8 h259.2
+J114,8,G1,orange,U2-6,A:28b.j,U7-10,B:37t.d,v76.4 h86.4
+J115,8,R1,orange,U3-8,A:47t.d,U7-13,B:34t.d,v162.8 h-124.8
+J116,8,c2,purple,U3-3,A:43b.j,Carry strip,B:63b.j,v95.6 h192.0
+J117,8,s0,orange,U6-2,B:24b.i,U6-5,B:27b.i,v0
+J118,10,Y0,orange,U8-8,B:49t.d,Y0 1 kΩ,B:40t.d,v0
+J119,10,GND,black,Y0 cathode,B:42t.d,B ground rail,B:bn.30,v0
+J120,10,Y1,orange,U9-8,B:59t.d,Y1 1 kΩ,B:50t.d,v0
+J121,10,GND,black,Y1 cathode,B:52t.d,B ground rail,B:bn.31,v0
+J122,10,GND,black,c2 cathode,B:62t.d,B ground rail,B:bn.32,v0
