@@ -1,5 +1,7 @@
 @Muse - This circuit extends the 7-gate 2-bit ripple-carry adder into a 2-bit ALU supporting **ADD**, **XOR**, **AND**, and **OR**.
 
+https://everycircuit.com/circuit/5352848489578496
+
 ## Architecture
 
 - **Reused Adder & Logic Signals:**
