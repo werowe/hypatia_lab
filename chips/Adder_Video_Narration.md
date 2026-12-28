@@ -36,9 +36,11 @@ Here is the circuit I want to build in EveryCircuit. Four switches provide the t
 
 ## Scene 06 — Tinkercad/breadboard placeholder (03:45–04:30)
 
-On a breadboard, or in Tinkercad if the parts are available, we can use three types of integrated circuit. The seventy-four H C eighty-six contains four XOR gates. The H C zero-eight contains four AND gates, and the H C thirty-two contains four OR gates. We only need seven of those twelve gates for our adder.
+We can construct our seven-gate adder using just three integrated circuits. These also give us the XOR, AND and OR signals for our arithmetic logic unit.
 
-Now notice something useful. Our adder already contains the XOR and AND of each pair of input bits. We can take those intermediate signals directly to the multiplexer. There is no need to build another set of XOR and AND gates.
+Normally, we could use a single 74HC153 chip to select the operation. But that chip is unavailable in Tinkercad. So we build the multiplexers ourselves using six additional ICs.
+
+We divide the circuit across two breadboards. The first calculates the results. The second selects which result to display. The Boolean logic is exactly the same as in EveryCircuit.
 
 ## Scene 07 — Multiplexer and recap (04:30–05:00)
 
