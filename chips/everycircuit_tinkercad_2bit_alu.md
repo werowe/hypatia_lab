@@ -4,6 +4,8 @@
 
 **Reference implementation:** [Open the actual EveryCircuit ALU by @werowe](https://everycircuit.com/circuit/5352848489578496). The Tinkercad build follows the same gate-level architecture and signal names, with 29 gates distributed over nine ICs on two breadboards.
 
+**Try the circuit in your browser.** [Open the complete 2-bit ALU in Wokwi](https://wokwi.com/projects/484675731671668737). Click **Start Simulation** and toggle the six input switches. No sign-in or paid plan is required to run it.
+
 This practical lesson accompanies [Simplifying the Adder](simplifying_the_adder.md) and the [interactive multiplexer simulator](https://werowe.github.io/walkercodetutorials/multiplexer.html). Build and test a seven-gate adder first, then reuse its internal XOR and AND signals to construct a four-operation ALU.
 
 ## Table of contents
