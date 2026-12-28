@@ -6,6 +6,9 @@
 
 **Try the circuit in your browser.** [Open the complete 2-bit ALU in Wokwi](https://wokwi.com/projects/484675731671668737). Click **Start Simulation** and toggle the six input switches. No sign-in or paid plan is required to run it.
 
+- [Wokwi wiring table](wokwi_2bit_alu/wiring.csv)
+- [Wokwi test results](wokwi_2bit_alu/test_results.md)
+
 This practical lesson accompanies [Simplifying the Adder](simplifying_the_adder.md) and the [interactive multiplexer simulator](https://werowe.github.io/walkercodetutorials/multiplexer.html). Build and test a seven-gate adder first, then reuse its internal XOR and AND signals to construct a four-operation ALU.
 
 ## Table of contents
