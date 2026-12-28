@@ -34,13 +34,11 @@ Let's add three and one. In binary, that's one-one plus zero-one. The first colu
 
 Here is the circuit I want to build in EveryCircuit. Four switches provide the two binary numbers, and three LEDs show the result, including the carry. First, one plus one is two. Next, three plus one is four. Finally, three plus three is six. Try to predict the LEDs before I change the switches. If the results agree with the arithmetic, we can move on to connecting the multiplexer.
 
-## Scene 06 — Tinkercad/breadboard placeholder (03:45–04:30)
+## Scene 06 — Tinkercad/breadboard assembly (03:45–04:30)
 
-We can construct our seven-gate adder using just three integrated circuits. These also give us the XOR, AND and OR signals for our arithmetic logic unit.
+On the calculation board, three chips produce addition and the bitwise results. We reuse the adder’s XOR and AND signals, then add two OR gates. Eight separate signal wires link the boards, including the independent addition carry.
 
-Normally, we could use a single 74HC153 chip to select the operation. But that chip is unavailable in Tinkercad. So we build the multiplexers ourselves using six additional ICs.
-
-We divide the circuit across two breadboards. The first calculates the results. The second selects which result to display. The Boolean logic is exactly the same as in EveryCircuit.
+The selection board uses six more chips. Two switches feed one shared decoder. Its four outputs control two multiplexers made from AND and OR gates. In this Tinkercad design, the full assembly uses twenty-nine active gates across nine chips. The companion construction video shows every pin and jumper.
 
 ## Scene 07 — Multiplexer and recap (04:30–05:00)
 
