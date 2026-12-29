@@ -171,19 +171,33 @@ to logic gates, memory, and PWM.
 
 ## Building a 2-Bit Arithmetic Logic Unit
 
+The current four-chip ALU uses one shared adder-subtractor, bitwise AND and XOR, and a multiplexer. The selector codes are `00` ADD, `01` SUB, `10` AND, and `11` XOR. The carry-out bypasses the multiplexer.
+
+### Current ALU: interactive lessons and construction guide
+
+| Resource | Purpose |
+|---|---|
+| [HTML ALU simulator](https://werowe.github.io/walkercodetutorials/multiplexer.html) | Understand the arithmetic, carry and selection logic |
+| [Interactive Wokwi wiring](https://werowe.github.io/walkercodetutorials/alu-wokwi-wiring.html) | Trace individual wires and IC pin connections |
+| [Four-chip Wokwi simulator](https://wokwi.com/projects/484752111020633089) | Run the complete circuit in the browser |
+| [GitHub construction guide](chips/shared_alu/README.md) | Build the four-chip circuit using the wiring tables, source files and 64 test vectors |
+
 - [ALU Teaching Guide](chips/alu_teaching_guide.md)
 
-- [Build a 2-Bit ALU in EveryCircuit and Tinkercad](chips/everycircuit_tinkercad_2bit_alu.md)
+### Earlier ALU design: ADD, XOR, AND, OR
+
+The earlier nine-chip circuit does not have the same selector mapping as the current four-chip ALU.
+
+- [Build the earlier 2-bit ALU in EveryCircuit and Tinkercad](chips/everycircuit_tinkercad_2bit_alu.md)
 - [Earlier ALU: trace the assembly wiring](https://werowe.github.io/walkercodetutorials/alu-breadboard.html)
-- [Interactive Wokwi wiring: trace the four-chip ALU](https://werowe.github.io/walkercodetutorials/alu-wokwi-wiring.html)
-- [Four-chip Wokwi build, wiring and 64 test vectors](chips/shared_alu/README.md)
-- [Run the public four-chip Wokwi ALU](https://wokwi.com/projects/484752111020633089)
-- [Earlier nine-chip ADD/XOR/AND/OR ALU design](https://wokwi.com/projects/484675731671668737)
-- [Interactive multiplexer simulator](https://werowe.github.io/walkercodetutorials/multiplexer.html)
+- [Run the earlier nine-chip Wokwi ALU](https://wokwi.com/projects/484675731671668737)
+
+### Earlier video production materials
+
 - [Manim Video Production Guide: Simplifying the Adder](chips/Adder_Video_Codex_Brief.md)
 - [Video Narration Script: Why a 2-Bit ALU Needs Only Seven Adder Gates](chips/Adder_Video_Narration.md)
-- [2 bit ALU assembly script Tinkercad](chips/Adder_Video_Narration.md)
-  
+- [2-bit ALU assembly script Tinkercad](chips/Adder_Video_Narration.md)
+
 ---
 
 ## 📐 Math and Circuit Theory
