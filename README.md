@@ -175,7 +175,7 @@ to logic gates, memory, and PWM.
 
 - [Build a 2-Bit ALU in EveryCircuit and Tinkercad](chips/everycircuit_tinkercad_2bit_alu.md)
 - [Earlier ALU: trace the assembly wiring](https://werowe.github.io/walkercodetutorials/alu-breadboard.html)
-- [Earlier ALU: trace the Wokwi connections](https://werowe.github.io/walkercodetutorials/alu-wokwi-wiring.html)
+- [Interactive Wokwi wiring: trace the four-chip ALU](https://werowe.github.io/walkercodetutorials/alu-wokwi-wiring.html)
 - [Four-chip Wokwi build, wiring and 64 test vectors](chips/shared_alu/README.md)
 - [Earlier ADD/XOR/AND/OR Wokwi project](https://wokwi.com/projects/484675731671668737)
 - [Interactive multiplexer simulator](https://werowe.github.io/walkercodetutorials/multiplexer.html)
