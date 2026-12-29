@@ -59,6 +59,8 @@ Load `0101`, then change the input to `0011` and keep `load` low through a risin
 
 Reuse the four-bit ripple-carry adder. For subtraction, flip each bit of `B` and set the lowest carry-in to `1`, giving `A + ~B + 1`. Build bitwise AND and XOR in parallel. First use a MUX to pick between an arithmetic result and one logic result. Then add the full operation selector.
 
+For the [shared 2-bit build](shared_alu/README.md), the low selector bit controls the XOR on every B input and drives the initial carry. Both arithmetic MUX inputs receive the same adder output.
+
 Use two 4-bit inputs `A` and `B`, a 2-bit input `op`, and a 4-bit output `Y`. The high bit of `op` selects the arithmetic or logic path. In the arithmetic path, the low bit selects addition or subtraction. In the logic path, it selects AND or XOR. The ALU is combinational. Its output changes as the inputs change, after propagation delay in hardware.
 
 | `op` | Operation | 4-bit result |

@@ -1,3 +1,5 @@
+> **Earlier ALU design.** This material documents the ADD/XOR/AND/OR circuit or its production assets. For the current ADD/SUB/AND/XOR wiring, see the [shared adder-subtractor lesson](shared_alu/README.md).
+
 # Build a 2-bit ALU in EveryCircuit and Tinkercad
 
 *Hypatia Academy — How Computers Work from the Ground Up*

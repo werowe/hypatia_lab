@@ -285,7 +285,7 @@ Instead of adding another pair of XOR gates and another pair of AND gates for th
 | AND | $G_1$ | $G_0$ |
 | OR (if used as the fourth operation) | $A_1\lor B_1$ | $A_0\lor B_0$ |
 
-In particular, $S_0=P_0$ for addition, so the low-bit ADD and XOR inputs of the multiplexer can receive the same wire. $G_0=C_1$ is also the low-bit AND result. If your fourth operation is OR, you can implement it with two additional OR gates, or use $A_i\lor B_i=P_i\lor G_i$. If your fourth operation is subtraction, do not treat it as OR; implement the appropriate subtractor or design an add/subtract unit separately.
+With C₀ fixed at zero, the low-bit sum in this addition-only example simplifies to XOR and the low-bit carry simplifies to AND. The [shared ALU](shared_alu/README.md) keeps both full-adder stages because C₀ can be 1. For arithmetic it XORs each B bit with S₀ and sets C₀ to S₀. The independent logic gates receive the original B bits.
 
 Two 4-to-1 multiplexers (one per output bit) use the same two selector switches. Each routes one of four input bits to its output.
 

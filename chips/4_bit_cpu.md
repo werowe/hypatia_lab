@@ -17,6 +17,8 @@ The first version uses the **4-bit ALU, registers, and multiplexers** from the r
 | ALU | Two 4-bit inputs, one 4-bit result | Computes ADD, SUBTRACT, AND, or XOR. It receives `ACC` and the instruction’s low four bits. |
 | Accumulator input MUX | Two 4-bit inputs, one 4-bit output | Selects the ALU result or the instruction’s low four bits. The accumulator’s write enable controls whether the selected value is saved. |
 
+The ALU uses the [same selector map as the 2-bit build](shared_alu/README.md). The low selector bit controls the B input XORs and the initial carry. Codes 00 and 01 take the arithmetic result. Codes 10 and 11 take the independent AND and XOR results.
+
 **4-bit** refers to the width of the data the CPU works on. Each instruction is **8 bits** so it can carry a 4-bit command and a 4-bit operand.
 
 ```mermaid

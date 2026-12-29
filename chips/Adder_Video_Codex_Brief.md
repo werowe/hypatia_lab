@@ -1,3 +1,5 @@
+> **Earlier ALU design.** This material documents the ADD/XOR/AND/OR circuit or its production assets. For the current ADD/SUB/AND/XOR wiring, see the [shared adder-subtractor lesson](shared_alu/README.md).
+
 # Codex production brief: Why a 2-bit ALU needs only seven adder gates
 
 **Project:** Hypatia Academy — How Computers Work from the Ground Up  

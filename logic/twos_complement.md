@@ -7,6 +7,8 @@
 > - [Python](https://colab.research.google.com/drive/1jMZEyqFlIsL-OwVjd7P5sM2hl0o9yH74?usp=sharing)
 > - [Google Sheets](https://docs.google.com/spreadsheets/d/1mCQM4pl0lYZebiyeCi_n_UwoWWVPjFR_2HQnZ7WxiCI/edit?usp=sharing)
 
+In the [shared 2-bit ALU](../chips/shared_alu/README.md), the low selector bit controls the XOR on each B input and the initial carry. At 0, the adder sees B and adds. At 1, it sees the complement of B and an extra 1, so it subtracts. In SUB mode the raw carry-out is 1 when unsigned A ≥ B. Signed overflow is a separate condition.
+
 # Theory
 
 The relationship that lets us turn subtraction into addition is:

@@ -1,3 +1,5 @@
+> **Earlier ALU design.** This material documents the ADD/XOR/AND/OR circuit or its production assets. For the current ADD/SUB/AND/XOR wiring, see the [shared adder-subtractor lesson](../shared_alu/README.md).
+
 # Hypatia Academy · Two-breadboard Wokwi ALU
 
 **[Open the public Wokwi project](https://wokwi.com/projects/484675731671668737).** Students can open it, start the simulation, and toggle switches without signing in or paying. See [test results](test_results.md) and [web deployment](WEB_DEPLOYMENT.md).

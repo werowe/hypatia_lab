@@ -1,3 +1,5 @@
+> **Earlier ALU design.** This material documents the ADD/XOR/AND/OR circuit or its production assets. For the current ADD/SUB/AND/XOR wiring, see the [shared adder-subtractor lesson](shared_alu/README.md).
+
 @Muse - This circuit extends the 7-gate 2-bit ripple-carry adder into a 2-bit ALU supporting **ADD**, **XOR**, **AND**, and **OR**.
 
 https://everycircuit.com/circuit/5352848489578496
