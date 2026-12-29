@@ -112,8 +112,8 @@ def diagram():
     for i, ((name, nets), column) in enumerate(zip(CHIPS.items(), (3, 17, 31, 47)), 1):
         id = f"U{i}"
         x = round((column - 1) * 9.6 + 12, 1)
-        part("chip-" + name, id, x, 64, rotate=270)
-        part("wokwi-text", "label_" + id, x, 32, {"text": f"{id} {name.upper()}"})
+        part("chip-" + name, id, x, -165, rotate=270)
+        part("wokwi-text", "label_" + id, x, -203, {"text": f"{id} {name.upper()}"})
         count = len(nets)
         for pin, net in enumerate(nets, 1):
             if net == "-":

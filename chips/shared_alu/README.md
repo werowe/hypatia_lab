@@ -1,6 +1,6 @@
 # Four-chip 2-bit ALU
 
-[Interactive simulator](../multiplexer.html) · [Wokwi diagram](diagram.json) · [Jumper table](wiring.csv) · [64 test vectors](test_vectors.csv)
+[Run the public four-chip Wokwi ALU](https://wokwi.com/projects/484752111020633089) · [Interactive simulator](../multiplexer.html) · [Wokwi diagram](diagram.json) · [Jumper table](wiring.csv) · [64 test vectors](test_vectors.csv)
 
 | S₁ S₀ | Operation | 74HC153 input per bit |
 |---|---|---|
@@ -21,7 +21,9 @@ The breadboard uses a 5 V supply, six SPDT inputs, and three LEDs with 1 kΩ ser
 
 ## Run in Wokwi
 
-Create a Blank Diagram project. Add four C custom chips named 74hc86, 74hc08, 74hc283, and 74hc153. Paste each corresponding chip definition and C file into its tab, then paste [diagram.json](diagram.json) into the diagram tab. Fit the diagram and start the simulation. The [original public project](https://wokwi.com/projects/484675731671668737) still shows the earlier gate-by-gate design. All 64 states passed in the Wokwi editor with the four-chip circuit loaded. Updating the public project at that same URL requires its owner account.
+Create a Blank Diagram project. Add four C custom chips named 74hc86, 74hc08, 74hc283, and 74hc153. Paste each corresponding chip definition and C file into its tab, then paste [diagram.json](diagram.json) into the diagram tab. Fit the diagram and start the simulation. The [public four-chip project](https://wokwi.com/projects/484752111020633089) opens and runs without signing in. The [earlier nine-chip ALU design](https://wokwi.com/projects/484675731671668737) uses a different selector map.
+
+The Wokwi chip drawings sit above the board and connect to their assigned sockets by explicit leads. This avoids automatic contacts between the custom-chip graphics and the breadboard. The jumper endpoints and electrical connections match the wiring table.
 
 With A = 11 and B = 01, predict the four Y values in selector order. They are **00, 10, 01, 10**. To distinguish SUB from XOR, use A = 00 and B = 01. SUB gives **11** with C₂ = 0, and XOR gives **01**. With A = 01 and B = 01, ADD gives **10**, tracing a carry from the low bit to the high bit.
 

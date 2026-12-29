@@ -2,7 +2,7 @@
 
 # Hypatia Academy · Two-breadboard Wokwi ALU
 
-**[Open the public Wokwi project](https://wokwi.com/projects/484675731671668737).** Students can open it, start the simulation, and toggle switches without signing in or paying. See [test results](test_results.md) and [web deployment](WEB_DEPLOYMENT.md).
+**[earlier nine-chip ALU design](https://wokwi.com/projects/484675731671668737).** Students can open it, start the simulation, and toggle switches without signing in or paying. See [test results](test_results.md) and [web deployment](WEB_DEPLOYMENT.md).
 
 ## Classroom exercise
 

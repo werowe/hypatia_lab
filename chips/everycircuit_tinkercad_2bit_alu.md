@@ -6,7 +6,7 @@
 
 **Reference implementation:** [Open the actual EveryCircuit ALU by @werowe](https://everycircuit.com/circuit/5352848489578496). The Tinkercad build follows the same gate-level architecture and signal names, with 29 gates distributed over nine ICs on two breadboards.
 
-**Try the circuit in your browser.** [Open the complete 2-bit ALU in Wokwi](https://wokwi.com/projects/484675731671668737). Click **Start Simulation** and toggle the six input switches. No sign-in or paid plan is required to run it.
+**Try the circuit in your browser.** [earlier nine-chip ALU design](https://wokwi.com/projects/484675731671668737). Click **Start Simulation** and toggle the six input switches. No sign-in or paid plan is required to run it.
 
 - [Wokwi wiring table](wokwi_2bit_alu/wiring.csv)
 - [Wokwi test results](wokwi_2bit_alu/test_results.md)

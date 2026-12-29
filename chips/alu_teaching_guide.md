@@ -1,6 +1,6 @@
 # Teaching the 2-Bit ALU
 
-Open the [interactive simulator](multiplexer.html) and follow the [four-chip breadboard wiring](shared_alu/README.md).
+Open the [public four-chip Wokwi project](https://wokwi.com/projects/484752111020633089) or the [interactive simulator](multiplexer.html) and follow the [four-chip breadboard wiring](shared_alu/README.md).
 
 1. Set S₁ S₀ to **00 (ADD)**. The B XOR gates pass B through and C₀ is 0. Toggle A and B to trace C₁ between the two full-adder stages.
 2. Select **01 (SUB)**. The same XOR gates invert B and C₀ becomes 1. The shared adder computes A + ~B + 1 and the result wraps modulo 4.

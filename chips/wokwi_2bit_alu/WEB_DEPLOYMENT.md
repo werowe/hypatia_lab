@@ -20,7 +20,7 @@
 6. After publication is authorized, sign in with the instructor’s Wokwi account. Use **Save** for the public project, then use **Share** to copy its public project link. If the editor offers a visibility choice, choose **Public**. Confirm that the resulting link opens the saved project in a fresh logged-out browser. The blank template URL opens a new editor.
 7. In that separate session, start the simulation and repeat all four selector examples. If the site requires signing in, use an ordinary Community account to check whether running, copying and editing work. Record the results before distributing the link.
 
-The [saved public project](https://wokwi.com/projects/484675731671668737) passed the logged-out run and four-operation verification. The original public save also succeeded while signed out.
+The [earlier nine-chip ALU design](https://wokwi.com/projects/484675731671668737) passed the logged-out run and four-operation verification. The original public save also succeeded while signed out.
 
 The logged-out editor let us create all four C custom chip pairs, paste the complete circuit, run it, and interact with its six switches without a plan prompt. Community advertises public projects and simulations. Community-account copying and editing remain untested. [Plans](https://wokwi.com/pricing) · [Custom chip editor instructions](https://docs.wokwi.com/chips-api/getting-started)
 
