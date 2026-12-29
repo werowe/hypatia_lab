@@ -174,6 +174,11 @@ to logic gates, memory, and PWM.
 - [ALU Teaching Guide](chips/alu_teaching_guide.md)
 
 - [Build a 2-Bit ALU in EveryCircuit and Tinkercad](chips/everycircuit_tinkercad_2bit_alu.md)
+- [Interactive breadboard ALU: trace the assembly wiring](https://werowe.github.io/walkercodetutorials/alu-breadboard.html)
+- [Interactive Wokwi wiring: trace the simulator connections](https://werowe.github.io/walkercodetutorials/alu-wokwi-wiring.html)
+- [Run the complete ALU in Wokwi](https://wokwi.com/projects/484675731671668737)
+- [Wokwi wiring table](chips/wokwi_2bit_alu/wiring.csv) and [test results](chips/wokwi_2bit_alu/test_results.md)
+- [Interactive multiplexer simulator](https://werowe.github.io/walkercodetutorials/multiplexer.html)
 - [Manim Video Production Guide: Simplifying the Adder](chips/Adder_Video_Codex_Brief.md)
 - [Video Narration Script: Why a 2-Bit ALU Needs Only Seven Adder Gates](chips/Adder_Video_Narration.md)
 - [2 bit ALU assembly script Tinkercad](chips/Adder_Video_Narration.md)
