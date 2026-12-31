@@ -1,5 +1,10 @@
 # Boolean Satisfiability and the 3-SAT Problem
 
+## [New York Times Reference](https://www.nytimes.com/2026/12/31/science/ai-new-ideas-revisited.html)
+
+After using an unusual method to solve a problem involving Boolean circuits — the logic that drives calculations inside a computer chip — OpenAI’s agents applied a similar trick to an elaborate algebra problem called “VP versus VNP.” Then they used much the same technique in conquering the Riemann hypothesis, long considered the most important unsolved problem in mathematics.
+
+
 **Can you set the input switches so that the output LED turns on?**
 
 That is the Boolean satisfiability problem, usually called **SAT**. The **3-SAT** version uses groups of up to three inputs, each of which can be inverted. Each group feeds an OR gate and is called a *clause*. An AND gate combines the outputs of all the clauses.
