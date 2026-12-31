@@ -140,6 +140,8 @@ to logic gates, memory, and PWM.
 
 - [Complete reference — Boolean algebra laws and proofs](https://github.com/werowe/hypatia_lab/blob/main/logic/proofs.md)
 
+- [Boolean Satisfiability and the 3-SAT Problem](logic/boolean_satisfiability_3_sat.md)
+
   
 ---
 
