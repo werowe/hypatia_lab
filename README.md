@@ -181,6 +181,7 @@ The current four-chip ALU uses one shared adder-subtractor, bitwise AND and XOR,
 | [Interactive Wokwi wiring](https://werowe.github.io/walkercodetutorials/alu-wokwi-wiring.html) | Trace individual wires and IC pin connections |
 | [Four-chip Wokwi simulator](https://wokwi.com/projects/484752111020633089) | Run the complete circuit in the browser |
 | [GitHub construction guide](chips/shared_alu/README.md) | Build the four-chip circuit using the wiring tables, source files and 64 test vectors |
+| [Python Fuller Adder](https://colab.research.google.com/drive/1jMZEyqFlIsL-OwVjd7P5sM2hl0o9yH74?usp=sharing) | |
 
 - [ALU Teaching Guide](chips/alu_teaching_guide.md)
 
